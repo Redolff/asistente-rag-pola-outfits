@@ -4,7 +4,6 @@ Antes: scripts 02 a 05. Correr con:  uv run python scripts/07_evaluar.py [archiv
 Con --modelo interpreta la pregunta el modelo local (necesita `ollama serve`).
 """
 
-import os
 import json
 import sys
 import time
@@ -16,7 +15,7 @@ from asistente_rag.documentos import Documento
 from asistente_rag.embeddings import EmbedderLocal
 from asistente_rag.filtros import Filtros, extraer
 from asistente_rag.evaluacion import calificar, precision, resumir
-from asistente_rag.indice import cargar_indice
+from asistente_rag.indice import cargar_indice, carpeta_indice
 
 RAIZ = Path(__file__).resolve().parent.parent
 K = 4
@@ -38,7 +37,7 @@ def main() -> None:
     if faltan:
         sys.exit(f"Productos esperados que ya no están en el catálogo: {faltan}")
 
-    indice = cargar_indice(RAIZ / "data" / os.environ.get("ASISTENTE_INDICE", "indice"))
+    indice = cargar_indice(carpeta_indice(RAIZ / "data"))
     vectores = EmbedderLocal(indice.modelo).embeber([c["pregunta"] for c in casos])
     notas, tiempos = [], []
     for caso, vector in zip(casos, vectores):

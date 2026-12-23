@@ -37,7 +37,7 @@ pregunta ──► corrector de tipeos ──► ¿qué tipo de pregunta es? (c�
 
 - **Descarga y limpieza:** la API pública de Tienda Nube (sin token) → 76 productos → texto limpio (sin HTML ni MAYÚSCULAS sostenidas).
 - **Fragmentado por secciones** (descripción, medidas, disponibilidad), porque el modelo de embeddings solo lee 128 tokens y 65 de 70 fichas (en la primera descarga) lo superaban.
-- **Búsqueda híbrida:** filtros duros por reglas (prenda, color, talle, precio, material) y después orden por significado con embeddings (`paraphrase-multilingual-MiniLM-L12-v2`, local, índice en NumPy).
+- **Búsqueda híbrida:** filtros duros por reglas (prenda, color, talle, precio, material) y después orden por significado con embeddings (`multilingual-e5-small`, local) guardados en **Qdrant** (modo local, sin servidor). El modelo y el índice son intercambiables (MiniLM y NumPy siguen disponibles).
 - **Memoria de la conversación:** "¿y blanca?" o "¿en talle M?" heredan la prenda de la pregunta anterior.
 - **Modelo local** (`qwen3:1.7b` con Ollama) solo en las preguntas abiertas. Es opcional: sin él, todo sigue funcionando con respuestas armadas por código.
 
@@ -50,6 +50,8 @@ Se midió cada decisión antes de tomarla. Lo más útil de lo aprendido:
 | ¿Entender la pregunta con un modelo o con reglas? | 61 casos | Reglas: 48/49 aciertos. Modelo: 34/49. El modelo agregaba filtros que nadie pidió. **Reglas.** |
 | ¿Contestar sobre tela y medidas con modelo o con reglas? | 51 turnos | Reglas 51/51, modelo 47/51. El modelo **inventó** un cierre que la ficha no mencionaba y leyó mal una celda de la tabla (33 en vez de 32). **Reglas** (copian la frase de la ficha). |
 | ¿Sirve un umbral de similitud para decir "no sé"? | Una consulta que no se vende ("zapatillas para correr") puntuó **más** que consultas válidas. | **No.** Hace falta saber qué se vende (vocabulario del catálogo) y una lista de lo que no. |
+| ¿Qué modelo de embeddings? | Búsqueda semántica sola, sin filtros (21 casos) | MiniLM 12/21 (precisión 20 %) contra **e5-small 19/21 (precisión 48 %)**. Con las reglas encima casi empatan, porque ellas hacen la mayor parte del trabajo. **e5-small.** |
+| ¿NumPy o Qdrant? | Todas las tandas con el mismo modelo | Resultados idénticos. Se usa Qdrant (base vectorial real, misma API que el servidor). |
 | ¿Dónde sí aporta el modelo? | Preguntas abiertas (boda, qué combina, qué es "talle único") | Redacta natural y entiende paráfrasis. Entra ahí, **con verificación por código**. |
 
 ### Resultados honestos
@@ -80,7 +82,7 @@ uv sync                                          # instala dependencias (Python 
 uv run python scripts/02_descargar_catalogo.py   # catálogo público de la tienda
 uv run python scripts/03_construir_documentos.py
 uv run python scripts/04_fragmentar.py
-uv run python scripts/05_indexar.py              # baja el modelo de embeddings (~120 MB)
+uv run python scripts/05_indexar.py              # baja e5-small (~470 MB) y arma el índice en Qdrant local
 uv run python scripts/10_datos_tienda.py         # envíos, pagos, cambios (de las páginas públicas)
 
 # 2) Probar
@@ -115,7 +117,7 @@ Solo se usa lo que ve cualquier compradora en la tienda pública. Teléfono, dir
 
 ## Pendientes
 
-Comparar otros modelos de embeddings (multilingual-e5, APIs), pasar el índice a una base vectorial (pgvector/Qdrant), un agente con herramientas sobre este RAG, y automatizar la actualización del catálogo.
+Comparar con embeddings de una API de pago, un servidor Qdrant o pgvector, un agente con herramientas sobre este RAG, y automatizar la actualización del catálogo.
 
 ## Autor
 

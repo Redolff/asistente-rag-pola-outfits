@@ -6,6 +6,7 @@ Más adelante se puede reemplazar por pgvector o Qdrant manteniendo los mismos m
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -119,6 +120,14 @@ class IndiceQdrant:
             self.COLECCION, query=consulta.tolist(), group_by="id_producto", limit=k, group_size=1, query_filter=filtro
         ).groups
         return [Resultado(Fragmento(**g.hits[0].payload), float(g.hits[0].score)) for g in grupos]
+
+
+# Índice por defecto (decidido el 24/12/2026): e5-small + Qdrant local. Se cambia con ASISTENTE_INDICE=<carpeta de data/>.
+INDICE_POR_DEFECTO = "indice_e5_qdrant"
+
+
+def carpeta_indice(datos: Path) -> Path:
+    return datos / os.environ.get("ASISTENTE_INDICE", INDICE_POR_DEFECTO)
 
 
 def cargar_indice(carpeta: Path):

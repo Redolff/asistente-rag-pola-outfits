@@ -15,7 +15,7 @@ from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.embeddings import EmbedderLocal
 from asistente_rag.filtros import COLORES, Filtros, cumple, extraer, normalizar
 from asistente_rag.frases import describir, frase
-from asistente_rag.indice import cargar_indice
+from asistente_rag.indice import cargar_indice, carpeta_indice
 
 DATOS = Path(__file__).resolve().parents[2] / "data"
 
@@ -44,8 +44,8 @@ class Asistente:
         with (datos / "documentos.jsonl").open(encoding="utf-8") as archivo:
             self.documentos = [Documento(**json.loads(linea)) for linea in archivo]
         self._por_id = {d.id: d for d in self.documentos}
-        # ASISTENTE_INDICE elige la carpeta de data/ (indice, indice_e5, indice_qdrant...), para comparar sin tocar código.
-        self._indice = cargar_indice(datos / os.environ.get("ASISTENTE_INDICE", "indice"))
+        # Por defecto e5 + Qdrant; ASISTENTE_INDICE elige otra carpeta de data/ para comparar sin tocar código.
+        self._indice = cargar_indice(carpeta_indice(datos))
         self._embedder = EmbedderLocal(self._indice.modelo)
         self._whatsapp = contacto.cargar(datos)
         self._tienda = tienda.cargar(datos)
