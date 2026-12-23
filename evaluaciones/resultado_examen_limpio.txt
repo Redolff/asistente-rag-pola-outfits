@@ -1,0 +1,56 @@
+OK  [E1|      ] ¿Qué campera roja tenés?
+      Encontré 1 campera en rojo:  ['Campera Esmeralda']
+OK  [E2|      ] Quisiera hablar con la dueña.
+      Podés consultarnos por WhatsApp.  []
+MAL [E3|      ] Estoy buscando algo para el verano.
+      Esto es lo más parecido que encontré:  ['Mono Bambula Strass', 'Mono Yuca', 'Jacket Sunset', 'Remera Chapadmalal']
+      ! fuera de tipo: ['Jacket Sunset']
+OK  [E4|      ] ¿Qué short me recomendás?
+      Encontré 3 shorts:  ['Short Mom Quimey', 'Short Mom Aisha', 'Short Moira']
+MAL [E5|modelo] ¿Qué prenda tenés menor a 100.000 pesos?
+      Para un día de calor, te recomiendo el Pantalón De Lino Yuca, que es de lino y muy suave, o el Vestido Quequén, con un diseño moderno y suave. Ambas son económicas y perfectas para el verano.  ['Pantalón De Lino Yuca', 'Vestido Quequén']
+      ! no son menores a 100000: ['Pantalón De Lino Yuca']
+OK  [E6|      ] ¿Tenés algo de jean?
+      Encontré 1 jean:  ['Jean Straight Crop Blue']
+OK  [E7|      ] Estoy buscando un pantalón para trabajar en una oficina.
+      Te muestro 4 de 15 pantalones:  ['Pantalon Boho Sophie', 'Pantalón Victoria', 'Pantalón Fresa', 'Pantalón De Lino Yuca']
+OK  [E8|      ] ¿Tenés algún pantalón sastrero?
+      Pantalón Sastrero Qmqp340: «Si tenés alguna duda, no dudes en mandarnos un WhatsApp que podemos asesorarte, incluso enviarte video.»  ['Pantalón Sastrero Qmqp340']
+OK  [E9|      ] Quiero un top para este verano.
+      Encontré 1 top:  ['Top Taylor']
+OK  [E10|      ] ¿Tenés alguna remera blanca?
+      Encontré 2 remeras en blanco:  ['Remera Mc Abedul', 'Remera Malabo']
+OK  [E10|      ] ¿Y alguna remera formal como para ir a la oficina?
+      Te muestro 4 de 10 remeras:  ['Remera Chapadmalal', 'Chomba Lili', 'Remera Mc Winona Lisa', 'Remera Malabo']
+OK  [E11|      ] ¿Zapatos tenés?
+      No tenemos ese producto en la tienda aún.  []
+OK  [E11|      ] ¿Y zapatillas?
+      No tenemos ese producto en la tienda aún.  []
+MAL [E12|      ] Me gustaría ver suéteres.
+      Esto es lo más parecido que encontré:  ['Jacket Sunset', 'Sweater Nadia', 'Mono Mardel', 'Remera Mc Abedul']
+      ! fuera de lo esperado: ['Jacket Sunset', 'Mono Mardel', 'Remera Mc Abedul']
+MAL [E13|      ] ¿Perfumes vendés?
+      Esto es lo más parecido que encontré:  ['Mono Bambula Strass', 'Blusa Volado Qmqp314', 'Vestido Quequén', 'Mono Yuca']
+      ! mostró productos
+      ! falta ['No tenemos']
+OK  [E14|      ] Remeras talle S estoy buscando.
+      Te muestro 4 de 5 remeras con talle S:  ['Remera Malabo', 'Remera Chapadmalal', 'Remera Mc Winona Lisa', 'Musculosa Brisa']
+OK  [E14|      ] ¿Y polleras?
+      Encontré 3 polleras:  ['Pollera Berry', 'Pollera Gabardina', 'Pollera Denim Noah']
+OK  [E15|modelo] ¿Algo para combinar con un jean negro?
+      Para combinar con un jean negro, te recomiendo la Jacket Brody Black, con su corte clásico y elástica, o la Blusa Isquia, con su silueta cruzada y estampado crudo, que añadirá un toque de estilo a tu look.  ['Jacket Brody Black', 'Blusa Isquia']
+OK  [E15|modelo] ¿Y algo para combinar con un jean azul?
+      Para combinar con un jean azul, te recomiendo la Musculosa Brisa, con su diseño de batik y lino, o la Baguette Gala, con su silueta alargada y estética minimalista.  ['Musculosa Brisa', 'Baguette Gala']
+MAL [E16|      ] Me gustaría ver blusas.
+      Te muestro 4 de 6 camisas o blusas:  ['Camisa Brillo', 'Camisa Lauco', 'Camisa Lupeni Botones', 'Camisa Petrilla']
+      ! fuera de lo esperado: ['Camisa Brillo', 'Camisa Lauco', 'Camisa Lupeni Botones', 'Camisa Petrilla']
+MAL [E16|      ] ¿Tenés blusas en talle XL?
+      Encontré 2 camisas o blusas con talle XL:  ['Camisa Lauco', 'Camisa Lupeni Botones']
+      ! mostró productos
+      ! falta ['No tenemos']
+
+examen limpio: 15/21
+TOTAL: 15/21
+Preguntas abiertas (recomendar/combinar/definir): 3, bien 2, contestadas por el modelo 3
+Respuestas del modelo con problemas de redacción (heurística): 0 de 3
+Modelo: 12.5 s en promedio, máximo 16.5 s; rechazadas por las verificaciones: 0 de 3
