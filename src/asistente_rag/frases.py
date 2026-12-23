@@ -22,7 +22,7 @@ PRENDAS = {  # nombre interno: (singular, plural)
 COLORES = {
     "negr": "negro", "blanc": "blanco", "roj": "rojo", "bordo": "bordó", "marron": "marrón",
 }
-CORTES = {"chupin", "oxford", "palazzo"}
+CORTES = {"chupin", "oxford", "palazzo", "sastre"}
 
 
 def _unir(partes: list[str]) -> str:

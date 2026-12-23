@@ -90,3 +90,12 @@ def test_pagos_envios_y_cambios_son_sin_dato_aunque_nombren_una_prenda_o_un_desc
 
 def test_sueter_es_sweater():
     assert extraer("sueter para el verano").prendas == ("sweater",)
+
+
+def test_producto_desconocido_y_conocido():
+    from asistente_rag.vocabulario import producto_desconocido
+    vocabulario = {"vestido", "campera", "roja"}
+    assert producto_desconocido("¿Perfumes vendés?", vocabulario) == "perfumes"
+    assert producto_desconocido("¿Tenés vestidos?", vocabulario) == ""
+    assert producto_desconocido("¿Qué campera roja tenés?", vocabulario) == ""
+    assert producto_desconocido("¿Tenés algo para la fiesta?", vocabulario) == ""

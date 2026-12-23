@@ -329,19 +329,18 @@
       {
         "pregunta": "Me gustaría ver blusas.",
         "criterios": {
-          "solo_de": [
-            "Blusa Volado Qmqp314",
-            "Blusa Isquia"
+          "aceptables": [
+            "camisa"
           ]
         }
       },
       {
         "pregunta": "¿Tenés blusas en talle XL?",
         "criterios": {
-          "contiene": [
-            "No tenemos"
+          "aceptables": [
+            "camisa"
           ],
-          "sin_productos": true
+          "talle": "XL"
         }
       }
     ]

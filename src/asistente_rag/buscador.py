@@ -10,6 +10,7 @@ import numpy as np
 from asistente_rag.documentos import Documento
 from asistente_rag.filtros import ESTAMPADO, Filtros, cumple, extraer, normalizar
 from asistente_rag.indice import IndiceNumpy, Resultado
+from asistente_rag.vocabulario import producto_desconocido
 
 NO_HAY_PRODUCTO = "No tenemos ese producto en la tienda aún"
 NO_HAY_DATO = "No tengo ese dato"
@@ -34,11 +35,14 @@ def buscar(
     documentos: list[Documento],
     k: int = 4,
     filtros: Filtros | None = None,
+    vocabulario: set[str] | None = None,
 ) -> Respuesta:
     """Sin `filtros`, se sacan de la pregunta con las reglas."""
     filtros = filtros or extraer(pregunta)
     if filtros.marca:
         return Respuesta([], NO_HAY_MARCA)
+    if vocabulario is not None and producto_desconocido(pregunta, vocabulario):
+        return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.bebe:
         return Respuesta([], NO_HAY_BEBE)
     if "calzado" in filtros.prendas:  # zapatos y zapatillas: la tienda no los vende

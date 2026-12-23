@@ -31,7 +31,7 @@ PRENDAS: dict[str, tuple[str, str]] = {
     "musculosa": (r"musculosas?", r"\bmusculosa"),
     "camisa": (r"camisas?|blusas?", r"\b(camisa|blusa)"),
     "top": (r"tops?", r"\btop\b"),
-    "sweater": (r"sweaters?|sueters?|pulover(es)?|buzos?", r"\b(sweater|buzo)"),
+    "sweater": (r"sweaters?|sueter(es)?|pulover(es)?|buzos?", r"\b(sweater|buzo)"),
     # Cosas que una clienta puede pedir y hoy no aparecen en el catálogo.
     "malla": (r"mallas?|bikinis?|trajes? de ban[oa]", r"\b(malla|bikini)"),
     "calzado": (r"zapatillas?|zapatos?|sandalias?", r"\b(zapatilla|zapato|sandalia)"),
@@ -54,6 +54,7 @@ MATERIALES: dict[str, str] = {
     "chupin": r"chupin",
     "oxford": r"oxford",
     "palazzo": r"palazzo",
+    "sastre": r"sastre",
     # "de jean" / "en denim": no alcanza con "combinala con un jean".
     "jean": r"\b(de|en) (jean|denim)\b",
 }
@@ -93,6 +94,7 @@ class Filtros:
     marca: bool = False
     estampado: bool = False
     barato: bool = False
+    verano: bool = False
 
 
 def extraer(pregunta: str) -> Filtros:
@@ -111,7 +113,7 @@ def extraer(pregunta: str) -> Filtros:
     if not prendas and re.search(OCASION_FIESTA, texto):
         prendas = ("vestido", "mono")  # criterio de la tienda para fiestas
 
-    precio = re.search(r"(?:menos de|hasta|maximo)\s*\$?\s*([\d.]+)\s*(mil|lucas|k\b)?", texto)
+    precio = re.search(r"(?:menos de|menor a|menores a|menor que|menos que|hasta|maximo|por debajo de|debajo de|no mas de)\s*\$?\s*([\d.]+)\s*(mil|lucas|k\b)?", texto)
     precio_max = 0.0
     if precio:
         precio_max = float(precio.group(1).replace(".", "")) * (1000 if precio.group(2) else 1)
@@ -132,6 +134,7 @@ def extraer(pregunta: str) -> Filtros:
         marca=bool(re.search(MARCAS, texto)),
         estampado=bool(re.search(r"\bestampad[oa]s?\b|\bprint\b|\bflorid[oa]s?\b", texto)),
         barato=bool(re.search(BARATO, texto)),
+        verano=bool(re.search(r"\b(verano|veraniego|veraniega|calor)\b", texto)),
     )
 
 
@@ -151,6 +154,8 @@ def cumple(documento: Documento, f: Filtros) -> bool:
     """True si el producto tiene al menos una variante que cumple todo a la vez."""
     if f.prendas and not any(_es_prenda(documento, p) for p in f.prendas):
         return False
+    if f.verano and not f.prendas and any(_es_prenda(documento, p) for p in ("campera", "chaleco", "trench", "sweater", "botas")):
+        return False  # "algo para el verano" sin prenda: no se ofrece abrigo
     if f.material:
         texto = normalizar(f"{documento.nombre} {documento.descripcion}")
         # Un producto que se llama "Jean ..." es de jean aunque la descripción no lo repita.

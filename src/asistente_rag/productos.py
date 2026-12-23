@@ -119,7 +119,7 @@ def nombre_inexistente(pregunta: str, documentos: list[Documento]) -> bool:
 
 
 def es_pregunta_de_producto(pregunta: str, hay_nombre: bool) -> bool:
-    t = normalizar(pregunta)
+    t = re.sub(r"^[^a-z0-9]+", "", normalizar(pregunta))  # sin "¿" ni comillas al principio
     if re.search(BUSCANDO, t):
         return False
     if hay_nombre:  # "¿El Vestido Quequén es de algodón?" (más que solo el nombre)

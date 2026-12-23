@@ -7,7 +7,7 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag import abiertas, contacto, productos, tienda
+from asistente_rag import abiertas, contacto, productos, tienda, vocabulario
 from asistente_rag.conversacion import Conversacion
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
 from asistente_rag.documentos import Documento, formatear_precio
@@ -47,6 +47,7 @@ class Asistente:
         self._embedder = EmbedderLocal(self._indice.modelo)
         self._whatsapp = contacto.cargar(datos)
         self._tienda = tienda.cargar(datos)
+        self._vocabulario = vocabulario.conocidas(self.documentos)
         self.respondedor = None  # RespondedorModelo para las preguntas abiertas; sin él se usan las reglas
         self.contestador = productos.contestar  # se puede cambiar por uno con modelo, para comparar
 
@@ -151,7 +152,7 @@ class Asistente:
             return abierta
         filtros, seguimiento = charla.completar(pregunta, extraer(pregunta))
         vector = self._embedder.embeber([pregunta])[0]
-        hallado = buscar(pregunta, vector, self._indice, self.documentos, filtros=filtros)
+        hallado = buscar(pregunta, vector, self._indice, self.documentos, filtros=filtros, vocabulario=self._vocabulario)
         encontrados = [self._por_id[r.fragmento.id_producto] for r in hallado.resultados]
         if hallado.mensaje:  # "no tenemos", "no hay en oferta"...
             texto = hallado.mensaje + (":" if encontrados else ".")
