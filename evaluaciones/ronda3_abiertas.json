@@ -1,0 +1,167 @@
+[
+  {
+    "nombre": "1",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué uso con la Campera Esmeralda?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "camisa",
+            "top",
+            "pantalon",
+            "jean",
+            "pollera",
+            "vestido",
+            "musculosa"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "10",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué combina con un vestido negro?",
+        "criterios": {
+          "aceptables": [
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "11",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Recomendame algo para una entrevista",
+        "criterios": {
+          "aceptables": [
+            "camisa",
+            "pantalon",
+            "vestido",
+            "chaleco"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "12",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué me pongo para ir a una fiesta de fin de año?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono",
+            "top",
+            "pollera",
+            "camisa",
+            "pantalon",
+            "jean",
+            "musculosa",
+            "remera"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "13",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué prenda recomendás en talle XL?",
+        "criterios": {
+          "talle": "XL"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "14",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué combina con un short?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "camisa",
+            "top",
+            "sweater",
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "15",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Algo para combinar con un top?",
+        "criterios": {
+          "aceptables": [
+            "pantalon",
+            "jean",
+            "pollera",
+            "short",
+            "campera",
+            "chaleco"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "16",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué me aconsejás para ir a la oficina?",
+        "criterios": {
+          "aceptables": [
+            "camisa",
+            "pantalon",
+            "vestido",
+            "chaleco"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -21,6 +21,16 @@ from asistente_rag.respuesta_modelo import RespondedorModelo
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+RELLENO = set("""para ideal perfecto perfecta ideales perfectos recomiendo recomendar sugiero opcion opciones estilo look looks
+quedan queda combinar combina combinarlo combinarla algo aqui estos estas este esta entre tambien ademas muy mucho
+puede puedes pueden sobre cada como cuando donde porque pero porque otro otra otros otras tiene tienen siempre
+cualquier ocasion ocasiones momento momentos prenda prendas producto productos elegancia elegante comodidad comodo
+comoda lugar lleva llevar usar usarlo usarla armar conjunto conjuntos outfit outfits casual versatil facil sirve
+sirven funciona fresco fresca frescura liviano liviana ligero ligera suave suaves natural noche dias tarde manana
+clasico clasica moderno moderna sofisticado sofisticada sofisticados toque detalle detalles diseno acompanar
+acompana acompanan resalta realza personalidad confianza seguridad""".split())
+
+
 def palabras(t: str) -> set[str]:
     return set(re.findall(r"[a-z]+|\d+", normalizar(t)))
 
@@ -46,7 +56,7 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
             return any(re.search(c["color"], normalizar(v["color"] or d.nombre))
                        and (not c.get("talle") or normalizar(v["talle"]) == normalizar(c["talle"])) for v in d.variantes)
         sin = [d.nombre for d in docs if not _v(d)]
-        if sin or not docs:
+        if sin or (not docs and not c.get("permite_vacio")):
             fallas.append(f"sin color {c['color']}: {sin}")
     if c.get("mas_caros"):
         caros = {d.nombre for d in sorted(por_nombre.values(), key=lambda d: -d.precio_max)[: c["mas_caros"]]}
@@ -115,6 +125,12 @@ def main() -> None:
                 if len(r["frase"].split()) < 12:
                     calidad.append("explicación demasiado corta")
                 con_calidad_mala += bool(calidad)
+            if r.get("con_modelo"):
+                respaldo = set(re.findall(r"[a-z]{5,}", normalizar(" ".join(
+                    por_nombre[p["nombre"]].nombre + " " + por_nombre[p["nombre"]].descripcion for p in r["productos"]) + " " + t["pregunta"])))
+                sin = sorted(w for w in set(re.findall(r"[a-z]{5,}", normalizar(r["frase"]))) - respaldo - RELLENO)
+                if sin:
+                    print(f"      ? sin respaldo en la ficha: {sin}")
             for x in f:
                 print(f"      ! {x}")
             for x in calidad:

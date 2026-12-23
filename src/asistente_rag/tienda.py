@@ -16,8 +16,9 @@ from asistente_rag.filtros import normalizar
 ENVIO = r"\b(envi(o|os|as|an|ar|amos|ado)|despach\w*|domicilio|me llega\w*|llegan?|mandan?|mandas)\b"
 CUOTAS = r"\b(cuotas?|tarjetas?|credito|debito|sin interes|financi\w+)\b"
 DESCUENTO = r"\b(transferencias?|descuentos?|promos?|promociones)\b"
+COMPRAR = r"\b(como (hago para |se |puedo )?compr\w+|proceso de compra|pasos para comprar)\b"
 PAGOS = r"\b(medios? de pago|formas? de pago|como (pago|pagar|se paga|compro)|pagos?|pagar|pagando|mercado ?pago|qr)\b"
-LOCAL = r"\b(local|direccion|ubicacion|ubicados?|sucursal|showroom|donde (queda|esta|estan|los encuentro)|retirar|retiro)\b"
+LOCAL = r"\b(local|fisic[ao]|presencial|visitarlos|direccion|ubicacion|ubicados?|sucursal|showroom|donde (queda|esta|estan|los encuentro)|retirar|retiro)\b"
 CAMBIOS = r"\b(cambi(o|os|ar|arlo)|devol\w+|arrepent\w+)\b"
 CONTACTO = (r"\b(whatsapp|wsp|telefono|contacto|contactar|comunicar\w*|hablar con|hablar|duena|dueno|"
             r"persona real|atencion humana|no sea un asistente|alguien real)\b")
@@ -68,6 +69,8 @@ def responder(pregunta: str, datos: dict) -> Respuesta | None:
         lineas.append(f"Pagando con tarjeta tenés {datos['cuotas_sin_interes']} cuotas sin interés.")
     if transferencia:
         lineas.append(f"Pagando con transferencia tenés {datos['descuento_transferencia']}% de descuento.")
+    if hay(COMPRAR) and datos.get("pasos_compra"):
+        lineas.append("Para comprar desde la página: " + " ".join(f"{i}. {p}" for i, p in enumerate(datos["pasos_compra"], 1)))
     if hay(PAGOS) and not (cuotas or transferencia):
         lineas.append(f"Podés pagar desde la página con {_lista(datos['medios_de_pago'])}.")
     if hay(LOCAL) and not hay(CAMBIOS):

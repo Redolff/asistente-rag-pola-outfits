@@ -66,6 +66,19 @@ class Asistente:
             return f"No tenemos {describir(filtros)}. De lo que veníamos viendo hay " + "; ".join(partes) + "."
         return f"No tenemos {describir(filtros)}."
 
+    @staticmethod
+    def _saludo(pregunta: str) -> str:
+        """"Hola" o "gracias": contesta una sola vez y no busca productos."""
+        palabras = re.findall(r"[a-z]+", normalizar(pregunta))
+        hola = {"hola", "buenas", "buen", "dia", "dias", "tardes", "noches", "hey", "que", "tal", "como", "estas", "andas"}
+        gracias = {"gracias", "muchas", "muchisimas", "chau", "chao", "adios", "hasta", "luego", "listo", "genial", "perfecto",
+                   "ok", "dale", "excelente", "buenisimo", "mil", "saludos", "bye"}
+        if palabras and len(palabras) <= 6 and set(palabras) <= hola | gracias:
+            if set(palabras) & {"gracias", "chau", "chao", "adios", "bye", "saludos"}:
+                return "¡De nada! Cualquier cosa que necesites, acá estoy."
+            return "¡Hola! Contame qué estás buscando: una prenda, un talle, un color, una ocasión…"
+        return ""
+
     def _pregunta_abierta(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
         """"¿Qué me recomendás para una boda?": el código elige candidatos reales y el modelo redacta."""
         filtros = extraer(pregunta)
@@ -138,6 +151,9 @@ class Asistente:
         inicio = time.perf_counter()
         charla = charla if charla is not None else Conversacion()
         pregunta = ortografia.corregir(pregunta, self._validas, self._vocabulario)
+        saludo = self._saludo(pregunta)
+        if saludo:
+            return {"frase": saludo, "whatsapp": "", "productos": [], "segundos": 0.0}
         de_la_tienda = tienda.responder(pregunta, self._tienda)
         if de_la_tienda:  # envíos, pagos, local, cambios: salen de la web de la tienda
             return {

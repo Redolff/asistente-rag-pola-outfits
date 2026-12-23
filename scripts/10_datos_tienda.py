@@ -49,7 +49,12 @@ def main() -> None:
     if not re.search(r"env[ií]os? a domicilio", envios, re.I):
         sys.exit("La página de envíos cambió.")
 
+    tramo = re.search(r"proceso de compra\??(.*?)Una vez acreditado", pagos, re.I | re.S)
+    pasos = [" ".join(p.split()).rstrip(".") + "." for p in (tramo.group(1).split("\n") if tramo else []) if len(p.split()) > 2]
+    if len(pasos) < 4:
+        sys.exit("No encontré los pasos de compra en la página de medios de pago.")
     datos = {
+        "pasos_compra": pasos,
         "envios_todo_el_pais": True,
         "cuotas_sin_interes": int(buscar(r"(\d+)\s*cuotas sin inter[eé]s", portada, "cuotas")),
         "descuento_transferencia": int(buscar(r"(\d+)\s*% de descuento con transferencia", portada, "descuento")),

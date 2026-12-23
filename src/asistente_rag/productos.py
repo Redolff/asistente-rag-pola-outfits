@@ -17,7 +17,9 @@ from asistente_rag.filtros import PRENDAS, normalizar
 MEDIDA = r"\b(mide|miden|medidas?|medir|largo|ancho|alto|busto|pecho|cintura|cadera|contorno|hombros?|ruedo|manga|tiro)\b"
 AJUSTE = r"\b(me (entra|queda|va|calza)|entra|calce|calza|que talle|talle me|como se (que )?talle|talla)\b"
 COMPOSICION = r"\b(tela|telas|material|composicion|compuesto|hecho|hecha|confeccion\w*|tejido)\b"
-PREGUNTA_DE_PRODUCTO = f"{MEDIDA}|{AJUSTE}|{COMPOSICION}|\\b(de que es|que lleva|de que esta)\\b"
+DISPONIBLE_COLOR = r"\b(colores|que color|en que color|de que color(es)?|color(es)? (hay|tiene|viene|vienen|disponibles))\b"
+DISPONIBLE_TALLE = r"\b(talles (hay|tiene|tienen|quedan|disponibles|vienen|viene)|que talles|en que talles|talles disponibles|hay talle)\b"
+PREGUNTA_DE_PRODUCTO = f"{MEDIDA}|{AJUSTE}|{COMPOSICION}|{DISPONIBLE_COLOR}|{DISPONIBLE_TALLE}|\\b(de que es|que lleva|de que esta)\\b"
 BUSCANDO = r"^(tenes|tienen|hay|quiero|busco|mostrame|mostra|queda|quedan|me mostras)\b"
 
 NOMBRES_GENERICOS = {
@@ -279,7 +281,7 @@ def _texto(d: Documento, pregunta: str, nombres: set[str]) -> Contestacion:
     elegidas = [p for p in sorted(puntaje, key=lambda p: (-p[0], p[1])) if p[0] > 0][:2]
     if re.search(COMPOSICION, t):  # "¿qué tela es?": la frase de composición o de confección
         tela = [(9, i, o) for i, o in enumerate(todas)
-                if re.search(r"composicion|confeccionad|%|tela|tejido", normalizar(o))]
+                if re.search(r"composicion|confeccion|%|tela|tejido", normalizar(o))]
         if not tela:
             tela = [(9, i, o) for i, o in enumerate(todas) if re.search(MATERIAL_CONOCIDO, normalizar(o))]
         elegidas = (tela[:2] or elegidas)[:2]
@@ -289,12 +291,34 @@ def _texto(d: Documento, pregunta: str, nombres: set[str]) -> Contestacion:
     return Contestacion(d, f"{d.nombre}: " + " ".join(f"«{o}»" for _, _, o in elegidas), True)
 
 
+ORDEN_TALLES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"]
+
+
+def _clave_talle(t: str):
+    return (0, ORDEN_TALLES.index(t.upper())) if t.upper() in ORDEN_TALLES else (1, int(t) if t.isdigit() else 99, t)
+
+
+def _disponible(d: Documento, t: str) -> Contestacion:
+    """Colores o talles con stock (las variantes de la ficha solo incluyen lo que hay)."""
+    if re.search(DISPONIBLE_TALLE, t):
+        talles = sorted({v["talle"] for v in d.variantes if v["talle"]}, key=_clave_talle)
+        if not talles:
+            return Contestacion(d, f"No tengo los talles de {d.nombre}.", False)
+        return Contestacion(d, f"{d.nombre} - talles disponibles: {', '.join(talles)}.", True)
+    colores = sorted({v["color"].title() for v in d.variantes if v["color"]})
+    if not colores:
+        return Contestacion(d, f"No tengo los colores de {d.nombre}.", False)
+    return Contestacion(d, f"{d.nombre} - colores disponibles: {', '.join(colores)}.", True)
+
+
 def contestar(pregunta: str, productos: list[Documento]) -> list[Contestacion]:
     nombres = {_singular(t) for d in productos for t in _tokens(d.nombre)}
     t = normalizar(pregunta)
     salida = []
     for d in productos:
-        if re.search(AJUSTE, t):
+        if re.search(DISPONIBLE_COLOR, t) or re.search(DISPONIBLE_TALLE, t):
+            salida.append(_disponible(d, t))
+        elif re.search(AJUSTE, t):
             salida.append(_ajuste(d))
         elif re.search(MEDIDA, t) and not re.search(COMPOSICION, t):
             salida.append(_medida(d, pregunta))
