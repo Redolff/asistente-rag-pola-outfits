@@ -1,0 +1,186 @@
+[
+  {
+    "nombre": "tela de la musculosa",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué tela es la Musculosa Tdcv?",
+        "contiene": [
+          "100% poliéster"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "material de la jacket",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿De qué material es la Jacket Brody Blue?",
+        "contiene": [
+          "98% algodón"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "ancho, formato 'Talle S: Ancho'",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de ancho la Campera Ecocuero Eloisa en talle M?",
+        "contiene": [
+          "54"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "largo del chaleco, tabla 'Info talles'",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué largo tiene el Chaleco Sastrero en talle 3?",
+        "contiene": [
+          "58"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "cintura del pantalón en M",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de cintura el Pantalón Génova en M?",
+        "contiene": [
+          "32"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "nylon",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿La Aurora Bag es de nylon?",
+        "contiene": [
+          "nylon"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "largo, tabla de costado",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuántos cm de largo tiene la Musculosa Tdcv en talle L?",
+        "contiene": [
+          "53"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "lino que no dice",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿El Pantalón Gaviotas es de lino?",
+        "contiene": [
+          "No tengo ese dato"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "me entra, sin tabla",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cómo sé si me entra el Pantalón Gaviotas?",
+        "contiene": [
+          "prenda similar"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "me entra, con tabla",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cómo sé si me entra la Jacket Brody Blue?",
+        "contiene": [
+          "XS 46"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "tela por prenda y material",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué tela es la campera de ecocuero?",
+        "contiene": [
+          "«Campera de ecocuero"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "producto que no existe pero comparte palabra",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide la Campera Aurora?",
+        "contiene": [
+          "No tenemos ese producto"
+        ],
+        "productos": []
+      }
+    ]
+  },
+  {
+    "nombre": "minúsculas",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "de que tela es la campera esmeralda",
+        "contiene": [
+          "bengalina"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "sin nombre ni contexto",
+    "origen": "nueva (Claude)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿qué tela es?",
+        "contiene": [
+          "¿De qué producto?"
+        ],
+        "productos": []
+      }
+    ]
+  }
+]

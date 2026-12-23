@@ -31,9 +31,19 @@ def revisar(turno: dict, respuesta: dict) -> list[str]:
     return fallas
 
 
+def _como_charla(caso: dict) -> dict:
+    """Los casos de `preguntas_producto.json` (datos_clave / respuesta) son charlas de un turno."""
+    turno = {"pregunta": caso["pregunta"], "contiene": caso.get("datos_clave", [])}
+    if caso.get("respuesta"):
+        turno["contiene"] = [caso["respuesta"]]
+    if caso["tipo"] in ("sin_dato", "sin_producto"):
+        turno["productos"] = [caso["producto"]] if caso["producto"] and caso["tipo"] == "sin_dato" else []
+    return {"nombre": f"[{caso['tipo']}] {caso['pregunta']}", "turnos": [turno]}
+
+
 def main() -> None:
     archivo = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "evaluaciones" / "preguntas_conversacion.json"
-    charlas = json.loads(archivo.read_text(encoding="utf-8"))
+    charlas = [_como_charla(c) if "turnos" not in c else c for c in json.loads(archivo.read_text(encoding="utf-8"))]
     asistente = Asistente()
     bien = total = 0
     for charla in charlas:

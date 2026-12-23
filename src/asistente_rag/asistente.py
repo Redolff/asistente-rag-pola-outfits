@@ -7,12 +7,12 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag import contacto, tienda
+from asistente_rag import contacto, productos, tienda
 from asistente_rag.conversacion import Conversacion
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
 from asistente_rag.documentos import Documento
 from asistente_rag.embeddings import EmbedderLocal
-from asistente_rag.filtros import COLORES, Filtros, extraer, normalizar
+from asistente_rag.filtros import COLORES, Filtros, cumple, extraer, normalizar
 from asistente_rag.frases import describir, frase
 from asistente_rag.indice import IndiceNumpy
 
@@ -62,6 +62,39 @@ class Asistente:
             return f"No tenemos {describir(filtros)}. De lo que veníamos viendo hay " + "; ".join(partes) + "."
         return f"No tenemos {describir(filtros)}."
 
+    def _pregunta_de_producto(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
+        """"¿Qué tela es la campera roja?": se lee la ficha del producto. None si no es de eso."""
+        nombrados = productos.nombrados(pregunta, self.documentos)
+        if not productos.es_pregunta_de_producto(pregunta, bool(nombrados)):
+            return None
+        filtros = extraer(pregunta)
+        if not nombrados and productos.nombre_inexistente(pregunta, self.documentos):
+            objetivo, aviso = [], NO_HAY_PRODUCTO + "."
+        elif nombrados:
+            objetivo, aviso = nombrados, ""
+        elif filtros.prendas or filtros.colores:  # "¿qué tela es la campera roja?"
+            objetivo = [d for d in self.documentos if cumple(d, filtros)][:4]
+            aviso = "" if objetivo else NO_HAY_PRODUCTO + "."
+        elif charla.productos:  # "¿qué tela es?" después de haber visto productos
+            objetivo, aviso = charla.productos[:4], ""
+        else:
+            objetivo, aviso = [], "¿De qué producto? Decime el nombre o qué prenda es."
+        respuestas = productos.contestar(pregunta, objetivo)
+        if respuestas:
+            charla.productos = objetivo
+        sin_dato = any(not r.tiene_dato for r in respuestas)
+        ajuste = bool(re.search(productos.AJUSTE, normalizar(pregunta)))
+        texto = aviso or "\n".join(r.texto for r in respuestas)
+        con_contacto = bool(self._whatsapp) and (sin_dato or ajuste)
+        if con_contacto:
+            texto += "\nSi te queda alguna duda, escribile a la dueña por WhatsApp."
+        return {
+            "frase": texto,
+            "whatsapp": self._whatsapp if con_contacto else "",
+            "productos": [ficha_para_mostrar(r.producto, filtros.colores) for r in respuestas],
+            "segundos": round(time.perf_counter() - inicio, 1),
+        }
+
     def responder(self, pregunta: str, charla: Conversacion | None = None) -> dict:
         inicio = time.perf_counter()
         charla = charla if charla is not None else Conversacion()
@@ -73,6 +106,9 @@ class Asistente:
                 "productos": [],
                 "segundos": round(time.perf_counter() - inicio, 1),
             }
+        de_producto = self._pregunta_de_producto(pregunta, charla, inicio)
+        if de_producto:
+            return de_producto
         filtros, seguimiento = charla.completar(pregunta, extraer(pregunta))
         vector = self._embedder.embeber([pregunta])[0]
         hallado = buscar(pregunta, vector, self._indice, self.documentos, filtros=filtros)
