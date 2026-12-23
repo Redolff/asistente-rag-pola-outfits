@@ -79,6 +79,16 @@ class Asistente:
             return "¡Hola! Contame qué estás buscando: una prenda, un talle, un color, una ocasión…"
         return ""
 
+    @staticmethod
+    def _identidad(pregunta: str) -> str:
+        """"¿Sos un bot o una persona?": decirlo claro, sin mandar a nadie a ningún lado."""
+        t = normalizar(pregunta)
+        if re.search(r"\b(sos|eres|es|hablo con|hablando con|estoy con)\b.*\b(bot|robot|persona|humano|humana|real|ia|inteligencia artificial|asistente|maquina|programa)\b"
+                     r"|\b(bot|robot)\b.*\b(duena|persona|humano)\b|\b(duena|persona|humano)\b.*\b(bot|robot)\b", t):
+            return ("Soy un asistente automático (un programa), no una persona. Te ayudo con el catálogo de la tienda: "
+                    "prendas, talles, colores, precios y medidas. Si querés hablar con la dueña, podés escribirle por WhatsApp.")
+        return ""
+
     def _pregunta_abierta(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
         """"¿Qué me recomendás para una boda?": el código elige candidatos reales y el modelo redacta."""
         filtros = extraer(pregunta)
@@ -156,6 +166,9 @@ class Asistente:
         saludo = self._saludo(pregunta)
         if saludo:
             return {"frase": saludo, "whatsapp": "", "productos": [], "segundos": 0.0}
+        quien = self._identidad(pregunta)
+        if quien:
+            return {"frase": quien, "whatsapp": self._whatsapp, "productos": [], "segundos": 0.0}
         de_la_tienda = tienda.responder(pregunta, self._tienda)
         if de_la_tienda:  # envíos, pagos, local, cambios: salen de la web de la tienda
             return {

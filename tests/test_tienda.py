@@ -47,3 +47,11 @@ def test_una_prenda_nueva_corta_la_herencia():
     charla.recordar(extraer("campera roja"), [])
     filtros, hereda = charla.completar("y pantalones negros?", extraer("y pantalones negros?"))
     assert not hereda and filtros.prendas == ("pantalon",)
+
+
+def test_pregunta_si_es_bot_o_persona():
+    from asistente_rag.asistente import Asistente
+    for q in ["¿Es un bot o la dueña?", "sos una persona?", "estoy hablando con un robot?", "sos real?"]:
+        assert Asistente._identidad(q), q
+    for q in ["¿tenés camisas?", "una camisa de persona grande", "quiero hablar con la dueña"]:
+        assert not Asistente._identidad(q), q
