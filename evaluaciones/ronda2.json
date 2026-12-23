@@ -1,0 +1,812 @@
+[
+  {
+    "nombre": "1",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Vestido azul talle M",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ],
+          "color": "azul",
+          "talle": "M",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "2",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés pantalón celeste?",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ],
+          "color": "celest",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "3",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "camisa negra talle L",
+        "criterios": {
+          "aceptables": [
+            "camisa"
+          ],
+          "color": "negr",
+          "talle": "L",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "4",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Algo en beige",
+        "criterios": {
+          "color": "beige|arena|crudo"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "5",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "jean negro",
+        "criterios": {
+          "aceptables": [
+            "jean"
+          ],
+          "color": "negr",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "6",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés chalecos grises?",
+        "criterios": {
+          "aceptables": [
+            "chaleco"
+          ],
+          "color": "gris",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "7",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "pantalon palazo",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "8",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "camisa blnaca",
+        "criterios": {
+          "aceptables": [
+            "camisa"
+          ],
+          "color": "blanc"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "9",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "pantalones menos de 120 mil",
+        "criterios": {
+          "aceptables": [
+            "pantalon",
+            "jean"
+          ],
+          "precio_max": 120000
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "10",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "vestido hasta 100 mil talle M",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ],
+          "precio_max": 100000,
+          "talle": "M",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "11",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés vestidos de novia?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "12",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés trajes de baño?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "13",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Vendés carteras?",
+        "criterios": {
+          "aceptables": [
+            "cartera",
+            "tote",
+            "mochila"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "14",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué remeras tenés en talle L?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa"
+          ],
+          "talle": "L"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "15",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "busco una pollera negra",
+        "criterios": {
+          "aceptables": [
+            "pollera"
+          ],
+          "color": "negr",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "16",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Hay algo en oferta?",
+        "criterios": {
+          "contiene": [
+            "No hay"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "17",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Puedo retirar en el local?",
+        "criterios": {
+          "contiene": [
+            "local"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "18",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tienen tienda física?",
+        "criterios": {
+          "contiene": [
+            "local"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "19",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuál es el mail de la tienda?",
+        "criterios": {
+          "contiene": [
+            "@"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "20",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cómo hago para comprar?",
+        "criterios": {
+          "contiene": [
+            "pagar"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "21",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Hacen envíos al exterior?",
+        "criterios": {
+          "contiene": [
+            "todo el país"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "22",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Hay descuento si pago en efectivo?",
+        "criterios": {
+          "contiene": [
+            "No tengo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "23",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuántas cuotas puedo pagar?",
+        "criterios": {
+          "contiene": [
+            "3 cuotas"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "24",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero un pantalón negro",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ],
+          "color": "negr"
+        }
+      },
+      {
+        "pregunta": "¿Y en talle XL?",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ],
+          "color": "negr",
+          "talle": "XL"
+        }
+      },
+      {
+        "pregunta": "¿Qué tela es el Pantalón Gaviotas?",
+        "criterios": {
+          "contiene": [
+            "silver"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "25",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Mostrame remeras",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y de color blanco?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa"
+          ],
+          "color": "blanc"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "26",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés shorts?",
+        "criterios": {
+          "aceptables": [
+            "short"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y polleras?",
+        "criterios": {
+          "aceptables": [
+            "pollera"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "27",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto sale el Vestido Quequén?",
+        "criterios": {
+          "contiene": [
+            "$"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "28",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Hola",
+        "criterios": {
+          "contiene": [
+            "hola"
+          ]
+        }
+      },
+      {
+        "pregunta": "Gracias, chau",
+        "criterios": {
+          "contiene": [
+            "gracias"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "29",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno busto el Vestido Quequén en talle M?",
+        "criterios": {
+          "contiene": [
+            "98"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "30",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Campera Esmeralda, contorno busto en L?",
+        "criterios": {
+          "contiene": [
+            "92"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "31",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Campera Rada Tilly, contorno busto en XL?",
+        "criterios": {
+          "contiene": [
+            "106"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "32",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Vestido Quequén, contorno busto en XL?",
+        "criterios": {
+          "contiene": [
+            "106"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "33",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno cadera el Vestido Quequén en talle S?",
+        "criterios": {
+          "contiene": [
+            "92"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "34",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno busto el Campera Rada Tilly en talle M?",
+        "criterios": {
+          "contiene": [
+            "96"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "35",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "que material tiene Musculosa Tdcv",
+        "criterios": {
+          "contiene": [
+            "100",
+            "poliester"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "36",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "que material tiene Mono Yuca",
+        "criterios": {
+          "contiene": [
+            "55",
+            "lino"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "37",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Campera Vera Print de que esta hecho?",
+        "criterios": {
+          "contiene": [
+            "98",
+            "algodon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "38",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Pantalón Lino Ares P342 de que esta hecho?",
+        "criterios": {
+          "contiene": [
+            "52",
+            "poliester"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "39",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "que material tiene Jacket Brody Black",
+        "criterios": {
+          "contiene": [
+            "98",
+            "algodon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "40",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿En qué colores viene Musculosa Bambula Bordada?",
+        "criterios": {
+          "contiene": [
+            "chocolate",
+            "negro"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "41",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿En qué colores viene Musculosa Brisa?",
+        "criterios": {
+          "contiene": [
+            "azul",
+            "negro"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "42",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿En qué colores viene Pantalón Lino Ares P342?",
+        "criterios": {
+          "contiene": [
+            "beige",
+            "negro",
+            "verde musgo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "43",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué talles hay de Campera Rada Tilly?",
+        "criterios": {
+          "contiene": [
+            "l",
+            "m",
+            "s",
+            "xl"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "44",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué talles hay de Remera Chapadmalal?",
+        "criterios": {
+          "contiene": [
+            "l",
+            "m",
+            "s",
+            "xl"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "45",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué talles hay de Pantalón Gaviotas?",
+        "criterios": {
+          "contiene": [
+            "l",
+            "m",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    ]
+  }
+]
