@@ -7,12 +7,13 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag import contacto
-from asistente_rag.buscador import NO_HAY_DATO, buscar
+from asistente_rag import contacto, tienda
+from asistente_rag.conversacion import Conversacion
+from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
 from asistente_rag.documentos import Documento
 from asistente_rag.embeddings import EmbedderLocal
-from asistente_rag.filtros import COLORES, extraer, normalizar
-from asistente_rag.frases import frase
+from asistente_rag.filtros import COLORES, Filtros, extraer, normalizar
+from asistente_rag.frases import describir, frase
 from asistente_rag.indice import IndiceNumpy
 
 DATOS = Path(__file__).resolve().parents[2] / "data"
@@ -45,17 +46,44 @@ class Asistente:
         self._indice = IndiceNumpy.cargar(datos / "indice")
         self._embedder = EmbedderLocal(self._indice.modelo)
         self._whatsapp = contacto.cargar(datos)
+        self._tienda = tienda.cargar(datos)
 
-    def responder(self, pregunta: str) -> dict:
+    @staticmethod
+    def _sin_variante(anteriores: list[Documento], filtros: Filtros) -> str:
+        """Repregunta sin resultados ("¿en talle M?"): decir qué hay de lo que se venía viendo."""
+        partes = []
+        for d in anteriores:
+            colores = {v["color"] for v in d.variantes if not filtros.colores or all(
+                re.search(COLORES[c], normalizar(v["color"])) for c in filtros.colores)}
+            talles = sorted({v["talle"] for v in d.variantes if v["color"] in colores}) if colores else []
+            if talles:
+                partes.append(f"{d.nombre}: talles {', '.join(talles)}")
+        if partes:
+            return f"No tenemos {describir(filtros)}. De lo que veníamos viendo hay " + "; ".join(partes) + "."
+        return f"No tenemos {describir(filtros)}."
+
+    def responder(self, pregunta: str, charla: Conversacion | None = None) -> dict:
         inicio = time.perf_counter()
+        charla = charla if charla is not None else Conversacion()
+        de_la_tienda = tienda.responder(pregunta, self._tienda)
+        if de_la_tienda:  # envíos, pagos, local, cambios: salen de la web de la tienda
+            return {
+                "frase": " ".join(de_la_tienda.lineas),
+                "whatsapp": self._whatsapp if de_la_tienda.contacto else "",
+                "productos": [],
+                "segundos": round(time.perf_counter() - inicio, 1),
+            }
+        filtros, seguimiento = charla.completar(pregunta, extraer(pregunta))
         vector = self._embedder.embeber([pregunta])[0]
-        hallado = buscar(pregunta, vector, self._indice, self.documentos)
-        filtros = extraer(pregunta)
+        hallado = buscar(pregunta, vector, self._indice, self.documentos, filtros=filtros)
         encontrados = [self._por_id[r.fragmento.id_producto] for r in hallado.resultados]
         if hallado.mensaje:  # "no tenemos", "no hay en oferta"...
             texto = hallado.mensaje + (":" if encontrados else ".")
         else:
             texto = frase(filtros, len(encontrados), hallado.total)
+        if seguimiento and hallado.mensaje == NO_HAY_PRODUCTO and charla.productos:
+            texto = self._sin_variante(charla.productos, filtros)
+        charla.recordar(filtros, encontrados)
         con_contacto = hallado.mensaje == NO_HAY_DATO and self._whatsapp
         if con_contacto:  # lo que el catálogo no sabe, lo puede coordinar la dueña
             texto += " Para consultarlo, escribile a la dueña por WhatsApp."

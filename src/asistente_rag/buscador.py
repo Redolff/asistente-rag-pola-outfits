@@ -33,6 +33,8 @@ def buscar(
 ) -> Respuesta:
     """Sin `filtros`, se sacan de la pregunta con las reglas."""
     filtros = filtros or extraer(pregunta)
+    if filtros.sin_dato and filtros.destacado:  # "destacados para Navidad": el catálogo no marca destacados
+        return Respuesta([], "No hay productos destacados por el momento")
     if filtros.sin_dato:
         return Respuesta([], NO_HAY_DATO)
     # "¿Qué hay en oferta o destacado?" sin pedir nada concreto: no se muestran productos

@@ -31,6 +31,7 @@
 <div id="respuestas" aria-live="polite"></div>
 <script>
 const $ = (id) => document.getElementById(id);
+const charla = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()));  // una charla por pestaña
 // Todo se inserta como texto (textContent), nunca como HTML.
 function crear(etiqueta, texto, clase) {
   const e = document.createElement(etiqueta);
@@ -58,7 +59,7 @@ $("formulario").addEventListener("submit", async (evento) => {
   $("respuestas").prepend(bloque);
   $("boton").disabled = true;
   try {
-    const r = await fetch("/preguntar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta }) });
+    const r = await fetch("/preguntar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, charla }) });
     if (!r.ok) throw new Error(r.status);
     const datos = await r.json();
     estado.textContent = datos.frase;

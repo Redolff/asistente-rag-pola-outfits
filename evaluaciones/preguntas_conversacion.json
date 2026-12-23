@@ -1,64 +1,197 @@
 [
   {
     "nombre": "Campera roja",
+    "origen": "fede",
+    "revisada": false,
     "turnos": [
       {
         "pregunta": "campera roja tenes?",
-        "esperado": "Campera Esmeralda (única roja)"
+        "productos": [
+          "Campera Esmeralda"
+        ]
       },
       {
         "pregunta": "en talle M?",
-        "esperado": "No: la Campera Esmeralda roja viene en L y XL",
-        "necesita": "recordar el producto"
+        "contiene": [
+          "L, XL"
+        ],
+        "productos": [],
+        "nota": "no hay roja en M: decir qué talles tiene"
       },
       {
         "pregunta": "y blanca?",
-        "esperado": "Camperas blancas: Rada Tilly y Esmeralda",
-        "necesita": "recordar que hablamos de camperas"
+        "productos": [
+          "Campera Esmeralda",
+          "Campera Rada Tilly"
+        ],
+        "nota": "hereda 'campera'"
       },
       {
         "pregunta": "Que tela es?",
-        "esperado": "Ambigua: Rada Tilly es de gabardina y Esmeralda de bengalina con elastano. Contestar las dos o preguntar de cuál",
-        "necesita": "recordar y decidir qué hacer si hay dos"
+        "contiene": [
+          "gabardina",
+          "bengalina"
+        ],
+        "nota": "hay dos camperas a la vista: contestar las dos (paso siguiente)"
       }
     ]
   },
   {
     "nombre": "Pagos",
+    "origen": "fede",
+    "revisada": false,
     "turnos": [
       {
         "pregunta": "si te pago en transferencia tengo descuento?",
-        "esperado": "No tengo ese dato + WhatsApp"
+        "contiene": [
+          "15%"
+        ]
       },
       {
         "pregunta": "y pagando con tarjeta tengo cuotas?",
-        "esperado": "No tengo ese dato + WhatsApp"
+        "contiene": [
+          "3 cuotas sin interés"
+        ]
       }
     ]
   },
   {
     "nombre": "Compra y entrega",
+    "origen": "fede",
+    "revisada": false,
     "turnos": [
       {
         "pregunta": "Pago por la pagina?",
-        "esperado": "No tengo ese dato + WhatsApp"
+        "contiene": [
+          "Mercado Pago"
+        ]
       },
       {
         "pregunta": "a donde me llega el pedido?",
-        "esperado": "No tengo ese dato + WhatsApp"
+        "contiene": [
+          "domicilio"
+        ]
       }
     ]
   },
   {
     "nombre": "Local y cambios",
+    "origen": "fede",
+    "revisada": false,
     "turnos": [
       {
         "pregunta": "Donde queda el local?",
-        "esperado": "No tengo ese dato + WhatsApp"
+        "contiene": [
+          "El local está en"
+        ]
       },
       {
         "pregunta": "necesito cambiar el talle de la pollera que me compre",
-        "esperado": "No tengo ese dato + WhatsApp (cambios)"
+        "contiene": [
+          "15 días"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Envío al sur",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Envias productos al sur, soy de Rio Negro?",
+        "contiene": [
+          "todo el país"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Pantalón negro",
+    "origen": "nueva",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "pantalón negro",
+        "nota": "se miran los nombres abajo"
+      },
+      {
+        "pregunta": "y en talle XXL?",
+        "productos": [
+          "Pantalón Lino Ares P342",
+          "Pantalón Gaviotas"
+        ]
+      },
+      {
+        "pregunta": "y de color azul?",
+        "nota": "debe reemplazar el color y mantener el talle XXL"
+      }
+    ]
+  },
+  {
+    "nombre": "Tienda: variantes",
+    "origen": "nueva",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "hacen envíos a Córdoba?",
+        "contiene": [
+          "todo el país"
+        ]
+      },
+      {
+        "pregunta": "cuánto sale el envío?",
+        "contiene": [
+          "no lo tengo"
+        ]
+      },
+      {
+        "pregunta": "a qué hora abren?",
+        "contiene": [
+          "no lo tengo"
+        ]
+      },
+      {
+        "pregunta": "aceptan mercado pago?",
+        "contiene": [
+          "Mercado Pago"
+        ]
+      },
+      {
+        "pregunta": "puedo devolver una camisa?",
+        "contiene": [
+          "15 días"
+        ]
+      },
+      {
+        "pregunta": "tienen whatsapp?",
+        "contiene": [
+          "WhatsApp"
+        ]
+      },
+      {
+        "pregunta": "hay descuentos?",
+        "contiene": [
+          "15%"
+        ]
+      },
+      {
+        "pregunta": "se puede pagar con QR?",
+        "contiene": [
+          "QR"
+        ]
+      },
+      {
+        "pregunta": "tienen local?",
+        "contiene": [
+          "El local está en"
+        ]
+      },
+      {
+        "pregunta": "cuánto tarda en llegar?",
+        "contiene": [
+          "no lo tengo"
+        ]
       }
     ]
   }

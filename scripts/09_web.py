@@ -9,6 +9,7 @@ from pathlib import Path
 from threading import Lock
 
 from asistente_rag.asistente import Asistente
+from asistente_rag.conversacion import Conversacion
 
 PAGINA = Path(__file__).resolve().parent.parent / "web" / "index.html"
 DIRECCION = ("127.0.0.1", 8000)
@@ -17,6 +18,7 @@ MAX_PREGUNTA = 300
 
 class Manejador(BaseHTTPRequestHandler):
     asistente: Asistente
+    charlas: dict[str, Conversacion] = {}  # una por pestaña del navegador
     turno = Lock()  # de a una pregunta: el modelo de embeddings corre en CPU
 
     def _enviar(self, codigo: int, tipo: str, cuerpo: bytes) -> None:
@@ -39,13 +41,18 @@ class Manejador(BaseHTTPRequestHandler):
             return self._enviar(404, "text/plain", b"No existe")
         try:
             largo = min(int(self.headers.get("Content-Length", 0)), 4096)
-            pregunta = json.loads(self.rfile.read(largo))["pregunta"].strip()[:MAX_PREGUNTA]
+            pedido = json.loads(self.rfile.read(largo))
+            pregunta = pedido["pregunta"].strip()[:MAX_PREGUNTA]
+            charla_id = str(pedido.get("charla", ""))[:40]
         except (ValueError, KeyError, TypeError, AttributeError):
             return self._enviar(400, "text/plain", b"Pedido invalido")
         if not pregunta:
             return self._enviar(400, "text/plain", b"Falta la pregunta")
         with self.turno:
-            respuesta = self.asistente.responder(pregunta)
+            if len(self.charlas) > 200:  # no crecer sin límite
+                self.charlas.clear()
+            charla = self.charlas.setdefault(charla_id, Conversacion())
+            respuesta = self.asistente.responder(pregunta, charla)
         self._enviar(200, "application/json", json.dumps(respuesta).encode())
 
 

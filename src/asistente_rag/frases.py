@@ -29,16 +29,8 @@ def _unir(partes: list[str]) -> str:
     return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1]
 
 
-def frase(filtros: Filtros, mostrados: int, total: int) -> str:
-    """'Encontré 3 camperas de jean:' / 'Te muestro 4 de 11 remeras en blanco:'."""
-    concreto = any(
-        (filtros.prendas, filtros.colores, filtros.material, filtros.talle,
-         filtros.precio_max, filtros.oscuro, filtros.claro)
-    )
-    if not concreto:  # solo búsqueda por significado: no prometer que cumple algo
-        return "Esto es lo más parecido que encontré:"
-
-    forma = 0 if total == 1 else 1
+def describir(filtros: Filtros, forma: int = 1) -> str:
+    """'camperas de jean en blanco con talle M' (forma 0: singular, 1: plural)."""
     if filtros.prendas:
         que = _unir([PRENDAS.get(p, (p, p))[forma] for p in filtros.prendas])
     else:
@@ -55,6 +47,18 @@ def frase(filtros: Filtros, mostrados: int, total: int) -> str:
         que += f" con talle {filtros.talle.upper()}"
     if filtros.precio_max:
         que += f" hasta {formatear_precio(filtros.precio_max)}"
+    return que
+
+
+def frase(filtros: Filtros, mostrados: int, total: int) -> str:
+    """'Encontré 3 camperas de jean:' / 'Te muestro 4 de 11 remeras en blanco:'."""
+    concreto = any(
+        (filtros.prendas, filtros.colores, filtros.material, filtros.talle,
+         filtros.precio_max, filtros.oscuro, filtros.claro)
+    )
+    if not concreto:  # solo búsqueda por significado: no prometer que cumple algo
+        return "Esto es lo más parecido que encontré:"
+    que = describir(filtros, 0 if total == 1 else 1)
     if total > mostrados:
         return f"Te muestro {mostrados} de {total} {que}:"
     return f"Encontré {total} {que}:"
