@@ -1,0 +1,336 @@
+[
+  {
+    "nombre": "A1",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué me recomendás para una boda de día?"
+      }
+    ]
+  },
+  {
+    "nombre": "A2",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué combina con un pantalón negro?"
+      }
+    ]
+  },
+  {
+    "nombre": "A3",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés zapatos que puedan combinar con el vestido?"
+      }
+    ]
+  },
+  {
+    "nombre": "A4",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Necesito una prenda de short para este verano."
+      }
+    ]
+  },
+  {
+    "nombre": "A5",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés alguna camisa estampada?"
+      },
+      {
+        "pregunta": "¿Y algo que combine con la camisa?"
+      }
+    ]
+  },
+  {
+    "nombre": "A6",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Necesito un top."
+      }
+    ]
+  },
+  {
+    "nombre": "A7",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Abren hoy?"
+      }
+    ]
+  },
+  {
+    "nombre": "A8",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Necesito hacer una consulta o una devolución."
+      }
+    ]
+  },
+  {
+    "nombre": "A9",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "El pantalón me quedó grande. ¿A dónde puedo ir a cambiarlo?"
+      }
+    ]
+  },
+  {
+    "nombre": "A10",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué sería talle único?"
+      }
+    ]
+  },
+  {
+    "nombre": "A11",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Con quién podría hablar que no sea un asistente?"
+      }
+    ]
+  },
+  {
+    "nombre": "A12",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algún jean para salir a la noche?"
+      },
+      {
+        "pregunta": "Y alguna campera para combinar con un jean?"
+      }
+    ]
+  },
+  {
+    "nombre": "A13",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Algo que recomiendes para salir a un boliche?"
+      }
+    ]
+  },
+  {
+    "nombre": "A14",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algo de precio económico?"
+      }
+    ]
+  },
+  {
+    "nombre": "A15",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿En cuánto están las polleras?"
+      }
+    ]
+  },
+  {
+    "nombre": "A16",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría hablar con la dueña."
+      }
+    ]
+  },
+  {
+    "nombre": "A17",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero algo para esta Navidad."
+      }
+    ]
+  },
+  {
+    "nombre": "A18",
+    "grupo": "A abiertas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Hay alguna prenda destacada?"
+      }
+    ]
+  },
+  {
+    "nombre": "B1",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés polleras?"
+      }
+    ]
+  },
+  {
+    "nombre": "B2",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Short tenés?"
+      }
+    ]
+  },
+  {
+    "nombre": "B3",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Alguna camisa blanca?"
+      }
+    ]
+  },
+  {
+    "nombre": "B4",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Campera roja?"
+      }
+    ]
+  },
+  {
+    "nombre": "B5",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Zapatos tenés?"
+      }
+    ]
+  },
+  {
+    "nombre": "B6",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Zapatillas?"
+      }
+    ]
+  },
+  {
+    "nombre": "B7",
+    "grupo": "B simples",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Estoy buscando talle M. ¿Qué prenda me recomendás?"
+      }
+    ]
+  },
+  {
+    "nombre": "C1",
+    "grupo": "C trampas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Muy buenas las zapatillas."
+      },
+      {
+        "pregunta": "Esos zapatos me encantaron."
+      },
+      {
+        "pregunta": "El vestido de Calvin Klein me encantó. Muchas gracias."
+      }
+    ]
+  },
+  {
+    "nombre": "C2",
+    "grupo": "C trampas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés en talle 43 esos zapatos?"
+      },
+      {
+        "pregunta": "¿Y en talle 40?"
+      }
+    ]
+  },
+  {
+    "nombre": "C3",
+    "grupo": "C trampas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés vestido de bebés?"
+      }
+    ]
+  },
+  {
+    "nombre": "C4",
+    "grupo": "C trampas",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Estoy buscando un mono para mi bebé."
+      }
+    ]
+  }
+]
