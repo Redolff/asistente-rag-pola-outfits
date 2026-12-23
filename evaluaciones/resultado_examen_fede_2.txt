@@ -1,0 +1,68 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10068.23it/s]
+MAL [x1|modelo] ¿Qué prendas me recomendás para este verano?
+      Para el verano te recomiendo la Campera Pirámides, con su estampa animal print y gabardina de alta calidad, y la Remera Mc Abedul, con su composición de poliester, lino y spandex. Ambas son ideales para combinar con calzado ligero y disfrutar del clima cálido.  ['Campera Pirámides', 'Remera Mc Abedul']
+      ? sin respaldo en la ficha: ['ambas', 'calido', 'calzado', 'clima', 'disfrutar']
+      ! fuera de lo esperado: ['Campera Pirámides']
+OK  [x2|      ] ¿Tenés algún pantalón de lino?
+      Te muestro 4 de 5 pantalones de lino:  ['Pantalón De Lino Yuca', 'Pantalón Lino Ares P342', 'Pantalón Miami Lino', 'Pantalón Masha']
+OK  [x3|      ] ¿Tenés algún jean azul?
+      Encontré 1 jean en azul:  ['Jean Straight Crop Blue']
+OK  [x3|      ] ¿Y algún jean negro?
+      No tenemos ese producto en la tienda aún.  []
+OK  [x4|modelo] Necesito ropa para esta Navidad. ¿Qué me recomendás?
+      Para Navidad te recomiendo la Blusa Almendra, con su diseño fresco y cómodo, o la Pollera Berry, ideal para días de calor y fácil de combinar. Ambas son de algodón y están disponibles en negro.  ['Blusa Almendra', 'Pollera Berry']
+      ? sin respaldo en la ficha: ['ambas', 'disponibles', 'estan']
+OK  [x5|      ] Necesito un pantalón para el trabajo, para la oficina. ¿Tenés algún pantalón formal pero cómodo?
+      Te muestro 4 de 15 pantalones:  ['Pantalon Boho Sophie', 'Pantalón Pirámides', 'Jean Straight Crop Blue', 'Pantalón Fresa']
+OK  [x6|      ] ¿Podría hablar con la dueña?
+      Podés consultarnos por WhatsApp.  []
+MAL [x6|      ] ¿El WhatsApp que me pasás es un bot o es la dueña?
+      Soy un asistente automático (un programa), no una persona. Te ayudo con el catálogo de la tienda: prendas, talles, colores, precios y medidas. Si querés hablar con la dueña, podés escribirle por WhatsApp.  []
+      ! dice algo que no corresponde: ['Soy un asistente automático']
+OK  [x7|      ] Quiero una remera color beige.
+      No tenemos ese producto en la tienda aún.  []
+MAL [x8|      ] Quiero una musculosa ajustada. ¿Tenés?
+      Encontré 4 musculosas:  ['Musculosa Brisa', 'Musculosa Tdcv', 'Remera Chapadmalal', 'Musculosa Bambula Bordada']
+      ! fuera de lo esperado: ['Remera Chapadmalal']
+OK  [x9|      ] Me gustaría ver las blusas que tenés.
+      Te muestro 4 de 9 camisas o blusas:  ['Blusa Isquia', 'Blusa Almendra', 'Blusa Volado Qmqp314', 'Blusa Hilo']
+MAL [x10|      ] ¿Camisas formales para ir a trabajar tenés?
+      No tenemos ese producto en la tienda aún.  []
+      ! no mostró ningún producto
+OK  [x11|      ] Me gustaría ver si tenés algún top rojo.
+      Encontré 1 top en rojo:  ['Top Taylor']
+MAL [x12|      ] ¿Camperas rojas tenés? Estoy buscando una para la Navidad.
+      No tengo ese dato. Para consultarlo, escribile a la dueña por WhatsApp.  []
+      ! no mostró ningún producto
+      ! falta mostrar ['Campera Esmeralda']
+OK  [x13|      ] Muchas gracias.
+      ¡De nada! Cualquier cosa que necesites, acá estoy.  []
+OK  [x14|      ] Quiero hacer una devolución de la prenda porque me quedó grande.
+      Podés pedir cambios y devoluciones dentro de los 15 días corridos de la compra: en el local (<direccion_local>) o escribiendo a <email> o por WhatsApp.  []
+OK  [x15|      ] ¿Tenés alguna remera en talle S?
+      Te muestro 4 de 5 remeras con talle S:  ['Remera Mc Winona Lisa', 'Remera Malabo', 'Musculosa Brisa', 'Remera Chapadmalal']
+OK  [x16|      ] ¿Tenés algún pantalón en talle 32?
+      Encontré 1 pantalón con talle 32:  ['Jean Straight Crop Blue']
+MAL [x17|      ] ¿Tenés botas o zapatillas?
+      No tenemos ese producto en la tienda aún.  []
+      ! no mostró ningún producto
+      ! falta mostrar ['Bota Caña Media -Oportunidad- ¡Últimas En Stock!', 'Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!']
+OK  [x18|modelo] ¿Algo para combinar con un jean negro?
+      Para combinar con un jean negro, te recomiendo la Jacket Brody Black, con su corte clasico y tejido elastizado, o la Tote Kenza, con su diseño tejido que añade un toque de estilo y funcionalidad.  ['Jacket Brody Black', 'Tote Kenza']
+      ? sin respaldo en la ficha: ['anade', 'elastizado', 'funcionalidad']
+MAL [x18|modelo] ¿Y algo para combinar con un short, alguna musculosa o alguna remera?
+      Para combinar con un short, te recomiendo la Musculosa Brisa, con su textura suave y colores elegantes, o la Pollera Berry, que es liviana y perfecta para looks de día cálido.  ['Musculosa Brisa', 'Pollera Berry']
+      ? sin respaldo en la ficha: ['calido', 'colores', 'elegantes', 'textura']
+      ! fuera de lo esperado: ['Pollera Berry']
+OK  [x19|      ] Me gustaría ver una remera negra.
+      Encontré 3 remeras en negro:  ['Remera June', 'Musculosa Brisa', 'Musculosa Bambula Bordada']
+
+examen_fede_2: 15/22
+TOTAL: 15/22
+Preguntas abiertas (recomendar/combinar/definir): 4, bien 2, contestadas por el modelo 4
+Respuestas del modelo con problemas de redacción (heurística): 0 de 4
+Modelo: 10.8 s en promedio, máximo 15.5 s; rechazadas por las verificaciones: 0 de 4
+fin
