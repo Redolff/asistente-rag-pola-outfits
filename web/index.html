@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente Pola Outfits (prueba local)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 900px; padding: 24px 16px; background: #faf7f4; color: #2b2522; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .nota { color: #6d625c; margin: 0 0 20px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 12px; font-size: 1rem; border: 1px solid #cfc4bd; border-radius: 8px; }
+  button { padding: 12px 20px; font-size: 1rem; border: 0; border-radius: 8px; background: #7a3b4f; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .pregunta { margin: 28px 0 4px; font-weight: 600; }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .producto { background: #fff; border: 1px solid #e6ded8; border-radius: 10px; overflow: hidden; }
+  .producto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .producto div { padding: 10px; font-size: .88rem; }
+  .producto p { margin: 4px 0; }
+  .tiempo { color: #8a7f78; font-size: .8rem; }
+</style>
+</head>
+<body>
+<h1>Asistente Pola Outfits</h1>
+<p class="nota">Prueba local sobre el catálogo público. Ejemplo: "¿algún pantalón de lino?"</p>
+<form id="formulario">
+  <input id="pregunta" maxlength="300" placeholder="Escribí tu pregunta" aria-label="Pregunta" autofocus required>
+  <button id="boton">Preguntar</button>
+</form>
+<div id="respuestas" aria-live="polite"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+// Todo se inserta como texto (textContent), nunca como HTML.
+function crear(etiqueta, texto, clase) {
+  const e = document.createElement(etiqueta);
+  if (texto) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+function tarjeta(p) {
+  const t = crear("article", "", "producto");
+  const img = crear("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+  const datos = crear("div");
+  datos.append(crear("strong", p.nombre), ...p.detalles.map((d) => crear("p", d)));
+  const enlace = crear("a", "Ver en la tienda"); enlace.href = p.url; enlace.target = "_blank"; enlace.rel = "noopener";
+  datos.append(enlace);
+  t.append(img, datos);
+  return t;
+}
+$("formulario").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const pregunta = $("pregunta").value.trim();
+  if (!pregunta) return;
+  const bloque = crear("section");
+  const estado = crear("p", "Buscando…");
+  bloque.append(crear("p", pregunta, "pregunta"), estado);
+  $("respuestas").prepend(bloque);
+  $("boton").disabled = true;
+  try {
+    const r = await fetch("/preguntar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta }) });
+    if (!r.ok) throw new Error(r.status);
+    const datos = await r.json();
+    estado.textContent = datos.frase;
+    const grilla = crear("div", "", "grilla");
+    grilla.append(...datos.productos.map(tarjeta));
+    bloque.append(grilla, crear("p", `Respondido en ${datos.segundos} s`, "tiempo"));
+    $("pregunta").value = "";
+  } catch (error) {
+    estado.textContent = "No pude responder. Fijate que el asistente siga prendido.";
+  } finally {
+    $("boton").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

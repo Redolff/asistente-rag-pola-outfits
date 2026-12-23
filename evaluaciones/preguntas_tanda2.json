@@ -1,0 +1,342 @@
+[
+  {
+    "pregunta": "Tenes algun mono para fiestas?",
+    "tipo": "categoria",
+    "esperados": [
+      "Mono Yuca",
+      "Mono Mardel",
+      "Mono Bambula Strass"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "estoy buscando zapatos",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": false,
+    "origen": "web de Fede",
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "alguna muscula ajustada?",
+    "tipo": "atributo",
+    "esperados": [
+      "Musculosa Brisa"
+    ],
+    "revisada": false,
+    "origen": "web de Fede",
+    "nota": "con error de tipeo"
+  },
+  {
+    "pregunta": "Quiero una campera de jean",
+    "tipo": "atributo",
+    "esperados": [
+      "Jacket Brody Blue",
+      "Jacket Brody Black",
+      "Jacket Sunset"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "pantalon de lino negro?",
+    "tipo": "atributo",
+    "esperados": [
+      "Pantalón Miami Lino",
+      "Pantalón Lino Ares P342"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "tenes alguna prenda en destacada o en oferta?",
+    "tipo": "oferta",
+    "esperados": [],
+    "revisada": false,
+    "origen": "web de Fede",
+    "respuesta": "No hay productos destacados ni en oferta"
+  },
+  {
+    "pregunta": "que mochilas tenes?",
+    "tipo": "categoria",
+    "esperados": [
+      "Cartera Foxy Bag",
+      "Fortunity Bag",
+      "Baguette Triana",
+      "Tote Bag Cora",
+      "Tote Bag Petra",
+      "Aurora Bag",
+      "Baguette Gala",
+      "Eloise Bag"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "y remeras para el verano?",
+    "tipo": "ocasion",
+    "esperados": [
+      "Musculosa Tdcv",
+      "Musculosa Brisa",
+      "Remera Mc Winona Lisa",
+      "Remera Chapadmalal",
+      "Remera Reta",
+      "Escote V Hilo",
+      "Chomba Lili",
+      "Remera Malabo",
+      "Remera Mc Abedul",
+      "Remera June",
+      "Musculosa Bambula Bordada"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "hay chalecos?",
+    "tipo": "categoria",
+    "esperados": [
+      "Chaleco Sastrero Qmqp321",
+      "Chaleco Lino Yuca"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "remeras de color azul puede ser?",
+    "tipo": "atributo",
+    "esperados": [
+      "Musculosa Brisa"
+    ],
+    "revisada": false,
+    "origen": "web de Fede",
+    "nota": "Las musculosas cuentan como remeras"
+  },
+  {
+    "pregunta": "y remeras de color blanco?",
+    "tipo": "atributo",
+    "esperados": [
+      "Remera Malabo",
+      "Remera Mc Abedul"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "quiero remeras de color beige",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": false,
+    "origen": "web de Fede",
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "top o blusas tenes?",
+    "tipo": "categoria",
+    "esperados": [
+      "Blusa Volado Qmqp314",
+      "Blusa Isquia",
+      "Top Taylor"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "top de color rojo? quiero verlo",
+    "tipo": "atributo",
+    "esperados": [
+      "Top Taylor"
+    ],
+    "revisada": false,
+    "origen": "web de Fede"
+  },
+  {
+    "pregunta": "hola, tenes pantalones chupines?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": true,
+    "origen": "nueva",
+    "respuesta": "No tenemos ese producto en la tienda aún",
+    "nota": "Fede: no se venden"
+  },
+  {
+    "pregunta": "algo abrigado para el invierno",
+    "tipo": "ocasion",
+    "esperados": [
+      "Campera Ecocuero Eloisa",
+      "Campera Vera Print",
+      "Trench Largo",
+      "Sweater Nadia",
+      "Campera Esmeralda",
+      "Campera Rada Tilly",
+      "Campera Pirámides",
+      "Sweater Har",
+      "Sweater Lurex"
+    ],
+    "revisada": false,
+    "origen": "nueva"
+  },
+  {
+    "pregunta": "tienen buzos?",
+    "tipo": "categoria",
+    "esperados": [
+      "Sweater Nadia",
+      "Sweater Har",
+      "Sweater Lurex"
+    ],
+    "revisada": true,
+    "origen": "nueva",
+    "nota": "Fede: un sweater es un buzo"
+  },
+  {
+    "pregunta": "Busco una pollera talle L",
+    "tipo": "talle",
+    "esperados": [
+      "Pollera Berry"
+    ],
+    "revisada": false,
+    "origen": "nueva"
+  },
+  {
+    "pregunta": "cartera marron",
+    "tipo": "atributo",
+    "esperados": [
+      "Tote Bag Cora",
+      "Tote Bag Petra",
+      "Tote Kenza",
+      "Aurora Bag",
+      "Baguette Gala"
+    ],
+    "revisada": false,
+    "origen": "nueva",
+    "nota": "Marrón: chocolate o camel"
+  },
+  {
+    "pregunta": "pantalones que no pasen los 90 mil",
+    "tipo": "precio",
+    "esperados": [
+      "Pantalon Boho Sophie",
+      "Pantalón Masha",
+      "Pantalón Lino Ares P342",
+      "Pantalón Miami Lino",
+      "Pantalón Suda",
+      "Pantalón Génova"
+    ],
+    "revisada": false,
+    "origen": "nueva"
+  },
+  {
+    "pregunta": "vestidos talle XXL",
+    "tipo": "talle",
+    "esperados": [
+      "Vestido Quequén"
+    ],
+    "revisada": false,
+    "origen": "nueva"
+  },
+  {
+    "pregunta": "se puede pagar en cuotas?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "nueva",
+    "respuesta": "No tengo ese dato"
+  },
+  {
+    "pregunta": "donde queda el local?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "nueva",
+    "respuesta": "No tengo ese dato"
+  },
+  {
+    "pregunta": "Tenes algo para regalarle a mi mama?",
+    "tipo": "ocasion",
+    "esperados": [
+      "Cartera Foxy Bag",
+      "Fortunity Bag",
+      "Cartera Gunila Tote",
+      "Campera Ecocuero Eloisa",
+      "Jacket Brody Blue",
+      "Jacket Brody Black",
+      "Jacket Sunset",
+      "Bota Caña Media -Oportunidad- ¡Últimas En Stock!",
+      "Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!",
+      "Musculosa Tdcv",
+      "Pantalon Boho Sophie",
+      "Pantalón Victoria",
+      "Camisa Petrilla",
+      "Campera Vera Print",
+      "Pollera Denim Noah",
+      "Pollera Gabardina",
+      "Trench Largo",
+      "Sweater Nadia",
+      "Baguette Triana",
+      "Tote Bag Cora",
+      "Tote Bag Petra",
+      "Tote Kenza",
+      "Aurora Bag",
+      "Pantalón Masha",
+      "Musculosa Brisa",
+      "Remera Mc Winona Lisa",
+      "Blusa Volado Qmqp314",
+      "Pantalón Sastrero Qmqp340",
+      "Chaleco Sastrero Qmqp321",
+      "Campera Esmeralda",
+      "Campera Rada Tilly",
+      "Vestido Quequén",
+      "Remera Chapadmalal",
+      "Remera Reta",
+      "Baguette Gala",
+      "Eloise Bag",
+      "Pantalón Lino Ares P342",
+      "Pantalón Miami Lino",
+      "Camisa Brillo",
+      "Escote V Hilo",
+      "Camisa Lupeni Botones",
+      "Vestido Santa Clara",
+      "Blusa Isquia",
+      "Top Taylor",
+      "Chomba Lili",
+      "Remera Malabo",
+      "Campera Pirámides",
+      "Pantalón Pirámides",
+      "Pantalón Gaviotas",
+      "Pantalón Suda",
+      "Remera Mc Abedul",
+      "Camisa Lauco",
+      "Pantalón Atalay",
+      "Pantalón Huamahuaca",
+      "Remera June",
+      "Sweater Har",
+      "Sweater Lurex",
+      "Mono Yuca",
+      "Mono Mardel",
+      "Musculosa Bambula Bordada",
+      "Mono Bambula Strass",
+      "Pantalón Génova",
+      "Pollera Berry",
+      "Chaleco Lino Yuca",
+      "Pantalón De Lino Yuca",
+      "Pantalón Fresa",
+      "Short Mom Quimey",
+      "Short Moira",
+      "Short Mom Aisha",
+      "Jean Straight Crop Blue"
+    ],
+    "revisada": false,
+    "origen": "nueva",
+    "nota": "Abierta: vale cualquier producto"
+  },
+  {
+    "pregunta": "camisa blanca para la oficina",
+    "tipo": "atributo",
+    "esperados": [
+      "Camisa Petrilla",
+      "Camisa Brillo"
+    ],
+    "revisada": false,
+    "origen": "nueva"
+  }
+]

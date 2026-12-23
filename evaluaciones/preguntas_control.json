@@ -1,0 +1,110 @@
+[
+  {
+    "pregunta": "Jeans de color azul?",
+    "tipo": "atributo",
+    "esperados": [
+      "Jean Straight Crop Blue"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Chalecos tenes?",
+    "tipo": "categoria",
+    "esperados": [
+      "Chaleco Sastrero Qmqp321",
+      "Chaleco Lino Yuca"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Camperas de jeans te quedan?",
+    "tipo": "atributo",
+    "esperados": [
+      "Jacket Brody Blue",
+      "Jacket Brody Black",
+      "Jacket Sunset"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Quiero una remera musculosa",
+    "tipo": "categoria",
+    "esperados": [
+      "Musculosa Tdcv",
+      "Musculosa Brisa",
+      "Musculosa Bambula Bordada",
+      "Remera Chapadmalal"
+    ],
+    "revisada": false,
+    "origen": "fede",
+    "nota": "La descripción de Chapadmalal dice que es musculosa"
+  },
+  {
+    "pregunta": "Blusa azul tenes?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tenemos ese producto en la tienda aún",
+    "nota": "A confirmar: solo hay una celeste (Blusa Volado)"
+  },
+  {
+    "pregunta": "Short claro hay algo?",
+    "tipo": "atributo",
+    "esperados": [
+      "Short Mom Quimey",
+      "Short Mom Aisha"
+    ],
+    "revisada": false,
+    "origen": "fede",
+    "nota": "Beige y celeste"
+  },
+  {
+    "pregunta": "Polleras de color negro?",
+    "tipo": "atributo",
+    "esperados": [
+      "Pollera Denim Noah",
+      "Pollera Gabardina",
+      "Pollera Berry"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Mochila que tenes?",
+    "tipo": "categoria",
+    "esperados": [
+      "Cartera Foxy Bag",
+      "Fortunity Bag",
+      "Tote Bag Cora",
+      "Tote Bag Petra",
+      "Aurora Bag",
+      "Eloise Bag"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Fede: lo que dice 'Bag' se ofrece como mochila"
+  },
+  {
+    "pregunta": "Quiero un trench largo, puede ser?",
+    "tipo": "categoria",
+    "esperados": [
+      "Trench Largo"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Vestidos para un casamiento, que me ofreces?",
+    "tipo": "ocasion",
+    "esperados": [
+      "Vestido Santa Clara",
+      "Vestido Quequén"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  }
+]

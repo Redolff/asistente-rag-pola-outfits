@@ -1,0 +1,125 @@
+[
+  {
+    "pregunta": "¿De qué tela es el Mono Yuca?",
+    "tipo": "texto",
+    "producto": "Mono Yuca",
+    "datos_clave": [
+      "55% lino",
+      "42% rayón",
+      "3% elastano"
+    ],
+    "revisada": false
+  },
+  {
+    "pregunta": "El Vestido Quequén es de algodón?",
+    "tipo": "texto",
+    "producto": "Vestido Quequén",
+    "datos_clave": [
+      "98% de algodón"
+    ],
+    "revisada": false
+  },
+  {
+    "pregunta": "¿De qué material es la Camisa Brillo?",
+    "tipo": "texto",
+    "producto": "Camisa Brillo",
+    "datos_clave": [
+      "poplin"
+    ],
+    "revisada": false
+  },
+  {
+    "pregunta": "El Pantalón Masha tiene elastano?",
+    "tipo": "texto",
+    "producto": "Pantalón Masha",
+    "datos_clave": [
+      "no es elastizada"
+    ],
+    "revisada": false,
+    "nota": "La ficha dice 'La tela no es elastizada'"
+  },
+  {
+    "pregunta": "La Campera Esmeralda viene forrada?",
+    "tipo": "texto",
+    "producto": "Campera Esmeralda",
+    "datos_clave": [
+      "forrado"
+    ],
+    "revisada": false
+  },
+  {
+    "pregunta": "La Tote Kenza trae neceser?",
+    "tipo": "texto",
+    "producto": "Tote Kenza",
+    "datos_clave": [
+      "neceser"
+    ],
+    "revisada": false
+  },
+  {
+    "pregunta": "¿Cuánto mide de busto el Vestido Quequén en talle M?",
+    "tipo": "medida",
+    "producto": "Vestido Quequén",
+    "datos_clave": [
+      "98"
+    ],
+    "revisada": false,
+    "nota": "Tabla: Contorno busto S 94, M 98, L 102, XL 106"
+  },
+  {
+    "pregunta": "¿Cuánto mide de cintura el Pantalón Atalay en el talle 44?",
+    "tipo": "medida",
+    "producto": "Pantalón Atalay",
+    "datos_clave": [
+      "36"
+    ],
+    "revisada": false,
+    "nota": "Tabla: Cintura 34 / 36 / 39 para talles 42 / 44 / 46"
+  },
+  {
+    "pregunta": "¿Qué largo tiene la Tote Kenza?",
+    "tipo": "medida",
+    "producto": "Tote Kenza",
+    "datos_clave": [
+      "45"
+    ],
+    "revisada": false,
+    "nota": "45cm de largo, 13 de ancho, 27 de alto"
+  },
+  {
+    "pregunta": "¿El Mono Yuca se puede lavar a máquina?",
+    "tipo": "sin_dato",
+    "producto": "Mono Yuca",
+    "datos_clave": [],
+    "revisada": false,
+    "respuesta": "No tengo ese dato",
+    "nota": "La ficha no habla de lavado"
+  },
+  {
+    "pregunta": "¿La Camisa Brillo se transparenta?",
+    "tipo": "sin_dato",
+    "producto": "Camisa Brillo",
+    "datos_clave": [],
+    "revisada": false,
+    "respuesta": "No tengo ese dato",
+    "nota": "La ficha no lo dice"
+  },
+  {
+    "pregunta": "¿Qué tipo de cierre tiene el Vestido Santa Clara?",
+    "tipo": "sin_dato",
+    "producto": "Vestido Santa Clara",
+    "datos_clave": [],
+    "revisada": false,
+    "respuesta": "No tengo ese dato",
+    "nota": "La ficha no lo dice"
+  },
+  {
+    "pregunta": "¿De qué tela es el Vestido Marina?",
+    "tipo": "sin_producto",
+    "producto": "",
+    "datos_clave": [],
+    "revisada": false,
+    "respuesta": "No tenemos ese producto en la tienda aún",
+    "nota": "No existe ese producto"
+  }
+]

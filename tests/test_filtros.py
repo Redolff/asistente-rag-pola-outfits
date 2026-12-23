@@ -1,0 +1,77 @@
+import numpy as np
+
+from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
+from asistente_rag.documentos import Documento
+from asistente_rag.filtros import cumple, extraer
+from asistente_rag.fragmentos import Fragmento
+from asistente_rag.indice import IndiceNumpy
+
+
+def _documento(nombre="Campera Prueba", categoria="Camperas", **variante) -> Documento:
+    variantes = [
+        {"color": "BLANCO", "talle": "M", "precio": 50000.0, "oferta": False},
+        {"color": "NEGRO", "talle": "XS", "precio": 30000.0, "oferta": False, **variante},
+    ]
+    return Documento(1, nombre, categoria, "u", "i", 1.0, 1.0, True, "", "De lino.", "", "", variantes)
+
+
+def test_extrae_prenda_color_talle_y_precio():
+    f = extraer("Busco una campera negra talle 44 por menos de 40 mil")
+    assert f.prendas == ("campera",) and f.colores == ("negr",)
+    assert f.talle == "44" and f.precio_max == 40000
+
+
+def test_color_y_talle_tienen_que_ser_de_la_misma_variante():
+    assert cumple(_documento(), extraer("campera blanca talle M"))
+    assert not cumple(_documento(), extraer("campera blanca talle XS"))
+
+
+def test_jean_oscuro_no_es_el_azul():
+    azul = _documento("Jean Recto", "Pantalones", color="AZUL")
+    azul.variantes.pop(0)
+    assert not cumple(azul, extraer("quiero un jean oscuro"))
+
+
+def test_fiesta_sin_prenda_sugiere_vestidos_y_monos():
+    assert extraer("algo para una fiesta de 15").prendas == ("vestido", "mono")
+    assert extraer("un top para las fiestas").prendas == ("top",)
+
+
+def test_dice_que_no_segun_el_motivo():
+    indice = IndiceNumpy([Fragmento(1, "descripcion", 0, "a")], np.array([[1.0]]), "m")
+    vector = np.array([1.0])
+    assert buscar("tenés bikinis?", vector, indice, [_documento()]).mensaje == NO_HAY_PRODUCTO
+    assert buscar("hacen envíos?", vector, indice, [_documento()]).mensaje == NO_HAY_DATO
+
+
+def test_campera_de_jean_exige_las_dos_cosas():
+    f = extraer("camperas de jeans te quedan?")
+    assert f.prendas == ("campera",) and f.material == "jean"
+    jean = _documento("Jacket Azul")
+    object.__setattr__(jean, "descripcion", "Campera de jean azul")
+    combina = _documento()
+    object.__setattr__(combina, "descripcion", "Combinala con un jean")
+    assert cumple(jean, f) and not cumple(combina, f)
+
+
+def test_remera_musculosa_incluye_la_que_solo_lo_dice_en_la_descripcion():
+    f = extraer("quiero una remera musculosa")
+    remera = _documento("Remera Prueba", "Remeras")
+    assert not cumple(remera, f)
+    object.__setattr__(remera, "descripcion", "La musculosa ideal")
+    assert cumple(remera, f)
+
+
+def test_trench_claro_y_mochila():
+    assert extraer("un trench largo").prendas == ("trench",)
+    negro = _documento()
+    negro.variantes.pop(0)
+    assert not cumple(negro, extraer("campera clara"))
+    assert cumple(_documento("Aurora Bag", "Carteras"), extraer("mochila que tenes?"))
+
+
+def test_destacados_y_ofertas_sin_prenda_responden_que_no_hay():
+    indice = IndiceNumpy([Fragmento(1, "descripcion", 0, "a")], np.array([[1.0]]), "m")
+    r = buscar("tenes alguna prenda destacada o en oferta?", np.array([1.0]), indice, [_documento()])
+    assert r.mensaje == "No hay productos destacados ni en oferta por el momento"
+    assert r.resultados == []

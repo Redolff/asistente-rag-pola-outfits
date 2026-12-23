@@ -1,0 +1,161 @@
+"""Condiciones exactas que se sacan de la pregunta con reglas, antes de buscar por significado.
+
+Los embeddings no entienden "talle 44" ni "menos de 40 mil": eso se resuelve con los datos.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass
+
+from asistente_rag.documentos import Documento
+
+# Prenda que se menciona -> (palabra en la pregunta, cómo reconocerla en el catálogo).
+# Se mira el nombre del producto porque las categorías de la tienda mezclan cosas
+# (polleras dentro de Pantalones, monos dentro de Vestidos, botas sin categoría).
+PRENDAS: dict[str, tuple[str, str]] = {
+    "botas": (r"botas?", r"\bbotas?\b"),
+    "cartera": (r"carteras?|bolsos?", r"categoria:carteras"),
+    "tote": (r"tot+es?", r"\btote\b"),
+    "campera": (r"camperas?|abrigos?|jackets?", r"categoria:camperas"),
+    "trench": (r"trench(es)?", r"\btrench\b"),
+    "chaleco": (r"chalecos?", r"\bchaleco"),
+    "pantalon": (r"pantalon(es)?", r"\b(pantalon|jean)"),
+    "jean": (r"jeans?", r"\bjean\b"),
+    "short": (r"shorts?", r"\bshort"),
+    "pollera": (r"polleras?|faldas?", r"\bpollera"),
+    "vestido": (r"vestidos?", r"\bvestido"),
+    "mono": (r"monos?|enteritos?", r"\bmono\b"),
+    "remera": (r"remeras?|chombas?", r"\b(remera|chomba|musculosa)"),  # las musculosas son remeras
+    "musculosa": (r"musculosas?", r"\bmusculosa"),
+    "camisa": (r"camisas?|blusas?", r"\b(camisa|blusa)"),
+    "top": (r"tops?", r"\btop\b"),
+    "sweater": (r"sweaters?|pulover(es)?|buzos?", r"\b(sweater|buzo)"),
+    # Cosas que una clienta puede pedir y hoy no aparecen en el catálogo.
+    "malla": (r"mallas?|bikinis?|trajes? de ban[oa]", r"\b(malla|bikini)"),
+    "calzado": (r"zapatillas?|zapatos?|sandalias?", r"\b(zapatilla|zapato|sandalia)"),
+    "mochila": (r"mochilas?", r"\b(mochila|bag)\b"),  # criterio de la tienda: "Bag" cuenta
+    "accesorio": (r"cintos?|cinturon(es)?|gorr[ao]s?|bufandas?|medias", r"\b(cinto|cinturon|gorr|bufanda|media)"),
+}
+COLORES: dict[str, str] = {  # raíz en la pregunta -> cómo aparece en el catálogo
+    "negr": r"negr|black", "blanc": r"blanc|white", "azul": r"azul|blue", "roj": r"roj",
+    "verde": r"verde", "beige": r"beige", "bordo": r"bordo", "camel": r"camel",
+    "chocolate": r"chocolate|marron", "marron": r"chocolate|marron", "gris": r"gris",
+    "arena": r"arena", "celeste": r"celeste", "crudo": r"crudo", "naranja": r"naranja",
+}
+OSCUROS = r"negr|black|chocolate|bordo|marino|oscur"
+CLAROS = r"blanc|white|beige|arena|crudo|natural|celeste|vison|\bclar"
+MATERIALES: dict[str, str] = {
+    "lino": r"\blino\b",
+    "ecocuero": r"eco ?cuero",
+    "algodon": r"algodon",
+    # Cortes que se piden por nombre: si ningún producto lo dice, no lo tenemos.
+    "chupin": r"chupin",
+    "oxford": r"oxford",
+    "palazzo": r"palazzo",
+    # "de jean" / "en denim": no alcanza con "combinala con un jean".
+    "jean": r"\b(de|en) (jean|denim)\b",
+}
+SIN_DATO = (  # temas que el catálogo de productos no responde
+    r"\b(envios?|envian|cuotas|pagos?|pagar|tarjetas?|efectivo|transferencia|devolucion(es)?|"
+    r"horarios?|local|direccion|ubicacion|donde (queda|estan)|navidad)\b"
+)
+OCASION_FIESTA = r"\b(fiesta|casamiento|cumple(anos)? de 15)\b"
+
+
+def normalizar(texto: str) -> str:
+    """Minúsculas y sin tildes, para que 'pantalón' y 'pantalon' sean lo mismo."""
+    descompuesto = unicodedata.normalize("NFD", texto.lower())
+    return "".join(c for c in descompuesto if unicodedata.category(c) != "Mn")
+
+
+@dataclass(frozen=True)
+class Filtros:
+    prendas: tuple[str, ...] = ()
+    colores: tuple[str, ...] = ()
+    material: str = ""
+    talle: str = ""
+    precio_max: float = 0.0
+    oscuro: bool = False
+    claro: bool = False
+    oferta: bool = False
+    sin_dato: bool = False
+    destacado: bool = False
+
+
+def extraer(pregunta: str) -> Filtros:
+    texto = normalizar(pregunta)
+    prendas = tuple(p for p, (patron, _) in PRENDAS.items() if re.search(rf"\b({patron})\b", texto))
+    if "tote" in prendas:  # "mochila tote": manda lo más específico
+        prendas = tuple(p for p in prendas if p not in ("mochila", "cartera"))
+    material = next((m for m, p in MATERIALES.items() if m != "jean" and re.search(p, texto)), "")
+    # "campera de jean" es una campera (de ese material), no "camperas y además jeans".
+    if re.search(r"\bde (jeans?|denim)\b", texto) and set(prendas) - {"jean"}:
+        prendas = tuple(p for p in prendas if p != "jean")
+        material = "jean"
+    # "remera musculosa" pide una musculosa; "remeras y musculosas" pide las dos.
+    if re.search(r"\bremeras? musculosas?\b", texto):
+        prendas = tuple(p for p in prendas if p != "remera")
+    if not prendas and re.search(OCASION_FIESTA, texto):
+        prendas = ("vestido", "mono")  # criterio de la tienda para fiestas
+
+    precio = re.search(r"(?:menos de|hasta|maximo)\s*\$?\s*([\d.]+)\s*(mil|lucas|k\b)?", texto)
+    precio_max = 0.0
+    if precio:
+        precio_max = float(precio.group(1).replace(".", "")) * (1000 if precio.group(2) else 1)
+    talle = re.search(r"\btalle\s+(\w+)", texto)
+
+    return Filtros(
+        prendas=prendas,
+        colores=tuple(c for c in COLORES if re.search(rf"\b{c}(o|a|os|as|es|s)?\b", texto)),
+        material=material,
+        talle=talle.group(1) if talle else "",
+        precio_max=precio_max,
+        oscuro=bool(re.search(r"\boscur[oa]s?\b", texto)),
+        claro=bool(re.search(r"\bclar(o|a|os|as|ito|ita)\b", texto)),
+        oferta=bool(re.search(r"\b(ofertas?|rebajas?|descuentos?|promo)\b", texto)),
+        sin_dato=bool(re.search(SIN_DATO, texto)),
+        destacado=bool(re.search(r"\bdestacad[oa]s?\b", texto)),
+    )
+
+
+def _es_prenda(documento: Documento, prenda: str) -> bool:
+    patron = PRENDAS[prenda][1]
+    if patron.startswith("categoria:"):
+        return normalizar(documento.categoria) == patron.removeprefix("categoria:")
+    if re.search(patron, normalizar(documento.nombre)):
+        return True
+    # Hay musculosas que se llaman "Remera ..." y solo la descripción lo dice.
+    if prenda == "musculosa" and _es_prenda(documento, "remera"):
+        return bool(re.search(patron, normalizar(documento.descripcion)))
+    return False
+
+
+def cumple(documento: Documento, f: Filtros) -> bool:
+    """True si el producto tiene al menos una variante que cumple todo a la vez."""
+    if f.prendas and not any(_es_prenda(documento, p) for p in f.prendas):
+        return False
+    if f.material:
+        texto = normalizar(f"{documento.nombre} {documento.descripcion}")
+        # Un producto que se llama "Jean ..." es de jean aunque la descripción no lo repita.
+        es_jean_por_nombre = f.material == "jean" and _es_prenda(documento, "jean")
+        if not es_jean_por_nombre and not re.search(MATERIALES[f.material], texto):
+            return False
+
+    def variante_cumple(v: dict) -> bool:
+        # Algunos productos no cargan el color como variante y lo dicen en el nombre.
+        color = normalizar(v["color"] or documento.nombre)
+        return (
+            all(re.search(COLORES[c], color) for c in f.colores)
+            and (not f.oscuro or bool(re.search(OSCUROS, color)))
+            and (
+                not f.claro
+                or bool(re.search(CLAROS, color))
+                or "azul clar" in normalizar(documento.descripcion)
+            )
+            and (not f.talle or normalizar(v["talle"]) == f.talle)
+            and (not f.precio_max or v["precio"] <= f.precio_max)
+        )
+
+    return any(variante_cumple(v) for v in documento.variantes)

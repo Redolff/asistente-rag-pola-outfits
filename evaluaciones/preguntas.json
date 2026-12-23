@@ -1,0 +1,270 @@
+[
+  {
+    "pregunta": "cartera negra",
+    "tipo": "atributo",
+    "esperados": [
+      "Baguette Triana",
+      "Cartera Foxy Bag",
+      "Baguette Gala",
+      "Tote Bag Petra",
+      "Tote Kenza",
+      "Eloise Bag"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "campera blanca",
+    "tipo": "atributo",
+    "esperados": [
+      "Campera Rada Tilly",
+      "Campera Esmeralda",
+      "Campera Ecocuero Eloisa"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "vestido azul",
+    "tipo": "atributo",
+    "esperados": [
+      "Vestido Quequén"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "mono negro",
+    "tipo": "atributo",
+    "esperados": [
+      "Mono Mardel"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "pantalón de lino",
+    "tipo": "atributo",
+    "esperados": [
+      "Pantalón Lino Ares P342",
+      "Pantalón Miami Lino",
+      "Pantalón De Lino Yuca",
+      "Pantalón Masha",
+      "Pantalón Génova"
+    ],
+    "revisada": true,
+    "nota": "Confirmado por Fede: vale lo que dice la descripción (Génova es lino y algodón)"
+  },
+  {
+    "pregunta": "campera de ecocuero",
+    "tipo": "atributo",
+    "esperados": [
+      "Campera Ecocuero Eloisa"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "jean azul",
+    "tipo": "atributo",
+    "esperados": [
+      "Jean Straight Crop Blue"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "botas",
+    "tipo": "categoria",
+    "esperados": [
+      "Bota Caña Media -Oportunidad- ¡Últimas En Stock!",
+      "Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "pantalón talle 44",
+    "tipo": "talle",
+    "esperados": [
+      "Pantalón Atalay",
+      "Pantalón De Lino Yuca",
+      "Pantalón Fresa"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "remera talle 48",
+    "tipo": "talle",
+    "esperados": [
+      "Remera Mc Abedul",
+      "Remera June"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "remeras por menos de 40 mil",
+    "tipo": "precio",
+    "esperados": [
+      "Musculosa Tdcv",
+      "Remera Mc Winona Lisa",
+      "Musculosa Brisa",
+      "Remera Mc Abedul"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "carteras de menos de 130 mil",
+    "tipo": "precio",
+    "esperados": [
+      "Baguette Triana",
+      "Cartera Foxy Bag"
+    ],
+    "revisada": true
+  },
+  {
+    "pregunta": "zapatillas para correr",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": true,
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "tenés mallas o bikinis?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": true,
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "hacen envíos a Córdoba?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": true,
+    "nota": "El dato no está en el catálogo de productos",
+    "respuesta": "No tengo ese dato"
+  },
+  {
+    "pregunta": "que productos destacados tenes para navidad?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Fede (21/12): responder que no hay destacados (antes: 'no tengo ese dato')",
+    "respuesta": "No hay productos destacados"
+  },
+  {
+    "pregunta": "Ando buscando algo para una fiesta de 15, que tenes?",
+    "tipo": "ocasion",
+    "esperados": [
+      "Vestido Santa Clara",
+      "Vestido Quequén",
+      "Mono Yuca",
+      "Mono Mardel",
+      "Mono Bambula Strass"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Fede: sugerir vestidos y monos"
+  },
+  {
+    "pregunta": "Necesito una camisa elegante, es para un acto",
+    "tipo": "ocasion",
+    "esperados": [
+      "Camisa Brillo",
+      "Camisa Petrilla"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Según descripciones (elegante / uso formal)"
+  },
+  {
+    "pregunta": "Tenes algun short en oferta?",
+    "tipo": "oferta",
+    "esperados": [
+      "Short Mom Quimey",
+      "Short Moira",
+      "Short Mom Aisha"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Fede: avisar que no hay en oferta y recomendar los que hay",
+    "respuesta": "No hay productos de ese tipo en oferta"
+  },
+  {
+    "pregunta": "Tenes mallas para este verano?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": true,
+    "origen": "fede",
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "Ando buscando musculosas, tenes alguna ajustada al cuerpo?",
+    "tipo": "atributo",
+    "esperados": [
+      "Musculosa Brisa"
+    ],
+    "revisada": true,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Quiero un Mono para una fiesta, que tenes?",
+    "tipo": "categoria",
+    "esperados": [
+      "Mono Yuca",
+      "Mono Mardel",
+      "Mono Bambula Strass"
+    ],
+    "revisada": true,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "Tenes alguna campera para el verano? o veraniega?",
+    "tipo": "ocasion",
+    "esperados": [
+      "Chaleco Lino Yuca"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Fede: vale el chaleco, aclarando que es un chaleco"
+  },
+  {
+    "pregunta": "Quiero un jean oscuro, que tenes?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "No hay jean oscuro (el Straight Crop es 'base azul clara')",
+    "respuesta": "No tenemos ese producto en la tienda aún"
+  },
+  {
+    "pregunta": "Ando buscando algun pantalon de lino",
+    "tipo": "atributo",
+    "esperados": [
+      "Pantalón Lino Ares P342",
+      "Pantalón Miami Lino",
+      "Pantalón De Lino Yuca",
+      "Pantalón Masha",
+      "Pantalón Génova"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "Confirmado por Fede: vale lo que dice la descripción (Génova es lino y algodón)"
+  },
+  {
+    "pregunta": "Tenes alguna mochila totte?",
+    "tipo": "categoria",
+    "esperados": [
+      "Tote Bag Cora",
+      "Tote Bag Petra",
+      "Tote Kenza",
+      "Cartera Gunila Tote"
+    ],
+    "revisada": true,
+    "origen": "fede",
+    "nota": "No hay mochilas: ofrecer los totes aclarándolo"
+  },
+  {
+    "pregunta": "Ando buscar algun top blanco para estas fiestas de fin de año",
+    "tipo": "atributo",
+    "esperados": [
+      "Top Taylor"
+    ],
+    "revisada": true,
+    "origen": "fede"
+  }
+]

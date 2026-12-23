@@ -1,0 +1,62 @@
+"""Página web local para probar el asistente. Solo se ve desde esta computadora.
+
+Normalmente se arranca con `bash scripts/iniciar.sh`.
+"""
+
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+
+from asistente_rag.asistente import Asistente
+
+PAGINA = Path(__file__).resolve().parent.parent / "web" / "index.html"
+DIRECCION = ("127.0.0.1", 8000)
+MAX_PREGUNTA = 300
+
+
+class Manejador(BaseHTTPRequestHandler):
+    asistente: Asistente
+    turno = Lock()  # de a una pregunta: el modelo de embeddings corre en CPU
+
+    def _enviar(self, codigo: int, tipo: str, cuerpo: bytes) -> None:
+        self.send_response(codigo)
+        self.send_header("Content-Type", f"{tipo}; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def do_GET(self) -> None:
+        if self.path != "/":
+            return self._enviar(404, "text/plain", b"No existe")
+        self._enviar(200, "text/html", PAGINA.read_bytes())
+
+    def do_POST(self) -> None:
+        # Solo JSON desde esta misma página: otra web abierta en el navegador no puede usarlo.
+        tipo = self.headers.get("Content-Type", "").split(";")[0]
+        local = self.headers.get("Host", "") in {"127.0.0.1:8000", "localhost:8000"}
+        if self.path != "/preguntar" or tipo != "application/json" or not local:
+            return self._enviar(404, "text/plain", b"No existe")
+        try:
+            largo = min(int(self.headers.get("Content-Length", 0)), 4096)
+            pregunta = json.loads(self.rfile.read(largo))["pregunta"].strip()[:MAX_PREGUNTA]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self._enviar(400, "text/plain", b"Pedido invalido")
+        if not pregunta:
+            return self._enviar(400, "text/plain", b"Falta la pregunta")
+        with self.turno:
+            respuesta = self.asistente.responder(pregunta)
+        self._enviar(200, "application/json", json.dumps(respuesta).encode())
+
+
+def main() -> None:
+    Manejador.asistente = Asistente()
+    print(f"Abrí http://{DIRECCION[0]}:{DIRECCION[1]}  (Ctrl+C para apagar)", flush=True)
+    try:
+        ThreadingHTTPServer(DIRECCION, Manejador).serve_forever()
+    except KeyboardInterrupt:
+        print("\nApagado.")
+
+
+if __name__ == "__main__":
+    main()

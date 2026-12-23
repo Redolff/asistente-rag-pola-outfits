@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secretos y datos locales
+.env
+.env.*
+!.env.example
+data/
+.cache/
+.pytest_cache/
+.ruff_cache/
+
+# Notas de trabajo de Fede: no son parte del repo público
+CLAUDE.md
+proyecto-propio-rag.md

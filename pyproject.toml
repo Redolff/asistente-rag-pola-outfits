@@ -1,0 +1,33 @@
+[project]
+name = "asistente-rag"
+version = "0.1.0"
+description = "Asistente RAG en Python sobre el catálogo público de una tienda de ropa (Tienda Nube), con citas de fuente y evaluaciones."
+authors = [{ name = "Federico Redolfo" }]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "sentence-transformers>=6.3.0",
+    "torch",
+]
+
+[project.scripts]
+asistente-rag = "asistente_rag:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+# PyTorch solo CPU: esta máquina no tiene GPU y la versión con CUDA pesa varios GB.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
