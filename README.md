@@ -67,6 +67,20 @@ Dos exámenes limpios dieron 71 % y 68 % antes de corregir; la tanda final, 92 %
 
 Cómo se trabajó: preguntas y criterios commiteados **antes** de correr, una corrida, análisis de fallos, corrección y re-corrida de **todas** las evaluaciones para detectar regresiones.
 
+### Agente con herramientas (experimento)
+
+Además del flujo por reglas hay un **agente** (`src/asistente_rag/agente.py`): el modelo local elige entre 6 herramientas de solo lectura (`buscar_productos`, `sugerir`, `ver_ficha`, `ver_medidas`, `datos_tienda`, `derivar_whatsapp`) y decide cuántas veces llamarlas. Las mismas barandas verifican su respuesta final y, si falla, contesta el código. Probarlo en la web: `bash scripts/iniciar.sh --agente`.
+
+Se midió con las mismas tandas, sin reglas nuevas para él, con `qwen3:1.7b` en CPU:
+
+| Tanda | Agente, 1.ª corrida | Agente, tras corregir mis herramientas | Reglas, antes de ajustarlas | Reglas, ajustadas |
+|---|---|---|---|---|
+| Examen 2 (22 turnos) | 16 | 17 | 15 | 22 |
+| Examen limpio 1 (21) | 16 | 14 | 15 | 20 |
+| Tanda final (59) | 41 | 45 | 54 | 57 |
+
+Lectura honesta: el agente rinde **parecido a las reglas sin ajustar** en las tandas chicas y peor en la grande, tarda ~6 s por pregunta (las reglas, 0 s) y sus errores son variados: contesta "gracias por tu compra", dice "no tengo botas", pregunta detalles en vez de mostrar lo que la herramienta devolvió o elige mal la herramienta cuando hay muchas. Parte de los fallos son del criterio (por ejemplo, exigir la frase "No tenemos" cuando "No vendemos perfumes" también es correcto). Las barandas rechazaron entre el 5 y el 25 % de las respuestas; sin ellas el agente habría inventado nombres y números. Lo que mejor funcionó fue **darle herramientas que hacen lo delicado por él** (`ver_medidas` lee la tabla con código: cuando el modelo la leía solo se equivocaba de columna). Siguiente paso posible: probar un modelo de 4B parámetros.
+
 ### Límites conocidos
 
 - El código verifica nombres, números y características concretas (material, estampado, cierre…), pero **no los adjetivos de estilo** ("ideal para un look formal") ni qué color tiene *cada* producto recomendado: una vez el modelo dijo "ambas disponibles en negro" y una era bordó.

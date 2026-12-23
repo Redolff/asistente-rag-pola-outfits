@@ -66,6 +66,10 @@ def main() -> None:
         from asistente_rag.respuesta_modelo import RespondedorModelo
         Manejador.asistente.respondedor = RespondedorModelo(todos=Manejador.asistente.documentos)
         print("Modelo local activado para las preguntas abiertas.", flush=True)
+    if "--agente" in sys.argv:  # el modelo elige herramientas (necesita Ollama prendido); si falla, contesta el código
+        from asistente_rag.agente import Agente
+        Manejador.asistente = Agente(Manejador.asistente)
+        print("Agente con herramientas activado (qwen3:1.7b).", flush=True)
     print(f"Abrí http://{DIRECCION[0]}:{DIRECCION[1]}  (Ctrl+C para apagar)", flush=True)
     try:
         ThreadingHTTPServer(DIRECCION, Manejador).serve_forever()

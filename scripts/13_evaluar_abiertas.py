@@ -13,6 +13,7 @@ import re
 import sys
 from pathlib import Path
 
+from asistente_rag.agente import Agente
 from asistente_rag.asistente import Asistente
 from asistente_rag.conversacion import Conversacion
 from asistente_rag.filtros import _es_prenda, normalizar
@@ -105,6 +106,8 @@ def main() -> None:
         respondedor = RespondedorModelo(todos=asistente.documentos)
         asistente.respondedor = respondedor
     por_nombre = {d.nombre: d for d in asistente.documentos}
+    agente = Agente(asistente) if "--agente" in sys.argv else None  # el modelo elige herramientas (ver agente.py)
+    responder = agente.responder if agente else asistente.responder
     archivos = [a for a in sys.argv[1:] if not a.startswith("--")]
     charlas = json.loads((RAIZ / "evaluaciones" / (archivos[0] if archivos else "preguntas_modelo.json")).read_text(encoding="utf-8"))
     por_grupo: dict[str, list[bool]] = {}
@@ -112,10 +115,12 @@ def main() -> None:
     for charla in charlas:
         memoria = Conversacion()
         for t in charla["turnos"]:
-            r = asistente.responder(t["pregunta"], memoria)
+            r = responder(t["pregunta"], memoria)
             f = revisar(t["criterios"], r, por_nombre)
             por_grupo.setdefault(charla["grupo"], []).append(not f)
             marca = "modelo" if r.get("con_modelo") else ("reglas" if "con_modelo" in r else "      ")
+            if "agente" in r:
+                marca = "agente" if r["agente"] else "reglas*"  # reglas*: el agente fue rechazado y contestó el código
             print(f"{'OK ' if not f else 'MAL'} [{charla['nombre']}|{marca}] {t['pregunta']}")
             print(f"      {r['frase'].splitlines()[0][:300]}  {[p['nombre'] for p in r['productos']]}")
             if "con_modelo" in r:
@@ -141,11 +146,18 @@ def main() -> None:
                 print(f"      ! {x}")
             for x in calidad:
                 print(f"      ~ calidad: {x}")
+            for paso in r.get("pasos", []):
+                print(f"      > {paso['herramienta']}({json.dumps(paso['argumentos'], ensure_ascii=False)})")
             if r.get("motivo"):
                 print(f"      (modelo descartado: {r['motivo']})")
     print()
     for g, v in por_grupo.items():
         print(f"{g}: {sum(v)}/{len(v)}")
+    if agente:
+        print(f"Agente: {len(agente.tiempos) - len(agente.rechazos)} de {len(agente.tiempos)} turnos contestados por el agente; "
+              f"{len(agente.rechazos)} rechazados por las barandas; {sum(agente.tiempos) / max(1, len(agente.tiempos)):.1f} s en promedio")
+        for m in agente.rechazos:
+            print(f"   rechazo: {m}")
     total = [x for v in por_grupo.values() for x in v]
     print(f"TOTAL: {sum(total)}/{len(total)}")
     print(f"Preguntas abiertas (recomendar/combinar/definir): {abiertas_total}, bien {abiertas_ok}, "
