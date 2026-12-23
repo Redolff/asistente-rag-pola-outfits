@@ -33,3 +33,9 @@ def test_rechaza_numeros_inventados_envios_e_ingles():
 
 def test_rechaza_lo_que_no_es_json():
     assert RespondedorModelo().verificar("hola", [A]).motivo_rechazo
+
+
+def test_rechaza_una_caracteristica_que_no_esta_en_la_ficha():
+    r = verificar({"texto": "El Vestido Uno es elástico y de lino.", "productos": ["Vestido Uno"]}, [A])
+    assert "elast" in r.motivo_rechazo
+    assert not verificar({"texto": "El Vestido Uno es de lino.", "productos": ["Vestido Uno"]}, [A]).motivo_rechazo

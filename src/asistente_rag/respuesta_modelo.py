@@ -55,6 +55,10 @@ EJEMPLO = [  # un caso inventado (con productos que no existen) para mostrar el 
                  "básica y de algodón, fácil de combinar.",
         "productos": ["Vestido Ejemplo", "Remera Ejemplo"]}, ensure_ascii=False)},
 ]
+# Características concretas de una prenda: si el modelo las nombra, tienen que estar en la ficha del producto.
+ATRIBUTOS = (r"lino|algodon|poliester|rayon|viscosa|elast|forrad|gabardina|jean|denim|cuero|poplin|bengalina|neoprene|"
+             r"nylon|seda|lana|lurex|brillo|estamp|print|bordad|plisad|volado|cruzad|mangas?\b|escote|bolsillo|"
+             r"capucha|cierre|boton|tul|encaje|tencel|satin|crochet|tejid|silver|stretch|lycra")
 PROHIBIDO = re.compile(r"envio|cuota|descuento|oferta|gratis|stock|devoluci|transferencia", re.I)
 INGLES = re.compile(r"\b(both|the|and|with|ideal for|recommend|you|your)\b", re.I)  # un modelo chico a veces se pasa al inglés
 
@@ -117,7 +121,8 @@ class RespondedorModelo:
                 return Resultado("", [], f"producto fuera de la lista: {n}")
             if producto not in elegidos:
                 elegidos.append(producto)
-        propios = {normalizar(d.nombre) for d in candidatos}
+        propios = {normalizar(d.nombre) for d in candidatos} | {
+            normalizar(d.nombre) for d in self.todos if normalizar(d.nombre) in normalizar(pregunta)}  # el que nombró la clienta
         for d in self.todos:  # nombra algo de la tienda que no se le dio
             if normalizar(d.nombre) not in propios and normalizar(d.nombre) in normalizar(texto):
                 return Resultado("", [], f"menciona un producto que no estaba en la lista: {d.nombre}")
@@ -130,6 +135,10 @@ class RespondedorModelo:
         permitidos = _numeros(pregunta)
         for d in candidatos:
             permitidos |= _numeros(ficha_corta(d))
+        respaldo = normalizar(" ".join(f"{d.nombre} {d.descripcion}" for d in elegidos))
+        for m in re.finditer(ATRIBUTOS, normalizar(texto)):
+            if not re.search(m.group(0), respaldo):
+                return Resultado("", [], f"dice «{m.group(0)}» y no está en la ficha de lo que recomienda")
         if not _numeros(texto) <= permitidos:
             return Resultado("", [], "números que no están en las fichas")
         return Resultado(texto, elegidos)

@@ -117,6 +117,8 @@ class Asistente:
     def _pregunta_de_producto(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
         """"¿Qué tela es la campera roja?": se lee la ficha del producto. None si no es de eso."""
         nombrados = productos.nombrados(pregunta, self.documentos)
+        if re.search(abiertas.COMBINAR, normalizar(pregunta)) or re.search(abiertas.RECOMENDAR, normalizar(pregunta)):
+            return None  # "¿qué uso con la Campera Esmeralda?" es una pregunta abierta
         if not productos.es_pregunta_de_producto(pregunta, bool(nombrados)):
             return None
         filtros = extraer(pregunta)
