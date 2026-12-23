@@ -48,7 +48,7 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
         fallas.append(f"falta mostrar {sorted(set(c['incluye']) - {d.nombre for d in docs})}")
     if c.get("precio_max"):
         caros = [d.nombre for d in docs if not any(0 < v["precio"] < c["precio_max"] for v in d.variantes)]
-        if caros or not docs:
+        if caros or (not docs and not c.get("permite_vacio")):
             fallas.append(f"no son menores a {c['precio_max']}: {caros}")
     if c.get("color"):
         # el color y el talle tienen que estar en la misma variante

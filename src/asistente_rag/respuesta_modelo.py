@@ -136,6 +136,7 @@ class RespondedorModelo:
         for d in candidatos:
             permitidos |= _numeros(ficha_corta(d))
         respaldo = normalizar(" ".join(f"{d.nombre} {d.descripcion}" for d in elegidos))
+        respaldo += " " + normalizar(pregunta)  # lo que dijo la clienta ("jean azul") también vale
         for m in re.finditer(ATRIBUTOS, normalizar(texto)):
             if not re.search(m.group(0), respaldo):
                 return Resultado("", [], f"dice «{m.group(0)}» y no está en la ficha de lo que recomienda")

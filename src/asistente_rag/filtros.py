@@ -67,7 +67,7 @@ SIN_DATO = (  # temas que el catálogo de productos no responde
 # Cosas que se piden seguido y la tienda no vende (ropa de mujer: sin ropa interior, hombre ni niños).
 NO_VENDIDO = (r"\b(ropa interior|lenceria|corpinos?|soutien|bombachas?|calzones?|boxers?|pijamas?|camisones?|"
               r"medias|bufandas?|gorros?|guantes|paraguas|lentes|anteojos|perfumes?|joyas?|aros|collares?|"
-              r"pulseras?|relojes?|billeteras?|sombreros?|de novia|novias?|disfraz(es)?|uniformes?|ropa deportiva|"
+              r"pulseras?|relojes?|billeteras?|sombreros?|embarazad[ao]s?|maternidad|bolsos? de viaje|valijas?|equipaje|de novia|novias?|disfraz(es)?|uniformes?|ropa deportiva|"
               r"ropa de (hombre|caballero|varon|nene|nena|nenes|chicos?)|para (hombres?|caballeros?|varones|nenes|ninos|ninas))\b")
 BEBE = r"\b(bebes?|bebas?|recien nacid[oa]s?)\b"
 MARCAS = (r"\b(calvin klein|nike|adidas|puma|zara|levis?|tommy|gucci|prada|lacoste|h&m|mango|"

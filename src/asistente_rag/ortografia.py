@@ -21,6 +21,7 @@ def palabras_validas(documentos: list[Documento]) -> set[str]:
     validas = set(PEDIDOS)
     for patron, _ in PRENDAS.values():
         validas |= {w for w in re.findall(r"[a-z]{4,}", normalizar(patron))}
+    validas |= {w[:-1] for w in validas if w.endswith("s") and len(w) > 5}  # "vestidos" -> también "vestido"
     for raiz in COLORES:  # "blanc" -> blanco, blanca, blancos, blancas
         validas |= {raiz + s for s in ("o", "a", "os", "as")}
     for d in documentos:

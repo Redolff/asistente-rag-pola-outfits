@@ -109,8 +109,8 @@ def nombrados(pregunta: str, documentos: list[Documento]) -> list[Documento]:
 def nombre_inexistente(pregunta: str, documentos: list[Documento]) -> bool:
     """'¿De qué tela es el Vestido Marina?': una prenda + un nombre propio que no existe en la tienda."""
     for _, (patron, _) in PRENDAS.items():
-        for m in re.finditer(rf"(?i:\b(?:{patron}))\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)", pregunta):
-            palabra = normalizar(m.group(1))
+        for m in re.finditer(rf"(?i:\b(?:{patron}))\s+(?P<nombre>[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)", pregunta):
+            palabra = normalizar(m.group("nombre"))
             existe = any(
                 palabra in _tokens(d.nombre) and re.search(rf"\b({patron})\b", normalizar(d.nombre))
                 for d in documentos

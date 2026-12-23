@@ -43,7 +43,7 @@ COMBINA_CON = {  # prenda base -> prendas que la acompañan
     "sweater": ("pantalon", "jean", "pollera", "short"),
 }
 COMBINAR = (r"\b(combin\w+|va(n)? (bien )?con|que (se )?(uso|usa|pone|ponen) con|que va con|"
-            r"con que (se )?(uso|usa|va|puedo|pongo))\b")
+            r"con que (se )?(uso|usa|va|puedo|pongo)|que (le )?(queda|quedan) (bien )?(a|con))\b")
 RECOMENDAR = r"\b(recomend\w+|sugeri\w+|aconsej\w+|que me pongo|que uso)\b"
 DEFINIR = r"\bque (es|seria|significa|quiere decir)\b.*\btalle unico\b|\btalle unico\b.*\b(que es|significa)\b"
 

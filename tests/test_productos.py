@@ -57,3 +57,10 @@ def test_que_medidas_tiene_muestra_todas():
     d = doc("Tote X", descripcion="Medidas:\nLargo: 45cm\nAncho: 13cm\nAlto: 27cm")
     r = contestar("¿qué medidas tiene la Tote X?", [d])[0]
     assert r.tiene_dato and all(x in r.texto for x in ("45", "13", "27"))
+
+
+def test_nombre_inexistente_con_prendas_de_patron_con_grupos():
+    # "sweater" tiene grupos en su patrón: antes rompía con un error en vez de contestar
+    docs = [doc("Sweater Nadia")]
+    assert not nombre_inexistente("¿De qué es el Sweater Nadia?", docs)
+    assert nombre_inexistente("¿De qué es el Sweater Luna?", docs)

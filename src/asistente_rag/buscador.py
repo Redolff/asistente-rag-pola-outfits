@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
-from asistente_rag.documentos import Documento
+from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.filtros import ESTAMPADO, Filtros, cumple, extraer, normalizar
 from asistente_rag.indice import IndiceNumpy, Resultado
 from asistente_rag.vocabulario import producto_desconocido
@@ -77,6 +77,12 @@ def buscar(
             candidatos = estampados
         else:
             mensaje = NO_HAY_ESTAMPADO if candidatos else mensaje
+    if not candidatos and filtros.precio_max:  # los hay, pero más caros
+        sin_precio = [d for d in documentos if cumple(d, replace(filtros, precio_max=0.0))]
+        if sin_precio:
+            barato = min(d.precio_min for d in sin_precio)
+            return Respuesta([], f"No hay de ese tipo hasta {formatear_precio(filtros.precio_max)}. "
+                                 f"Lo más barato cuesta {formatear_precio(barato)}")
     if not candidatos:
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.barato:  # los k más baratos del grupo; después se ordenan por significado
