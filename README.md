@@ -1,0 +1,120 @@
+# asistente-rag
+
+Asistente en Python que responde consultas en lenguaje natural sobre el **catálogo público** de una tienda de ropa de mujer en Tienda Nube (Pola Outfits), con tres reglas:
+
+1. **Muestra de dónde sale cada respuesta**: cada producto viene con su foto, precio y enlace a la tienda.
+2. **Dice que no sabe** cuando el catálogo no alcanza (y deriva al WhatsApp de la tienda).
+3. **El modelo de lenguaje no puede inventar datos**: el código elige los productos, el modelo solo redacta, y el código verifica lo que escribió antes de mostrarlo.
+
+> "¿Qué tenés para una boda de día?" · "¿Hay camperas rojas en talle M?" · "¿Qué tela es?" · "¿Perfumes vendés?" → *No tenemos ese producto en la tienda aún.*
+
+Proyecto propio, de portfolio y aprendizaje. Usa el catálogo público de la tienda con permiso de su dueña. No usa ningún dato privado de la tienda ni de sus clientas.
+
+## Cómo funciona
+
+```
+pregunta ──► corrector de tipeos ──► ¿qué tipo de pregunta es? (código)
+                                        │
+        ┌───────────────┬───────────────┼────────────────────┬───────────────┐
+        ▼               ▼               ▼                    ▼               ▼
+   saludo / quién   datos de la     sobre un producto     abierta            búsqueda
+   sos (código)     tienda (código)  (tela, medidas)      (recomendar,       con filtros
+                    envíos, pagos,   cita la ficha        combinar, definir)  + significado
+                    cambios...       o dice "no sé"             │
+                                                                ▼
+                                                  candidatos reales (código)
+                                                                │
+                                                                ▼
+                                                  modelo local redacta (Qwen3 1.7B)
+                                                                │
+                                                                ▼
+                                                  verificación (código): ¿nombra solo
+                                                  productos dados? ¿números de la ficha?
+                                                  si falla ► respuesta sin modelo
+```
+
+- **Descarga y limpieza:** la API pública de Tienda Nube (sin token) → 70 productos → texto limpio (sin HTML ni MAYÚSCULAS sostenidas).
+- **Fragmentado por secciones** (descripción, medidas, disponibilidad), porque el modelo de embeddings solo lee 128 tokens y 65 de 70 fichas lo superaban.
+- **Búsqueda híbrida:** filtros duros por reglas (prenda, color, talle, precio, material) y después orden por significado con embeddings (`paraphrase-multilingual-MiniLM-L12-v2`, local, índice en NumPy).
+- **Memoria de la conversación:** "¿y blanca?" o "¿en talle M?" heredan la prenda de la pregunta anterior.
+- **Modelo local** (`qwen3:1.7b` con Ollama) solo en las preguntas abiertas. Es opcional: sin él, todo sigue funcionando con respuestas armadas por código.
+
+## Qué se midió y qué se decidió
+
+Se midió cada decisión antes de tomarla. Lo más útil de lo aprendido:
+
+| Decisión | Medición | Resultado |
+|---|---|---|
+| ¿Entender la pregunta con un modelo o con reglas? | 61 casos | Reglas: 48/49 aciertos. Modelo: 34/49. El modelo agregaba filtros que nadie pidió. **Reglas.** |
+| ¿Contestar sobre tela y medidas con modelo o con reglas? | 51 turnos | Reglas 51/51, modelo 47/51. El modelo **inventó** un cierre que la ficha no mencionaba y leyó mal una celda de la tabla (33 en vez de 32). **Reglas** (copian la frase de la ficha). |
+| ¿Sirve un umbral de similitud para decir "no sé"? | Una consulta que no se vende ("zapatillas para correr") puntuó **más** que consultas válidas. | **No.** Hace falta saber qué se vende (vocabulario del catálogo) y una lista de lo que no. |
+| ¿Dónde sí aporta el modelo? | Preguntas abiertas (boda, qué combina, qué es "talle único") | Redacta natural y entiende paráfrasis. Entra ahí, **con verificación por código**. |
+
+### Resultados honestos
+
+Las evaluaciones están en [`evaluaciones/`](evaluaciones/) (preguntas con criterios automáticos). Ojo con cómo leer los números: **una tanda que se usó para ajustar reglas ya no es un examen**.
+
+- **Examen limpio** (21 preguntas escritas sin ver las reglas, criterios fijados antes de correr): **15/21 = 71 %** la primera vez. Los fallos reales: no sabía decir que no a un producto desconocido ("perfumes"), "menor a 100.000", el plural "suéteres", "pantalón sastrero" se tomaba por una pregunta de producto. Se corrigieron y esa tanda quedó gastada.
+- **Tanda final sin ajustar** (59 preguntas, sistema completo con modelo, criterios fijados antes): **54/59 = 92 %**. Se corrigieron los 4 fallos reales.
+- **Limitación:** esas 59 preguntas las escribió el desarrollador asistido por Claude conociendo el sistema. Falta un examen con preguntas de personas que no vieron el código.
+
+Cómo se trabajó: preguntas y criterios commiteados **antes** de correr, una corrida, análisis de fallos, corrección y re-corrida de **todas** las evaluaciones para detectar regresiones.
+
+### Límites conocidos
+
+- El código verifica nombres, números y características concretas (material, estampado, cierre…), pero **no los adjetivos de estilo** ("ideal para un look formal").
+- El modelo local tarda unos 10 s por pregunta abierta en CPU.
+- Si la ficha no menciona un material, "¿es de lino?" responde "no tengo ese dato", no "no".
+- El catálogo es una foto (70 productos); la tienda cambia.
+
+## Cómo correrlo
+
+Requisitos: Linux/macOS, [`uv`](https://docs.astral.sh/uv/). Torch se instala **solo CPU** (no hace falta GPU).
+
+```bash
+uv sync                                          # instala dependencias (Python 3.14)
+
+# 1) Construir los datos (se guardan en data/, que no se versiona)
+uv run python scripts/02_descargar_catalogo.py   # catálogo público de la tienda
+uv run python scripts/03_construir_documentos.py
+uv run python scripts/04_fragmentar.py
+uv run python scripts/05_indexar.py              # baja el modelo de embeddings (~120 MB)
+uv run python scripts/10_datos_tienda.py         # envíos, pagos, cambios (de las páginas públicas)
+
+# 2) Probar
+bash scripts/iniciar.sh                          # web local en http://127.0.0.1:8000
+uv run python scripts/08_responder.py "algo para una boda"
+```
+
+Con el modelo local para las preguntas abiertas (opcional): instalar [Ollama](https://ollama.com), bajar `qwen3:1.7b`, dejarlo corriendo y usar `bash scripts/iniciar.sh --modelo`.
+
+### Tests y evaluaciones
+
+```bash
+uv run pytest                                    # tests unitarios
+bash scripts/14_todo.sh                          # tests + todas las evaluaciones
+uv run python scripts/07_evaluar.py evaluaciones/examen_limpio.json
+```
+
+## Estructura
+
+```
+src/asistente_rag/   filtros, buscador, productos (tela/medidas), tienda, abiertas,
+                     respuesta_modelo (+ verificación), conversacion, ortografia, vocabulario
+scripts/             pasos numerados: descargar → documentos → fragmentos → índice → web
+evaluaciones/        preguntas con criterios, por tanda
+tests/               pruebas unitarias
+web/                 interfaz local
+```
+
+## Datos y privacidad
+
+Solo se usa lo que ve cualquier compradora en la tienda pública. Teléfono, dirección y mail de la tienda se leen de su web en tiempo de ejecución y se guardan en `data/` (fuera de git). No hay claves en el repo.
+
+## Pendientes
+
+Comparar otros modelos de embeddings (multilingual-e5, APIs), pasar el índice a una base vectorial (pgvector/Qdrant), un agente con herramientas sobre este RAG, y actualizar el catálogo.
+
+## Autor
+
+Federico Redolfo — proyecto de portfolio hacia puestos de AI Engineer.
