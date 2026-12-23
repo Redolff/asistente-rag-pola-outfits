@@ -59,8 +59,8 @@ def presentacion(redactor: Redactor | None, pregunta: str, documentos: list[Docu
 class RedactorOllama:
     """Modelo servido por Ollama en esta máquina (hay que tener `ollama serve` corriendo)."""
 
-    def __init__(self, modelo: str = MODELO_OLLAMA, hilos: int = HILOS) -> None:
-        self.modelo, self.hilos = modelo, hilos
+    def __init__(self, modelo: str = MODELO_OLLAMA, hilos: int = HILOS, max_tokens: int = 60) -> None:
+        self.modelo, self.hilos, self.max_tokens = modelo, hilos, max_tokens
 
     def redactar(self, mensajes: list[dict]) -> str:
         respuesta = httpx.post(
@@ -71,7 +71,7 @@ class RedactorOllama:
                 "stream": False,
                 "think": False,  # sin razonamiento largo: en CPU tarda demasiado
                 "keep_alive": "2m",  # después libera la memoria
-                "options": {"temperature": 0, "num_predict": 60, "num_thread": self.hilos},
+                "options": {"temperature": 0, "num_predict": self.max_tokens, "num_thread": self.hilos},
             },
             timeout=120,
         )

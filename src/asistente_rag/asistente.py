@@ -47,6 +47,7 @@ class Asistente:
         self._embedder = EmbedderLocal(self._indice.modelo)
         self._whatsapp = contacto.cargar(datos)
         self._tienda = tienda.cargar(datos)
+        self.contestador = productos.contestar  # se puede cambiar por uno con modelo, para comparar
 
     @staticmethod
     def _sin_variante(anteriores: list[Documento], filtros: Filtros) -> str:
@@ -79,7 +80,7 @@ class Asistente:
             objetivo, aviso = charla.productos[:4], ""
         else:
             objetivo, aviso = [], "¿De qué producto? Decime el nombre o qué prenda es."
-        respuestas = productos.contestar(pregunta, objetivo)
+        respuestas = self.contestador(pregunta, objetivo)
         if respuestas:
             charla.productos = objetivo
         sin_dato = any(not r.tiene_dato for r in respuestas)
