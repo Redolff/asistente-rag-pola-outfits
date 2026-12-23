@@ -12,6 +12,8 @@ from pathlib import Path
 
 import httpx
 
+from asistente_rag.contacto import extraer_whatsapp, guardar
+
 URL = "https://polaoutfits.com.ar/api/2026-11/products"
 CAMPOS = (
     "id,name,description,handle,variants,images,categories,brand,"
@@ -46,6 +48,11 @@ def main() -> None:
             if pagina >= total_paginas:
                 break
             pagina += 1
+
+    portada = httpx.get("https://polaoutfits.com.ar/", headers=CLIENTE, timeout=30, follow_redirects=True)
+    whatsapp = extraer_whatsapp(portada.text)
+    guardar(whatsapp, SALIDA.parent)
+    print("WhatsApp de la tienda:", "guardado en data/contacto.json" if whatsapp else "no encontrado")
 
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(productos, ensure_ascii=False, indent=2), encoding="utf-8")

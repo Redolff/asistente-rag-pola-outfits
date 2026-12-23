@@ -7,7 +7,8 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag.buscador import buscar
+from asistente_rag import contacto
+from asistente_rag.buscador import NO_HAY_DATO, buscar
 from asistente_rag.documentos import Documento
 from asistente_rag.embeddings import EmbedderLocal
 from asistente_rag.filtros import COLORES, extraer, normalizar
@@ -43,6 +44,7 @@ class Asistente:
         self._por_id = {d.id: d for d in self.documentos}
         self._indice = IndiceNumpy.cargar(datos / "indice")
         self._embedder = EmbedderLocal(self._indice.modelo)
+        self._whatsapp = contacto.cargar(datos)
 
     def responder(self, pregunta: str) -> dict:
         inicio = time.perf_counter()
@@ -54,8 +56,12 @@ class Asistente:
             texto = hallado.mensaje + (":" if encontrados else ".")
         else:
             texto = frase(filtros, len(encontrados), hallado.total)
+        con_contacto = hallado.mensaje == NO_HAY_DATO and self._whatsapp
+        if con_contacto:  # lo que el catálogo no sabe, lo puede coordinar la dueña
+            texto += " Para consultarlo, escribile a la dueña por WhatsApp."
         return {
             "frase": texto,
+            "whatsapp": self._whatsapp if con_contacto else "",
             "productos": [ficha_para_mostrar(d, filtros.colores) for d in encontrados],
             "segundos": round(time.perf_counter() - inicio, 1),
         }

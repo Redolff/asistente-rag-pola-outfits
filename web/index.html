@@ -62,6 +62,10 @@ $("formulario").addEventListener("submit", async (evento) => {
     if (!r.ok) throw new Error(r.status);
     const datos = await r.json();
     estado.textContent = datos.frase;
+    if (datos.whatsapp) {
+      const wa = crear("a", " Abrir WhatsApp"); wa.href = datos.whatsapp; wa.target = "_blank"; wa.rel = "noopener";
+      estado.append(wa);
+    }
     const grilla = crear("div", "", "grilla");
     grilla.append(...datos.productos.map(tarjeta));
     bloque.append(grilla, crear("p", `Respondido en ${datos.segundos} s`, "tiempo"));

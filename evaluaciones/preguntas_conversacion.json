@@ -1,0 +1,65 @@
+[
+  {
+    "nombre": "Campera roja",
+    "turnos": [
+      {
+        "pregunta": "campera roja tenes?",
+        "esperado": "Campera Esmeralda (única roja)"
+      },
+      {
+        "pregunta": "en talle M?",
+        "esperado": "No: la Campera Esmeralda roja viene en L y XL",
+        "necesita": "recordar el producto"
+      },
+      {
+        "pregunta": "y blanca?",
+        "esperado": "Camperas blancas: Rada Tilly y Esmeralda",
+        "necesita": "recordar que hablamos de camperas"
+      },
+      {
+        "pregunta": "Que tela es?",
+        "esperado": "Ambigua: Rada Tilly es de gabardina y Esmeralda de bengalina con elastano. Contestar las dos o preguntar de cuál",
+        "necesita": "recordar y decidir qué hacer si hay dos"
+      }
+    ]
+  },
+  {
+    "nombre": "Pagos",
+    "turnos": [
+      {
+        "pregunta": "si te pago en transferencia tengo descuento?",
+        "esperado": "No tengo ese dato + WhatsApp"
+      },
+      {
+        "pregunta": "y pagando con tarjeta tengo cuotas?",
+        "esperado": "No tengo ese dato + WhatsApp"
+      }
+    ]
+  },
+  {
+    "nombre": "Compra y entrega",
+    "turnos": [
+      {
+        "pregunta": "Pago por la pagina?",
+        "esperado": "No tengo ese dato + WhatsApp"
+      },
+      {
+        "pregunta": "a donde me llega el pedido?",
+        "esperado": "No tengo ese dato + WhatsApp"
+      }
+    ]
+  },
+  {
+    "nombre": "Local y cambios",
+    "turnos": [
+      {
+        "pregunta": "Donde queda el local?",
+        "esperado": "No tengo ese dato + WhatsApp"
+      },
+      {
+        "pregunta": "necesito cambiar el talle de la pollera que me compre",
+        "esperado": "No tengo ese dato + WhatsApp (cambios)"
+      }
+    ]
+  }
+]

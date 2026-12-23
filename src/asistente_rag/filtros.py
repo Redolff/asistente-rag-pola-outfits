@@ -31,7 +31,7 @@ PRENDAS: dict[str, tuple[str, str]] = {
     "musculosa": (r"musculosas?", r"\bmusculosa"),
     "camisa": (r"camisas?|blusas?", r"\b(camisa|blusa)"),
     "top": (r"tops?", r"\btop\b"),
-    "sweater": (r"sweaters?|pulover(es)?|buzos?", r"\b(sweater|buzo)"),
+    "sweater": (r"sweaters?|sueters?|pulover(es)?|buzos?", r"\b(sweater|buzo)"),
     # Cosas que una clienta puede pedir y hoy no aparecen en el catálogo.
     "malla": (r"mallas?|bikinis?|trajes? de ban[oa]", r"\b(malla|bikini)"),
     "calzado": (r"zapatillas?|zapatos?|sandalias?", r"\b(zapatilla|zapato|sandalia)"),
@@ -58,7 +58,8 @@ MATERIALES: dict[str, str] = {
     "jean": r"\b(de|en) (jean|denim)\b",
 }
 SIN_DATO = (  # temas que el catálogo de productos no responde
-    r"\b(envios?|envian|cuotas|pagos?|pagar|tarjetas?|efectivo|transferencia|devolucion(es)?|"
+    r"\b(envios?|envias|envian|enviar|enviamos|llega|llegan|pedidos?|entregas?|retiro|cuotas|pagos?|"
+    r"pagar|pagando|tarjetas?|efectivo|transferencia|devolucion(es)?|cambios?|cambiar|"
     r"horarios?|local|direccion|ubicacion|donde (queda|estan)|navidad)\b"
 )
 OCASION_FIESTA = r"\b(fiesta|casamiento|cumple(anos)? de 15)\b"

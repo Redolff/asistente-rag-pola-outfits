@@ -75,3 +75,18 @@ def test_destacados_y_ofertas_sin_prenda_responden_que_no_hay():
     r = buscar("tenes alguna prenda destacada o en oferta?", np.array([1.0]), indice, [_documento()])
     assert r.mensaje == "No hay productos destacados ni en oferta por el momento"
     assert r.resultados == []
+
+
+def test_pagos_envios_y_cambios_son_sin_dato_aunque_nombren_una_prenda_o_un_descuento():
+    for pregunta in (
+        "si te pago en transferencia tengo descuento?",
+        "necesito cambiar el talle de la pollera que me compre",
+        "a donde me llega el pedido?",
+        "Envias productos al sur, soy de Rio Negro?",
+    ):
+        indice = IndiceNumpy([Fragmento(1, "descripcion", 0, "a")], np.array([[1.0]]), "m")
+        assert buscar(pregunta, np.array([1.0]), indice, [_documento()]).mensaje == NO_HAY_DATO
+
+
+def test_sueter_es_sweater():
+    assert extraer("sueter para el verano").prendas == ("sweater",)

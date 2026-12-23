@@ -33,6 +33,8 @@ def buscar(
 ) -> Respuesta:
     """Sin `filtros`, se sacan de la pregunta con las reglas."""
     filtros = filtros or extraer(pregunta)
+    if filtros.sin_dato:
+        return Respuesta([], NO_HAY_DATO)
     # "¿Qué hay en oferta o destacado?" sin pedir nada concreto: no se muestran productos
     # al azar. El catálogo no marca destacados, así que de eso nunca hay.
     concreto = any(
@@ -45,9 +47,6 @@ def buscar(
         if filtros.destacado:
             return Respuesta([], "No hay productos destacados por el momento")
         return Respuesta([], "No hay productos en oferta por el momento")
-    if filtros.sin_dato:
-        return Respuesta([], NO_HAY_DATO)
-
     candidatos = [d for d in documentos if cumple(d, filtros)]
     mensaje = ""
     if filtros.oferta:

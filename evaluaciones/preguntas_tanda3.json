@@ -1,0 +1,114 @@
+[
+  {
+    "pregunta": "¿Pantalon rojo?",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tenemos ese producto en la tienda aún",
+    "nota": "No hay pantalones rojos (lo único rojo: Campera Esmeralda y Top Taylor)"
+  },
+  {
+    "pregunta": "¿Camisa negra tenes?",
+    "tipo": "atributo",
+    "esperados": [
+      "Camisa Petrilla",
+      "Blusa Isquia"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "zapatillas estoy buscadno",
+    "tipo": "sin_producto",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tenemos ese producto en la tienda aún",
+    "nota": "con error de tipeo"
+  },
+  {
+    "pregunta": "Envias productos al sur, soy de Rio Negro?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: además, dar el WhatsApp de la dueña"
+  },
+  {
+    "pregunta": "Sueter para el verano te quedo algo?",
+    "tipo": "categoria",
+    "esperados": [
+      "Sweater Nadia",
+      "Sweater Lurex",
+      "Sweater Har"
+    ],
+    "revisada": false,
+    "origen": "fede",
+    "nota": "'Sueter' sin w"
+  },
+  {
+    "pregunta": "campera roja tenes?",
+    "tipo": "atributo",
+    "esperados": [
+      "Campera Esmeralda"
+    ],
+    "revisada": false,
+    "origen": "fede"
+  },
+  {
+    "pregunta": "si te pago en transferencia tengo descuento?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp. Ojo: no es una pregunta por ofertas"
+  },
+  {
+    "pregunta": "y pagando con tarjeta tengo cuotas?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp"
+  },
+  {
+    "pregunta": "Pago por la pagina?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp"
+  },
+  {
+    "pregunta": "a donde me llega el pedido?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp"
+  },
+  {
+    "pregunta": "Donde queda el local?",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp"
+  },
+  {
+    "pregunta": "necesito cambiar el talle de la pollera que me compre",
+    "tipo": "sin_dato",
+    "esperados": [],
+    "revisada": false,
+    "origen": "fede",
+    "respuesta": "No tengo ese dato",
+    "nota": "Fede: dar el WhatsApp (cambios)"
+  }
+]
