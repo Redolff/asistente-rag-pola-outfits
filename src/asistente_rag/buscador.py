@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import numpy as np
 
 from asistente_rag.documentos import Documento
-from asistente_rag.filtros import Filtros, cumple, extraer
+from asistente_rag.filtros import ESTAMPADO, Filtros, cumple, extraer, normalizar
 from asistente_rag.indice import IndiceNumpy, Resultado
 
 NO_HAY_PRODUCTO = "No tenemos ese producto en la tienda aún"
 NO_HAY_DATO = "No tengo ese dato"
+NO_HAY_MARCA = "No manejamos esa marca"
+NO_HAY_BEBE = "No tenemos ropa de bebé en la tienda aún"
+NO_HAY_ESTAMPADO = "No tenemos ese estampado. Estos son los que hay"
 NO_HAY_OFERTA = "No hay productos de ese tipo en oferta. Estos son los que hay"
 NO_HAY_DESTACADOS = "No hay productos destacados. Estos son los que hay"
 
@@ -33,6 +37,12 @@ def buscar(
 ) -> Respuesta:
     """Sin `filtros`, se sacan de la pregunta con las reglas."""
     filtros = filtros or extraer(pregunta)
+    if filtros.marca:
+        return Respuesta([], NO_HAY_MARCA)
+    if filtros.bebe:
+        return Respuesta([], NO_HAY_BEBE)
+    if "calzado" in filtros.prendas:  # zapatos y zapatillas: la tienda no los vende
+        return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.sin_dato and filtros.destacado:  # "destacados para Navidad": el catálogo no marca destacados
         return Respuesta([], "No hay productos destacados por el momento")
     if filtros.sin_dato:
@@ -57,8 +67,16 @@ def buscar(
             candidatos = en_oferta
         else:
             mensaje = NO_HAY_OFERTA
+    if filtros.estampado:
+        estampados = [d for d in candidatos if re.search(ESTAMPADO, normalizar(f"{d.nombre} {d.descripcion}"))]
+        if estampados:
+            candidatos = estampados
+        else:
+            mensaje = NO_HAY_ESTAMPADO if candidatos else mensaje
     if not candidatos:
         return Respuesta([], NO_HAY_PRODUCTO)
+    if filtros.barato:  # los k más baratos del grupo; después se ordenan por significado
+        candidatos = sorted(candidatos, key=lambda d: d.precio_min)[:k]
     if filtros.destacado and not mensaje:
         mensaje = NO_HAY_DESTACADOS
     permitidos = {d.id for d in candidatos}

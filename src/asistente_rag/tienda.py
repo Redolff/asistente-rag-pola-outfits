@@ -19,7 +19,8 @@ DESCUENTO = r"\b(transferencias?|descuentos?|promos?|promociones)\b"
 PAGOS = r"\b(medios? de pago|formas? de pago|como (pago|pagar|se paga|compro)|pagos?|pagar|pagando|mercado ?pago|qr)\b"
 LOCAL = r"\b(local|direccion|ubicacion|ubicados?|sucursal|showroom|donde (queda|esta|estan|los encuentro)|retirar|retiro)\b"
 CAMBIOS = r"\b(cambi(o|os|ar|arlo)|devol\w+|arrepent\w+)\b"
-CONTACTO = r"\b(whatsapp|wsp|telefono|contacto|contactar|comunicar\w*|hablar con)\b"
+CONTACTO = (r"\b(whatsapp|wsp|telefono|contacto|contactar|comunicar\w*|hablar con|hablar|duena|dueno|"
+            r"persona real|atencion humana|no sea un asistente|alguien real)\b")
 # Lo que la web no dice: se contesta "No tengo ese dato" (y el WhatsApp), no se inventa.
 SIN_DATO = r"\b(horarios?|cuanto (tarda|demora)\w*|cuando (llega|llegan)|tarda\w* en llegar|abren|abre|cierra\w*|cuanto (sale|cuesta|tarda|demora)\w* (el )?(envio|correo)|costo (de|del) envio|(dias|plazo|demora)\b.*\benvio|envio\b.*\b(cuanto|dias|demora|tarda|gratis|cuesta|costo))\b"
 

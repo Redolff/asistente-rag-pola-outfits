@@ -62,6 +62,12 @@ SIN_DATO = (  # temas que el catálogo de productos no responde
     r"pagar|pagando|tarjetas?|efectivo|transferencia|devolucion(es)?|cambios?|cambiar|"
     r"horarios?|local|direccion|ubicacion|donde (queda|estan)|navidad)\b"
 )
+# Lo que la tienda no vende o no maneja: se avisa en vez de mostrar otra cosa (criterio de Fede, 23/12/2026).
+BEBE = r"\b(bebes?|bebas?|recien nacid[oa]s?)\b"
+MARCAS = (r"\b(calvin klein|nike|adidas|puma|zara|levis?|tommy|gucci|prada|lacoste|h&m|mango|"
+          r"rapsodia|cuesta blanca|kosiuko|mimo|marca|marcas)\b")
+ESTAMPADO = r"estamp|print|floral|flores|rayas|lunares|animal|cuadros|tropical"
+BARATO = r"\b(economic[oa]s?|barat[oa]s?|accesibles?|bajo precio|precio bajo|menos caro)\b"
 OCASION_FIESTA = r"\b(fiesta|casamiento|cumple(anos)? de 15)\b"
 
 
@@ -83,6 +89,10 @@ class Filtros:
     oferta: bool = False
     sin_dato: bool = False
     destacado: bool = False
+    bebe: bool = False
+    marca: bool = False
+    estampado: bool = False
+    barato: bool = False
 
 
 def extraer(pregunta: str) -> Filtros:
@@ -118,6 +128,10 @@ def extraer(pregunta: str) -> Filtros:
         oferta=bool(re.search(r"\b(ofertas?|rebajas?|descuentos?|promo)\b", texto)),
         sin_dato=bool(re.search(SIN_DATO, texto)),
         destacado=bool(re.search(r"\bdestacad[oa]s?\b", texto)),
+        bebe=bool(re.search(BEBE, texto)),
+        marca=bool(re.search(MARCAS, texto)),
+        estampado=bool(re.search(r"\bestampad[oa]s?\b|\bprint\b|\bflorid[oa]s?\b", texto)),
+        barato=bool(re.search(BARATO, texto)),
     )
 
 

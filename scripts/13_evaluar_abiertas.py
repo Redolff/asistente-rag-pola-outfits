@@ -1,0 +1,116 @@
+"""Mide las preguntas de Fede (`preguntas_modelo.json`) con criterios automáticos, con o sin modelo.
+
+Criterios por pregunta (`criterios`): aceptables (todo producto devuelto debe ser de esos tipos y tiene que
+haber al menos uno), solo (exactamente esos productos), sin_productos, contiene (palabras en la frase),
+whatsapp, talle, mas_baratos, categorias_distintas, precio_en_frase.
+Lo que NO se mide solo: si suena natural y si la explicación es buena. Eso se lee (se imprime todo).
+
+Correr con:  uv run python scripts/13_evaluar_abiertas.py [--modelo]   (--modelo necesita Ollama prendido)
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from asistente_rag.asistente import Asistente
+from asistente_rag.conversacion import Conversacion
+from asistente_rag.filtros import _es_prenda, normalizar
+from asistente_rag.respuesta_modelo import RespondedorModelo
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def palabras(t: str) -> set[str]:
+    return set(re.findall(r"[a-z]+|\d+", normalizar(t)))
+
+
+def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
+    fallas = []
+    docs = [por_nombre[p["nombre"]] for p in r["productos"]]
+    if c.get("sin_productos") and docs:
+        fallas.append("mostró productos")
+    if c.get("aceptables"):
+        if not docs:
+            fallas.append("no mostró ningún producto")
+        malos = [d.nombre for d in docs if not any(_es_prenda(d, p) for p in c["aceptables"])]
+        if malos:
+            fallas.append(f"fuera de tipo: {malos}")
+    if c.get("solo") and {d.nombre for d in docs} != set(c["solo"]):
+        fallas.append(f"productos {sorted(d.nombre for d in docs)} en vez de {sorted(c['solo'])}")
+    if c.get("contiene") and not all(palabras(x) <= palabras(r["frase"]) for x in c["contiene"]):
+        fallas.append(f"falta {c['contiene']}")
+    if c.get("whatsapp") and not r["whatsapp"]:
+        fallas.append("sin WhatsApp")
+    if c.get("talle"):
+        sin = [d.nombre for d in docs if not any(normalizar(v["talle"]) == normalizar(c["talle"]) for v in d.variantes)]
+        if sin or not docs:
+            fallas.append(f"sin talle {c['talle']}: {sin}")
+    if c.get("mas_baratos"):
+        baratos = {d.nombre for d in sorted(por_nombre.values(), key=lambda d: d.precio_min)[: c["mas_baratos"]]}
+        if not docs or any(d.nombre not in baratos for d in docs):
+            fallas.append("no son de los más baratos")
+    if c.get("categorias_distintas") and len({d.categoria for d in docs}) < c["categorias_distintas"]:
+        fallas.append("todos del mismo tipo")
+    if c.get("precio_en_frase") and "$" not in r["frase"]:
+        fallas.append("la frase no dice el precio")
+    return fallas
+
+
+def main() -> None:
+    con_modelo = "--modelo" in sys.argv
+    asistente = Asistente()
+    respondedor = None
+    if con_modelo:
+        respondedor = RespondedorModelo(todos=asistente.documentos)
+        asistente.respondedor = respondedor
+    por_nombre = {d.nombre: d for d in asistente.documentos}
+    charlas = json.loads((RAIZ / "evaluaciones" / "preguntas_modelo.json").read_text(encoding="utf-8"))
+    por_grupo: dict[str, list[bool]] = {}
+    abiertas_ok = abiertas_total = con_modelo_usado = con_calidad_mala = 0
+    for charla in charlas:
+        memoria = Conversacion()
+        for t in charla["turnos"]:
+            r = asistente.responder(t["pregunta"], memoria)
+            f = revisar(t["criterios"], r, por_nombre)
+            por_grupo.setdefault(charla["grupo"], []).append(not f)
+            marca = "modelo" if r.get("con_modelo") else ("reglas" if "con_modelo" in r else "      ")
+            print(f"{'OK ' if not f else 'MAL'} [{charla['nombre']}|{marca}] {t['pregunta']}")
+            print(f"      {r['frase'].splitlines()[0][:300]}  {[p['nombre'] for p in r['productos']]}")
+            if "con_modelo" in r:
+                abiertas_total += 1
+                abiertas_ok += not f
+                con_modelo_usado += r["con_modelo"]
+            calidad = []
+            if "con_modelo" in r and r["con_modelo"]:
+                if re.search(r"clienta|lista de productos|sigo con", normalizar(r["frase"])):
+                    calidad.append("habla en tercera persona o de la lista")
+                if r["productos"] and not any(normalizar(p["nombre"]) in normalizar(r["frase"]) for p in r["productos"]):
+                    calidad.append("no nombra ningún producto elegido")
+                if len(r["frase"].split()) < 12:
+                    calidad.append("explicación demasiado corta")
+                con_calidad_mala += bool(calidad)
+            for x in f:
+                print(f"      ! {x}")
+            for x in calidad:
+                print(f"      ~ calidad: {x}")
+            if r.get("motivo"):
+                print(f"      (modelo descartado: {r['motivo']})")
+    print()
+    for g, v in por_grupo.items():
+        print(f"{g}: {sum(v)}/{len(v)}")
+    total = [x for v in por_grupo.values() for x in v]
+    print(f"TOTAL: {sum(total)}/{len(total)}")
+    print(f"Preguntas abiertas (recomendar/combinar/definir): {abiertas_total}, bien {abiertas_ok}, "
+          f"contestadas por el modelo {con_modelo_usado}")
+    if respondedor:
+        print(f"Respuestas del modelo con problemas de redacción (heurística): {con_calidad_mala} de {con_modelo_usado}")
+        t = respondedor.tiempos
+        print(f"Modelo: {sum(t) / max(len(t), 1):.1f} s en promedio, máximo {max(t, default=0):.1f} s; "
+              f"rechazadas por las verificaciones: {len(respondedor.rechazos)} de {len(t)}")
+        for x in respondedor.rechazos:
+            print("   ", x)
+
+
+if __name__ == "__main__":
+    main()

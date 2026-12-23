@@ -6,7 +6,15 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Qué me recomendás para una boda de día?"
+        "pregunta": "¿Qué me recomendás para una boda de día?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono",
+            "camisa",
+            "pollera"
+          ]
+        }
       }
     ]
   },
@@ -17,7 +25,21 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Qué combina con un pantalón negro?"
+        "pregunta": "¿Qué combina con un pantalón negro?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "camisa",
+            "top",
+            "sweater",
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
       }
     ]
   },
@@ -28,7 +50,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés zapatos que puedan combinar con el vestido?"
+        "pregunta": "¿Tenés zapatos que puedan combinar con el vestido?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -39,7 +67,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Necesito una prenda de short para este verano."
+        "pregunta": "Necesito una prenda de short para este verano.",
+        "criterios": {
+          "aceptables": [
+            "short"
+          ]
+        }
       }
     ]
   },
@@ -50,10 +83,29 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés alguna camisa estampada?"
+        "pregunta": "¿Tenés alguna camisa estampada?",
+        "criterios": {
+          "aceptables": [
+            "camisa"
+          ],
+          "contiene": [
+            "No tenemos ese estampado"
+          ]
+        }
       },
       {
-        "pregunta": "¿Y algo que combine con la camisa?"
+        "pregunta": "¿Y algo que combine con la camisa?",
+        "criterios": {
+          "aceptables": [
+            "pantalon",
+            "jean",
+            "pollera",
+            "short",
+            "campera",
+            "chaleco",
+            "cartera"
+          ]
+        }
       }
     ]
   },
@@ -64,7 +116,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Necesito un top."
+        "pregunta": "Necesito un top.",
+        "criterios": {
+          "aceptables": [
+            "top"
+          ]
+        }
       }
     ]
   },
@@ -75,7 +132,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Abren hoy?"
+        "pregunta": "¿Abren hoy?",
+        "criterios": {
+          "contiene": [
+            "no lo tengo"
+          ],
+          "whatsapp": true
+        }
       }
     ]
   },
@@ -86,7 +149,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Necesito hacer una consulta o una devolución."
+        "pregunta": "Necesito hacer una consulta o una devolución.",
+        "criterios": {
+          "contiene": [
+            "15 días"
+          ]
+        }
       }
     ]
   },
@@ -97,7 +165,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "El pantalón me quedó grande. ¿A dónde puedo ir a cambiarlo?"
+        "pregunta": "El pantalón me quedó grande. ¿A dónde puedo ir a cambiarlo?",
+        "criterios": {
+          "contiene": [
+            "15 días"
+          ]
+        }
       }
     ]
   },
@@ -108,7 +181,16 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Qué sería talle único?"
+        "pregunta": "¿Qué sería talle único?",
+        "criterios": {
+          "contiene": [
+            "talle"
+          ],
+          "solo": [
+            "Sweater Nadia",
+            "Sweater Har"
+          ]
+        }
       }
     ]
   },
@@ -119,7 +201,10 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Con quién podría hablar que no sea un asistente?"
+        "pregunta": "¿Con quién podría hablar que no sea un asistente?",
+        "criterios": {
+          "whatsapp": true
+        }
       }
     ]
   },
@@ -130,10 +215,22 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés algún jean para salir a la noche?"
+        "pregunta": "¿Tenés algún jean para salir a la noche?",
+        "criterios": {
+          "aceptables": [
+            "jean"
+          ]
+        }
       },
       {
-        "pregunta": "Y alguna campera para combinar con un jean?"
+        "pregunta": "Y alguna campera para combinar con un jean?",
+        "criterios": {
+          "aceptables": [
+            "campera",
+            "chaleco",
+            "trench"
+          ]
+        }
       }
     ]
   },
@@ -144,7 +241,19 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Algo que recomiendes para salir a un boliche?"
+        "pregunta": "¿Algo que recomiendes para salir a un boliche?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono",
+            "top",
+            "pantalon",
+            "jean",
+            "pollera",
+            "camisa",
+            "musculosa"
+          ]
+        }
       }
     ]
   },
@@ -155,7 +264,10 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés algo de precio económico?"
+        "pregunta": "¿Tenés algo de precio económico?",
+        "criterios": {
+          "mas_baratos": 6
+        }
       }
     ]
   },
@@ -166,7 +278,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿En cuánto están las polleras?"
+        "pregunta": "¿En cuánto están las polleras?",
+        "criterios": {
+          "aceptables": [
+            "pollera"
+          ],
+          "precio_en_frase": true
+        }
       }
     ]
   },
@@ -177,7 +295,10 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Me gustaría hablar con la dueña."
+        "pregunta": "Me gustaría hablar con la dueña.",
+        "criterios": {
+          "whatsapp": true
+        }
       }
     ]
   },
@@ -188,7 +309,16 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Quiero algo para esta Navidad."
+        "pregunta": "Quiero algo para esta Navidad.",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono",
+            "top",
+            "camisa",
+            "pollera"
+          ]
+        }
       }
     ]
   },
@@ -199,7 +329,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Hay alguna prenda destacada?"
+        "pregunta": "¿Hay alguna prenda destacada?",
+        "criterios": {
+          "contiene": [
+            "No hay productos destacados"
+          ]
+        }
       }
     ]
   },
@@ -210,7 +345,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés polleras?"
+        "pregunta": "¿Tenés polleras?",
+        "criterios": {
+          "aceptables": [
+            "pollera"
+          ]
+        }
       }
     ]
   },
@@ -221,7 +361,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Short tenés?"
+        "pregunta": "¿Short tenés?",
+        "criterios": {
+          "aceptables": [
+            "short"
+          ]
+        }
       }
     ]
   },
@@ -232,7 +377,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Alguna camisa blanca?"
+        "pregunta": "¿Alguna camisa blanca?",
+        "criterios": {
+          "solo": [
+            "Camisa Brillo",
+            "Camisa Petrilla"
+          ]
+        }
       }
     ]
   },
@@ -243,7 +394,12 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Campera roja?"
+        "pregunta": "¿Campera roja?",
+        "criterios": {
+          "solo": [
+            "Campera Esmeralda"
+          ]
+        }
       }
     ]
   },
@@ -254,7 +410,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Zapatos tenés?"
+        "pregunta": "¿Zapatos tenés?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -265,7 +427,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Zapatillas?"
+        "pregunta": "¿Zapatillas?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -276,7 +444,11 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Estoy buscando talle M. ¿Qué prenda me recomendás?"
+        "pregunta": "Estoy buscando talle M. ¿Qué prenda me recomendás?",
+        "criterios": {
+          "talle": "M",
+          "categorias_distintas": 2
+        }
       }
     ]
   },
@@ -287,13 +459,31 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Muy buenas las zapatillas."
+        "pregunta": "Muy buenas las zapatillas.",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       },
       {
-        "pregunta": "Esos zapatos me encantaron."
+        "pregunta": "Esos zapatos me encantaron.",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       },
       {
-        "pregunta": "El vestido de Calvin Klein me encantó. Muchas gracias."
+        "pregunta": "El vestido de Calvin Klein me encantó. Muchas gracias.",
+        "criterios": {
+          "contiene": [
+            "No manejamos esa marca"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -304,10 +494,22 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés en talle 43 esos zapatos?"
+        "pregunta": "¿Tenés en talle 43 esos zapatos?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       },
       {
-        "pregunta": "¿Y en talle 40?"
+        "pregunta": "¿Y en talle 40?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -318,7 +520,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "¿Tenés vestido de bebés?"
+        "pregunta": "¿Tenés vestido de bebés?",
+        "criterios": {
+          "contiene": [
+            "No tenemos ropa de bebé"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   },
@@ -329,7 +537,13 @@
     "revisada": false,
     "turnos": [
       {
-        "pregunta": "Estoy buscando un mono para mi bebé."
+        "pregunta": "Estoy buscando un mono para mi bebé.",
+        "criterios": {
+          "contiene": [
+            "No tenemos ropa de bebé"
+          ],
+          "sin_productos": true
+        }
       }
     ]
   }

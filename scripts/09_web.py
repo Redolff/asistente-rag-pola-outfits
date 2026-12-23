@@ -4,6 +4,7 @@ Normalmente se arranca con `bash scripts/iniciar.sh`.
 """
 
 import json
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
@@ -58,6 +59,10 @@ class Manejador(BaseHTTPRequestHandler):
 
 def main() -> None:
     Manejador.asistente = Asistente()
+    if "--modelo" in sys.argv:  # las preguntas abiertas las redacta el modelo local (necesita Ollama prendido)
+        from asistente_rag.respuesta_modelo import RespondedorModelo
+        Manejador.asistente.respondedor = RespondedorModelo(todos=Manejador.asistente.documentos)
+        print("Modelo local activado para las preguntas abiertas.", flush=True)
     print(f"Abrí http://{DIRECCION[0]}:{DIRECCION[1]}  (Ctrl+C para apagar)", flush=True)
     try:
         ThreadingHTTPServer(DIRECCION, Manejador).serve_forever()

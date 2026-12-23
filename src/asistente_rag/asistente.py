@@ -7,10 +7,10 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag import contacto, productos, tienda
+from asistente_rag import abiertas, contacto, productos, tienda
 from asistente_rag.conversacion import Conversacion
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
-from asistente_rag.documentos import Documento
+from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.embeddings import EmbedderLocal
 from asistente_rag.filtros import COLORES, Filtros, cumple, extraer, normalizar
 from asistente_rag.frases import describir, frase
@@ -47,6 +47,7 @@ class Asistente:
         self._embedder = EmbedderLocal(self._indice.modelo)
         self._whatsapp = contacto.cargar(datos)
         self._tienda = tienda.cargar(datos)
+        self.respondedor = None  # RespondedorModelo para las preguntas abiertas; sin él se usan las reglas
         self.contestador = productos.contestar  # se puede cambiar por uno con modelo, para comparar
 
     @staticmethod
@@ -62,6 +63,41 @@ class Asistente:
         if partes:
             return f"No tenemos {describir(filtros)}. De lo que veníamos viendo hay " + "; ".join(partes) + "."
         return f"No tenemos {describir(filtros)}."
+
+    def _pregunta_abierta(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
+        """"¿Qué me recomendás para una boda?": el código elige candidatos reales y el modelo redacta."""
+        filtros = extraer(pregunta)
+        if filtros.marca or filtros.bebe or "calzado" in filtros.prendas:
+            return None  # lo que no vendemos lo resuelve la búsqueda con su aviso
+        base_previa = charla.filtros.prendas if charla.filtros else ()
+        abierta = abiertas.detectar(pregunta, filtros, base_previa)
+        if not abierta:
+            return None
+        posibles = abiertas.candidatos(abierta, self.documentos, filtros)
+        if not posibles:
+            return None
+        vector = self._embedder.embeber([pregunta])[0]
+        ordenados = self._indice.buscar_productos(vector, len(posibles), {d.id for d in posibles})
+        lista = abiertas.variados([self._por_id[r.fragmento.id_producto] for r in ordenados])
+        texto, elegidos, motivo = "", [], ""
+        if self.respondedor is not None:
+            hecho = self.respondedor.responder(pregunta, lista, abierta.tipo)
+            texto, elegidos, motivo = hecho.texto, hecho.productos, hecho.motivo_rechazo
+        usa_modelo = bool(texto)
+        if not usa_modelo:  # sin modelo, o el modelo no pasó las verificaciones: respuesta de reglas
+            texto = ("Estos productos tienen talle único:" if abierta.tipo == "definir"
+                     else f"Para {abierta.etiqueta} te sugiero estos:")
+            elegidos = lista[:4]
+        if elegidos:
+            charla.productos = elegidos
+        return {
+            "frase": texto,
+            "whatsapp": "",
+            "productos": [ficha_para_mostrar(d, ()) for d in elegidos],
+            "segundos": round(time.perf_counter() - inicio, 1),
+            "con_modelo": usa_modelo,
+            "motivo": motivo,
+        }
 
     def _pregunta_de_producto(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
         """"¿Qué tela es la campera roja?": se lee la ficha del producto. None si no es de eso."""
@@ -110,6 +146,9 @@ class Asistente:
         de_producto = self._pregunta_de_producto(pregunta, charla, inicio)
         if de_producto:
             return de_producto
+        abierta = self._pregunta_abierta(pregunta, charla, inicio)
+        if abierta:
+            return abierta
         filtros, seguimiento = charla.completar(pregunta, extraer(pregunta))
         vector = self._embedder.embeber([pregunta])[0]
         hallado = buscar(pregunta, vector, self._indice, self.documentos, filtros=filtros)
@@ -121,6 +160,11 @@ class Asistente:
         if seguimiento and hallado.mensaje == NO_HAY_PRODUCTO and charla.productos:
             texto = self._sin_variante(charla.productos, filtros)
         charla.recordar(filtros, encontrados)
+        if encontrados and re.search(r"\b(cuanto|cuanta|precios?|cuestan?|salen?|valen?|vale)\b", normalizar(pregunta)):
+            menor = min(d.precio_min for d in encontrados)
+            mayor = max(d.precio_max for d in encontrados)
+            rango = f"a {formatear_precio(menor)}" if menor == mayor else f"de {formatear_precio(menor)} a {formatear_precio(mayor)}"
+            texto = texto.rstrip(":") + f", {rango}:"
         con_contacto = hallado.mensaje == NO_HAY_DATO and self._whatsapp
         if con_contacto:  # lo que el catálogo no sabe, lo puede coordinar la dueña
             texto += " Para consultarlo, escribile a la dueña por WhatsApp."
