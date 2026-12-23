@@ -88,6 +88,8 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
         fallas.append("no están ordenados de menor a mayor precio")
     if c.get("sin_el_nombrado") and any(d.nombre in c["sin_el_nombrado"] for d in docs):
         fallas.append("se muestra el mismo producto que se pidió parecido")
+    if c.get("no_contiene") and any(normalizar(x) in normalizar(r["frase"]) for x in c["no_contiene"]):
+        fallas.append(f"dice algo que no corresponde: {c['no_contiene']}")
     if c.get("categorias_distintas") and len({d.categoria for d in docs}) < c["categorias_distintas"]:
         fallas.append("todos del mismo tipo")
     if c.get("precio_en_frase") and "$" not in r["frase"]:

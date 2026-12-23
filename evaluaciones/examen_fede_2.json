@@ -1,0 +1,619 @@
+[
+  {
+    "nombre": "x1",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué prendas me recomendás para este verano?",
+        "criterios": {
+          "solo_de": [
+            "Cartera Foxy Bag",
+            "Fortunity Bag",
+            "Cartera Gunila Tote",
+            "Musculosa Tdcv",
+            "Pantalon Boho Sophie",
+            "Pantalón Victoria",
+            "Camisa Petrilla",
+            "Pollera Denim Noah",
+            "Pollera Gabardina",
+            "Baguette Triana",
+            "Tote Bag Cora",
+            "Tote Bag Petra",
+            "Tote Kenza",
+            "Aurora Bag",
+            "Pantalón Masha",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Blusa Volado Qmqp314",
+            "Pantalón Sastrero Qmqp340",
+            "Vestido Quequén",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Baguette Gala",
+            "Eloise Bag",
+            "Pantalón Lino Ares P342",
+            "Pantalón Miami Lino",
+            "Camisa Brillo",
+            "Escote V Hilo",
+            "Camisa Lupeni Botones",
+            "Vestido Santa Clara",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Pantalón Pirámides",
+            "Pantalón Gaviotas",
+            "Pantalón Suda",
+            "Remera Mc Abedul",
+            "Camisa Lauco",
+            "Pantalón Atalay",
+            "Pantalón Huamahuaca",
+            "Remera June",
+            "Mono Yuca",
+            "Mono Mardel",
+            "Musculosa Bambula Bordada",
+            "Mono Bambula Strass",
+            "Pantalón Génova",
+            "Pollera Berry",
+            "Pantalón De Lino Yuca",
+            "Pantalón Fresa",
+            "Short Mom Quimey",
+            "Short Moira",
+            "Short Mom Aisha",
+            "Jean Straight Crop Blue",
+            "Short Sastrero",
+            "Blusa Almendra",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x2",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algún pantalón de lino?",
+        "criterios": {
+          "solo_de": [
+            "Pantalón Lino Ares P342",
+            "Pantalón Miami Lino",
+            "Pantalón De Lino Yuca",
+            "Pantalón Masha",
+            "Pantalón Génova"
+          ],
+          "incluye": [
+            "Pantalón Lino Ares P342",
+            "Pantalón Miami Lino",
+            "Pantalón De Lino Yuca"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x3",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algún jean azul?",
+        "criterios": {
+          "solo_de": [
+            "Jean Straight Crop Blue"
+          ],
+          "incluye": [
+            "Jean Straight Crop Blue"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y algún jean negro?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "solo_de": [
+            "Pollera Denim Noah",
+            "Jacket Brody Black"
+          ],
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x4",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Necesito ropa para esta Navidad. ¿Qué me recomendás?",
+        "criterios": {
+          "solo_de": [
+            "Cartera Foxy Bag",
+            "Fortunity Bag",
+            "Cartera Gunila Tote",
+            "Campera Ecocuero Eloisa",
+            "Jacket Brody Blue",
+            "Jacket Brody Black",
+            "Jacket Sunset",
+            "Musculosa Tdcv",
+            "Pantalon Boho Sophie",
+            "Pantalón Victoria",
+            "Camisa Petrilla",
+            "Campera Vera Print",
+            "Pollera Denim Noah",
+            "Pollera Gabardina",
+            "Trench Largo",
+            "Sweater Nadia",
+            "Baguette Triana",
+            "Tote Bag Cora",
+            "Tote Bag Petra",
+            "Tote Kenza",
+            "Aurora Bag",
+            "Pantalón Masha",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Blusa Volado Qmqp314",
+            "Pantalón Sastrero Qmqp340",
+            "Chaleco Sastrero Qmqp321",
+            "Campera Esmeralda",
+            "Campera Rada Tilly",
+            "Vestido Quequén",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Baguette Gala",
+            "Eloise Bag",
+            "Pantalón Lino Ares P342",
+            "Pantalón Miami Lino",
+            "Camisa Brillo",
+            "Escote V Hilo",
+            "Camisa Lupeni Botones",
+            "Vestido Santa Clara",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Campera Pirámides",
+            "Pantalón Pirámides",
+            "Pantalón Gaviotas",
+            "Pantalón Suda",
+            "Remera Mc Abedul",
+            "Camisa Lauco",
+            "Pantalón Atalay",
+            "Pantalón Huamahuaca",
+            "Remera June",
+            "Sweater Har",
+            "Sweater Lurex",
+            "Mono Yuca",
+            "Mono Mardel",
+            "Musculosa Bambula Bordada",
+            "Mono Bambula Strass",
+            "Pantalón Génova",
+            "Pollera Berry",
+            "Chaleco Lino Yuca",
+            "Pantalón De Lino Yuca",
+            "Pantalón Fresa",
+            "Short Mom Quimey",
+            "Short Moira",
+            "Short Mom Aisha",
+            "Jean Straight Crop Blue",
+            "Short Sastrero",
+            "Blusa Almendra",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara",
+            "Blazer Lino"
+          ],
+          "categorias_distintas": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x5",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Necesito un pantalón para el trabajo, para la oficina. ¿Tenés algún pantalón formal pero cómodo?",
+        "criterios": {
+          "solo_de": [
+            "Pantalon Boho Sophie",
+            "Pantalón Victoria",
+            "Pantalón Masha",
+            "Pantalón Sastrero Qmqp340",
+            "Pantalón Lino Ares P342",
+            "Pantalón Miami Lino",
+            "Pantalón Pirámides",
+            "Pantalón Gaviotas",
+            "Pantalón Suda",
+            "Pantalón Atalay",
+            "Pantalón Huamahuaca",
+            "Pantalón Génova",
+            "Pantalón De Lino Yuca",
+            "Pantalón Fresa",
+            "Jean Straight Crop Blue"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x6",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Podría hablar con la dueña?",
+        "criterios": {
+          "whatsapp": true,
+          "sin_productos": true
+        }
+      },
+      {
+        "pregunta": "¿El WhatsApp que me pasás es un bot o es la dueña?",
+        "criterios": {
+          "whatsapp": true,
+          "sin_productos": true,
+          "no_contiene": [
+            "Soy un asistente automático"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x7",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero una remera color beige.",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Escote V Hilo",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Remera Mc Abedul",
+            "Remera June",
+            "Musculosa Bambula Bordada"
+          ],
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x8",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero una musculosa ajustada. ¿Tenés?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Musculosa Bambula Bordada"
+          ],
+          "incluye": [
+            "Musculosa Tdcv"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x9",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría ver las blusas que tenés.",
+        "criterios": {
+          "solo_de": [
+            "Camisa Petrilla",
+            "Blusa Volado Qmqp314",
+            "Camisa Brillo",
+            "Camisa Lupeni Botones",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Camisa Lauco",
+            "Blusa Almendra",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x10",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Camisas formales para ir a trabajar tenés?",
+        "criterios": {
+          "solo_de": [
+            "Camisa Petrilla",
+            "Blusa Volado Qmqp314",
+            "Camisa Brillo",
+            "Camisa Lupeni Botones",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Camisa Lauco",
+            "Blusa Almendra",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x11",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría ver si tenés algún top rojo.",
+        "criterios": {
+          "solo_de": [
+            "Top Taylor"
+          ],
+          "incluye": [
+            "Top Taylor"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x12",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Camperas rojas tenés? Estoy buscando una para la Navidad.",
+        "criterios": {
+          "solo_de": [
+            "Campera Esmeralda"
+          ],
+          "incluye": [
+            "Campera Esmeralda"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x13",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Muchas gracias.",
+        "criterios": {
+          "contiene": [
+            "De nada"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x14",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero hacer una devolución de la prenda porque me quedó grande.",
+        "criterios": {
+          "contiene": [
+            "15"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x15",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés alguna remera en talle S?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Remera Chapadmalal",
+            "Remera Malabo",
+            "Musculosa Bambula Bordada"
+          ],
+          "talle": "S"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x16",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algún pantalón en talle 32?",
+        "criterios": {
+          "solo_de": [
+            "Short Moira",
+            "Jean Straight Crop Blue"
+          ],
+          "incluye": [
+            "Jean Straight Crop Blue"
+          ],
+          "talle": "32"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x17",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés botas o zapatillas?",
+        "criterios": {
+          "solo_de": [
+            "Bota Caña Media -Oportunidad- ¡Últimas En Stock!",
+            "Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!"
+          ],
+          "incluye": [
+            "Bota Caña Media -Oportunidad- ¡Últimas En Stock!",
+            "Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x18",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Algo para combinar con un jean negro?",
+        "criterios": {
+          "solo_de": [
+            "Cartera Foxy Bag",
+            "Fortunity Bag",
+            "Cartera Gunila Tote",
+            "Campera Ecocuero Eloisa",
+            "Jacket Brody Blue",
+            "Jacket Brody Black",
+            "Jacket Sunset",
+            "Musculosa Tdcv",
+            "Camisa Petrilla",
+            "Campera Vera Print",
+            "Trench Largo",
+            "Sweater Nadia",
+            "Baguette Triana",
+            "Tote Bag Cora",
+            "Tote Bag Petra",
+            "Tote Kenza",
+            "Aurora Bag",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Blusa Volado Qmqp314",
+            "Chaleco Sastrero Qmqp321",
+            "Campera Esmeralda",
+            "Campera Rada Tilly",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Baguette Gala",
+            "Eloise Bag",
+            "Camisa Brillo",
+            "Escote V Hilo",
+            "Camisa Lupeni Botones",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Campera Pirámides",
+            "Remera Mc Abedul",
+            "Camisa Lauco",
+            "Remera June",
+            "Sweater Har",
+            "Sweater Lurex",
+            "Musculosa Bambula Bordada",
+            "Chaleco Lino Yuca",
+            "Blusa Almendra",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara",
+            "Blazer Lino"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y algo para combinar con un short, alguna musculosa o alguna remera?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Escote V Hilo",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Remera Mc Abedul",
+            "Remera June",
+            "Musculosa Bambula Bordada"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "x19",
+    "grupo": "examen_fede_2",
+    "origen": "Fede, 24/12 (preguntas escritas sin ver el sistema; criterios fijados antes de correr)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría ver una remera negra.",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Brisa",
+            "Remera June",
+            "Musculosa Bambula Bordada"
+          ],
+          "incluye": [
+            "Musculosa Brisa",
+            "Remera June",
+            "Musculosa Bambula Bordada"
+          ]
+        }
+      }
+    ]
+  }
+]
