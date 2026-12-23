@@ -8,6 +8,8 @@ Asistente en Python que responde consultas en lenguaje natural sobre el **catál
 
 > "¿Qué tenés para una boda de día?" · "¿Hay camperas rojas en talle M?" · "¿Qué tela es?" · "¿Perfumes vendés?" → *No tenemos ese producto en la tienda aún.*
 
+**Resultado:** 92 % de acierto (54/59) en una tanda de preguntas nueva, con criterios fijados antes de correr y el sistema completo con modelo (ver [Resultados honestos](#resultados-honestos)).
+
 Proyecto propio, de portfolio y aprendizaje. Usa el catálogo público de la tienda con permiso de su dueña. No usa ningún dato privado de la tienda ni de sus clientas.
 
 ## Cómo funciona
@@ -33,8 +35,8 @@ pregunta ──► corrector de tipeos ──► ¿qué tipo de pregunta es? (c�
                                                   si falla ► respuesta sin modelo
 ```
 
-- **Descarga y limpieza:** la API pública de Tienda Nube (sin token) → 70 productos → texto limpio (sin HTML ni MAYÚSCULAS sostenidas).
-- **Fragmentado por secciones** (descripción, medidas, disponibilidad), porque el modelo de embeddings solo lee 128 tokens y 65 de 70 fichas lo superaban.
+- **Descarga y limpieza:** la API pública de Tienda Nube (sin token) → 76 productos → texto limpio (sin HTML ni MAYÚSCULAS sostenidas).
+- **Fragmentado por secciones** (descripción, medidas, disponibilidad), porque el modelo de embeddings solo lee 128 tokens y 65 de 70 fichas (en la primera descarga) lo superaban.
 - **Búsqueda híbrida:** filtros duros por reglas (prenda, color, talle, precio, material) y después orden por significado con embeddings (`paraphrase-multilingual-MiniLM-L12-v2`, local, índice en NumPy).
 - **Memoria de la conversación:** "¿y blanca?" o "¿en talle M?" heredan la prenda de la pregunta anterior.
 - **Modelo local** (`qwen3:1.7b` con Ollama) solo en las preguntas abiertas. Es opcional: sin él, todo sigue funcionando con respuestas armadas por código.
@@ -65,7 +67,7 @@ Cómo se trabajó: preguntas y criterios commiteados **antes** de correr, una co
 - El código verifica nombres, números y características concretas (material, estampado, cierre…), pero **no los adjetivos de estilo** ("ideal para un look formal").
 - El modelo local tarda unos 10 s por pregunta abierta en CPU.
 - Si la ficha no menciona un material, "¿es de lino?" responde "no tengo ese dato", no "no".
-- El catálogo es una foto (70 productos); la tienda cambia.
+- El catálogo es una foto (76 productos, actualizado el 23/12/2026); la tienda cambia.
 
 ## Cómo correrlo
 
@@ -113,7 +115,7 @@ Solo se usa lo que ve cualquier compradora en la tienda pública. Teléfono, dir
 
 ## Pendientes
 
-Comparar otros modelos de embeddings (multilingual-e5, APIs), pasar el índice a una base vectorial (pgvector/Qdrant), un agente con herramientas sobre este RAG, y actualizar el catálogo.
+Comparar otros modelos de embeddings (multilingual-e5, APIs), pasar el índice a una base vectorial (pgvector/Qdrant), un agente con herramientas sobre este RAG, y automatizar la actualización del catálogo.
 
 ## Autor
 
