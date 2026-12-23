@@ -64,3 +64,9 @@ def test_pedido_de_parecidos_se_reconoce():
     for q in ["tenes alguna similar?", "algo parecido a la camisa brillo", "algo como el vestido quequen"]:
         assert re.search(Asistente.SIMILAR, normalizar(q)), q
     assert not re.search(Asistente.SIMILAR, normalizar("¿qué tela es la camisa brillo?"))
+
+
+def test_whatsapp_bot_o_duena_no_es_pregunta_por_el_asistente():
+    from asistente_rag.asistente import Asistente
+    r = Asistente._identidad("¿El WhatsApp que me pasás es un bot o es la dueña?")
+    assert "WhatsApp" in r and "dueña" in r and not r.startswith("Soy un asistente")

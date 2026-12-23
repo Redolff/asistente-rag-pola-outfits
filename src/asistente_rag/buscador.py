@@ -46,6 +46,11 @@ def buscar(
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.bebe:
         return Respuesta([], NO_HAY_BEBE)
+    aviso_calzado = ""
+    if "calzado" in filtros.prendas and "botas" in filtros.prendas:
+        # "¿botas o zapatillas?": las botas sí se venden; se avisa de lo otro y se muestran las botas
+        filtros = replace(filtros, prendas=tuple(p for p in filtros.prendas if p != "calzado"))
+        aviso_calzado = "No tenemos zapatillas ni zapatos, pero sí botas"
     if filtros.no_vendido or "calzado" in filtros.prendas:  # zapatos y zapatillas: la tienda no los vende
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.sin_dato and filtros.destacado:  # "destacados para Navidad": el catálogo no marca destacados
@@ -99,6 +104,7 @@ def buscar(
         candidatos = sorted(candidatos, key=lambda d: -d.precio_max)[:k]
     if filtros.destacado and not mensaje:
         mensaje = NO_HAY_DESTACADOS
+    mensaje = mensaje or aviso_calzado
     permitidos = {d.id for d in candidatos}
     resultados = indice.buscar_productos(vector, k, permitidos)
     precios = {d.id: d for d in candidatos}

@@ -61,7 +61,7 @@ MATERIALES: dict[str, str] = {
 SIN_DATO = (  # temas que el catálogo de productos no responde
     r"\b(envios?|envias|envian|enviar|enviamos|llega|llegan|pedidos?|entregas?|retiro|cuotas|pagos?|"
     r"pagar|pagando|tarjetas?|efectivo|transferencia|devolucion(es)?|cambios?|cambiar|"
-    r"horarios?|local|direccion|ubicacion|donde (queda|estan)|navidad)\b"
+    r"horarios?|local|direccion|ubicacion|donde (queda|estan))\b"
 )
 # Lo que la tienda no vende o no maneja: se avisa en vez de mostrar otra cosa (criterio de Fede, 23/12/2026).
 # Cosas que se piden seguido y la tienda no vende (ropa de mujer: sin ropa interior, hombre ni niños).

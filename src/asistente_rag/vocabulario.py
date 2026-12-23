@@ -56,7 +56,7 @@ def producto_desconocido(pregunta: str, vocabulario: set[str]) -> str:
     for patron in (ANTES, DESPUES):
         for m in patron.finditer(t):
             palabra = m.group(1)
-            if len(palabra) < 4 or palabra in NO_PRODUCTO:
+            if len(palabra) < 4 or palabra in NO_PRODUCTO or (len(palabra) >= 6 and re.search(r"(ar|er|ir)$", palabra)):  # "ir a trabajar": un verbo no es un producto
                 continue
             if any(re.search(rf"\b{c}", palabra) for c in COLORES):  # "roja", "negras": es un color, no un producto
                 continue

@@ -99,3 +99,13 @@ def test_producto_desconocido_y_conocido():
     assert producto_desconocido("¿Tenés vestidos?", vocabulario) == ""
     assert producto_desconocido("¿Qué campera roja tenés?", vocabulario) == ""
     assert producto_desconocido("¿Tenés algo para la fiesta?", vocabulario) == ""
+
+
+def test_navidad_con_prenda_no_es_un_tema_sin_dato():
+    f = extraer("¿Camperas rojas tenés? Estoy buscando una para la Navidad.")
+    assert f.prendas == ("campera",) and not f.sin_dato
+
+
+def test_un_verbo_no_es_un_producto_desconocido():
+    from asistente_rag.vocabulario import producto_desconocido
+    assert producto_desconocido("¿Camisas formales para ir a trabajar tenés?", {"camisa", "camisas", "formales"}) == ""

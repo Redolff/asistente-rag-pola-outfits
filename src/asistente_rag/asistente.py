@@ -115,6 +115,8 @@ class Asistente:
     def _identidad(pregunta: str) -> str:
         """"¿Sos un bot o una persona?": decirlo claro, sin mandar a nadie a ningún lado."""
         t = normalizar(pregunta)
+        if re.search(r"\b(whatsapp|wasap|watsap|numero|telefono|celular)\b", t) and re.search(r"\b(bot|robot|duena|persona|humano|humana)\b", t):
+            return "Ese WhatsApp es el de la tienda: ahí te atiende la dueña, no un asistente automático."
         if re.search(r"\b(sos|eres|es|hablo con|hablando con|estoy con)\b.*\b(bot|robot|persona|humano|humana|real|ia|inteligencia artificial|asistente|maquina|programa)\b"
                      r"|\b(bot|robot)\b.*\b(duena|persona|humano)\b|\b(duena|persona|humano)\b.*\b(bot|robot)\b", t):
             return ("Soy un asistente automático (un programa), no una persona. Te ayudo con el catálogo de la tienda: "

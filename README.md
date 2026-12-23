@@ -60,13 +60,16 @@ Las evaluaciones están en [`evaluaciones/`](evaluaciones/) (preguntas con crite
 
 - **Examen limpio** (21 preguntas escritas sin ver las reglas, criterios fijados antes de correr): **15/21 = 71 %** la primera vez. Los fallos reales: no sabía decir que no a un producto desconocido ("perfumes"), "menor a 100.000", el plural "suéteres", "pantalón sastrero" se tomaba por una pregunta de producto. Se corrigieron y esa tanda quedó gastada.
 - **Tanda final sin ajustar** (59 preguntas, sistema completo con modelo, criterios fijados antes): **54/59 = 92 %**. Se corrigieron los 4 fallos reales.
+- **Segundo examen limpio** (22 turnos de 19 charlas, preguntas de Fede escritas sin ver las reglas, criterios commiteados antes de correr): **15/22 = 68 %** a la primera. Fallos reales: "¿botas o zapatillas?" no mostraba las botas, "para la Navidad" apagaba el filtro de prenda, un verbo ("ir a trabajar") se tomaba por un producto desconocido, el modelo recomendó una campera para el verano, y "¿el WhatsApp es un bot o la dueña?" se contestó como si preguntaran por el asistente. Se corrigieron y esa tanda quedó gastada (un criterio mío estaba mal escrito y se corrigió aparte).
 - **Limitación:** esas 59 preguntas las escribió el desarrollador asistido por Claude conociendo el sistema. Falta un examen con preguntas de personas que no vieron el código.
+
+Dos exámenes limpios dieron 71 % y 68 % antes de corregir; la tanda final, 92 %.
 
 Cómo se trabajó: preguntas y criterios commiteados **antes** de correr, una corrida, análisis de fallos, corrección y re-corrida de **todas** las evaluaciones para detectar regresiones.
 
 ### Límites conocidos
 
-- El código verifica nombres, números y características concretas (material, estampado, cierre…), pero **no los adjetivos de estilo** ("ideal para un look formal").
+- El código verifica nombres, números y características concretas (material, estampado, cierre…), pero **no los adjetivos de estilo** ("ideal para un look formal") ni qué color tiene *cada* producto recomendado: una vez el modelo dijo "ambas disponibles en negro" y una era bordó.
 - El modelo local tarda unos 10 s por pregunta abierta en CPU.
 - Si la ficha no menciona un material, "¿es de lino?" responde "no tengo ese dato", no "no".
 - El catálogo es una foto (76 productos, actualizado el 23/12/2026); la tienda cambia.

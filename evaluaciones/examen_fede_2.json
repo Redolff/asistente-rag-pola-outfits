@@ -317,11 +317,13 @@
           "solo_de": [
             "Musculosa Tdcv",
             "Musculosa Brisa",
-            "Musculosa Bambula Bordada"
+            "Musculosa Bambula Bordada",
+            "Remera Chapadmalal"
           ],
           "incluye": [
             "Musculosa Tdcv"
-          ]
+          ],
+          "nota": "Corregido tras correr: la descripción de Remera Chapadmalal dice \"La Musculosa Chapadmalal\""
         }
       }
     ]

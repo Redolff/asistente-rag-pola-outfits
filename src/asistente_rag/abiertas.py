@@ -68,6 +68,11 @@ def detectar(pregunta: str, filtros: Filtros, base_previa: tuple[str, ...] = ())
         antes, despues = t[: corte.start()], t[corte.end():]
         pedidas = _prendas_en(antes)  # "una campera para combinar con un jean": lo que pide va antes
         base = _prendas_en(despues) or list(base_previa)
+        # "algo para combinar con un short, alguna musculosa o alguna remera": con el short; musculosa y remera es lo que pide
+        arriba = [p for p in base if p in PARTES_DE_ARRIBA]
+        abajo = [p for p in base if p not in PARTES_DE_ARRIBA]
+        if arriba and abajo and not _prendas_en(antes):
+            return Abierta("combinar", tuple(arriba), "combinar con " + " ".join(abajo))
         if pedidas:
             return Abierta("combinar", tuple(pedidas), "combinar con " + (" ".join(base) or "lo anterior"))
         objetivo: list[str] = []
@@ -88,7 +93,7 @@ def candidatos(abierta: Abierta, documentos: list[Documento], filtros: Filtros) 
     """Productos reales que cumplen lo pedido (talle, color, precio), para que el modelo elija."""
     if abierta.tipo == "definir":
         return [d for d in documentos if any("unico" in normalizar(v["talle"]) for v in d.variantes)]
-    base = Filtros(prendas=abierta.prendas, colores=(), talle=filtros.talle, precio_max=filtros.precio_max)
+    base = Filtros(prendas=abierta.prendas, colores=(), talle=filtros.talle, precio_max=filtros.precio_max, verano=filtros.verano)
     # el color de "pantalón negro" es de la prenda base, no de lo que se busca
     return [d for d in documentos if cumple(d, base) and not re.search(r"\bbotas?\b", normalizar(d.nombre))]
 
