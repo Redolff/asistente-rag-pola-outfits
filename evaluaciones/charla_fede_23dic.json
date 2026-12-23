@@ -1,0 +1,137 @@
+[
+  {
+    "nombre": "f0",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "me gusta la musculosa brisa, tenes alguna similar?",
+        "criterios": {
+          "contiene": [
+            "Parecido a Musculosa Brisa"
+          ],
+          "sin_el_nombrado": [
+            "Musculosa Brisa"
+          ],
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Bambula Bordada",
+            "Remera Mc Winona Lisa",
+            "Remera Mc Abedul",
+            "Remera Malabo",
+            "Remera Chapadmalal",
+            "Remera June",
+            "Remera Reta",
+            "Remera Mc Winona Lisa",
+            "Chomba Lili",
+            "Escote V Hilo",
+            "Remera Pirámides"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f1",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "me mostras los productos mas baratos?",
+        "criterios": {
+          "mas_baratos": 6,
+          "orden_precio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f2",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Algun vestido de lino?",
+        "criterios": {
+          "contiene": [
+            "No tenemos vestidos de lino"
+          ],
+          "solo_de": [
+            "Vestido Quequén",
+            "Vestido Santa Clara"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f3",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "tenes algo parecido a la camisa brillo?",
+        "criterios": {
+          "contiene": [
+            "Parecido a Camisa Brillo"
+          ],
+          "sin_el_nombrado": [
+            "Camisa Brillo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f4",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "pero es un bot o la dueña?",
+        "criterios": {
+          "contiene": [
+            "asistente automático"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f5",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "quiero hablar con una persona",
+        "criterios": {
+          "whatsapp": true,
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "f6",
+    "grupo": "charla_fede",
+    "origen": "Fede, 23/12 (pegada de la web)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Muchas gracias",
+        "criterios": {
+          "contiene": [
+            "De nada"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  }
+]

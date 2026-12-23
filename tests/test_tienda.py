@@ -55,3 +55,12 @@ def test_pregunta_si_es_bot_o_persona():
         assert Asistente._identidad(q), q
     for q in ["¿tenés camisas?", "una camisa de persona grande", "quiero hablar con la dueña"]:
         assert not Asistente._identidad(q), q
+
+
+def test_pedido_de_parecidos_se_reconoce():
+    import re
+    from asistente_rag.asistente import Asistente
+    from asistente_rag.filtros import normalizar
+    for q in ["tenes alguna similar?", "algo parecido a la camisa brillo", "algo como el vestido quequen"]:
+        assert re.search(Asistente.SIMILAR, normalizar(q)), q
+    assert not re.search(Asistente.SIMILAR, normalizar("¿qué tela es la camisa brillo?"))

@@ -13,6 +13,7 @@ from asistente_rag.asistente import Asistente
 from asistente_rag.conversacion import Conversacion
 
 PAGINA = Path(__file__).resolve().parent.parent / "web" / "index.html"
+LOGO = PAGINA.parent / "logo.png"
 DIRECCION = ("127.0.0.1", 8000)
 MAX_PREGUNTA = 300
 
@@ -30,6 +31,8 @@ class Manejador(BaseHTTPRequestHandler):
         self.wfile.write(cuerpo)
 
     def do_GET(self) -> None:
+        if self.path == "/logo.png":  # único archivo estático, con ruta fija (nada de rutas del usuario)
+            return self._enviar(200, "image/png", LOGO.read_bytes())
         if self.path != "/":
             return self._enviar(404, "text/plain", b"No existe")
         self._enviar(200, "text/html", PAGINA.read_bytes())

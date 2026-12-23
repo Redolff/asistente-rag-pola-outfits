@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from asistente_rag.documentos import Documento, formatear_precio
+from asistente_rag.frases import CORTES, describir
 from asistente_rag.filtros import ESTAMPADO, Filtros, cumple, extraer, normalizar
 from asistente_rag.indice import IndiceNumpy, Resultado
 from asistente_rag.vocabulario import producto_desconocido
@@ -83,6 +84,13 @@ def buscar(
             barato = min(d.precio_min for d in sin_precio)
             return Respuesta([], f"No hay de ese tipo hasta {formatear_precio(filtros.precio_max)}. "
                                  f"Lo más barato cuesta {formatear_precio(barato)}")
+    if not candidatos and filtros.material and filtros.material not in CORTES and filtros.prendas:
+        # "¿vestido de lino?": vendemos vestidos, pero ninguno de ese material. Se avisa y se muestran los que hay.
+        sin_material = replace(filtros, material="")
+        candidatos = [d for d in documentos if cumple(d, sin_material)]
+        if candidatos:
+            mensaje = (f"No tenemos {describir(filtros)}. "
+                       f"Estos son los {describir(sin_material)} que sí hay")
     if not candidatos:
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.barato:  # los k más baratos del grupo; después se ordenan por significado
@@ -92,4 +100,10 @@ def buscar(
     if filtros.destacado and not mensaje:
         mensaje = NO_HAY_DESTACADOS
     permitidos = {d.id for d in candidatos}
-    return Respuesta(indice.buscar_productos(vector, k, permitidos), mensaje, len(candidatos))
+    resultados = indice.buscar_productos(vector, k, permitidos)
+    precios = {d.id: d for d in candidatos}
+    if filtros.barato:  # "lo más barato": de menor a mayor precio, no por significado
+        resultados = sorted(resultados, key=lambda r: precios[r.fragmento.id_producto].precio_min)
+    elif filtros.caro:
+        resultados = sorted(resultados, key=lambda r: -precios[r.fragmento.id_producto].precio_max)
+    return Respuesta(resultados, mensaje, len(candidatos))

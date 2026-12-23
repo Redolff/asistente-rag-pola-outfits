@@ -16,8 +16,9 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Lexend", system-ui, sans-serif; background: var(--blanco); color: var(--negro); min-height: 100vh; display: flex; flex-direction: column; }
   header { border-bottom: 1px solid var(--linea); padding: 18px 16px 14px; text-align: center; }
+  .logo { display: block; margin: 0 auto; width: 64px; height: 64px; }
   .marca { font-family: "Lexend Exa", sans-serif; font-weight: 600; letter-spacing: .5em; font-size: 1.7rem; margin: 0; padding-left: .5em; }
-  .marca-sub { font-size: .62rem; letter-spacing: .38em; text-transform: uppercase; color: var(--texto-suave); margin: 4px 0 0; padding-left: .38em; }
+  .marca-sub { font-size: .62rem; letter-spacing: .38em; text-transform: uppercase; color: var(--texto-suave); margin: 6px 0 0; padding-left: .38em; }
   .marca-sub::before, .marca-sub::after { content: ""; display: inline-block; width: 36px; height: 1px; background: var(--negro); vertical-align: middle; margin: 0 10px; }
   main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 20px 16px 8px; }
   .intro { text-align: center; color: var(--texto-suave); font-weight: 300; margin: 18px 0 14px; }
@@ -57,8 +58,8 @@
 </head>
 <body>
 <header>
-  <h1 class="marca">POLA</h1>
-  <p class="marca-sub">Outfits · asistente</p>
+  <img class="logo" src="/logo.png" alt="Pola Outfits" width="64" height="64">
+  <p class="marca-sub">asistente de compras</p>
 </header>
 <main>
   <div id="inicio">

@@ -79,6 +79,36 @@ class Asistente:
             return "¡Hola! Contame qué estás buscando: una prenda, un talle, un color, una ocasión…"
         return ""
 
+    SIMILAR = (r"\b(similar(es)?|parecid[oa]s?|algo como|alguno como|alguna como|otro(s)? como|otra como|alternativas?|"
+               r"en vez de|igual(es)? a|que se parezca)\b")
+
+    def _similares(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
+        """"Me gusta la Musculosa Brisa, ¿tenés alguna similar?": mismos tipo de prenda, ordenados por parecido."""
+        if not re.search(self.SIMILAR, normalizar(pregunta)):
+            return None
+        nombrados = productos.nombrados(pregunta, self.documentos)
+        base = nombrados[0] if len(nombrados) == 1 else (charla.productos[0] if len(charla.productos) == 1 else None)
+        if base is None:
+            return None
+        prendas = extraer(base.nombre).prendas  # "Musculosa Brisa" también vale por ser musculosa, aunque la categoría sea otra
+        posibles = {d.id for d in self.documentos if d.id != base.id and d.disponible
+                    and (d.categoria == base.categoria or (prendas and cumple(d, Filtros(prendas=prendas))))}
+        if not posibles:
+            return {"frase": f"No tenemos otra prenda parecida a {base.nombre} por ahora.", "whatsapp": "",
+                    "productos": [], "segundos": round(time.perf_counter() - inicio, 1)}
+        vector = self._embedder.embeber([base.descripcion or base.texto])[0]
+        ordenados = [self._por_id[r.fragmento.id_producto] for r in self._indice.buscar_productos(vector, len(posibles), posibles)]
+        if prendas:  # primero las de la misma prenda, después el resto de la categoría (cada grupo por parecido)
+            ordenados.sort(key=lambda d: not cumple(d, Filtros(prendas=prendas)))
+        parecidos = ordenados[:4]
+        charla.productos = parecidos
+        return {
+            "frase": f"Parecido a {base.nombre}, te puede gustar:",
+            "whatsapp": "",
+            "productos": [ficha_para_mostrar(d, ()) for d in parecidos],
+            "segundos": round(time.perf_counter() - inicio, 1),
+        }
+
     @staticmethod
     def _identidad(pregunta: str) -> str:
         """"¿Sos un bot o una persona?": decirlo claro, sin mandar a nadie a ningún lado."""
@@ -177,6 +207,9 @@ class Asistente:
                 "productos": [],
                 "segundos": round(time.perf_counter() - inicio, 1),
             }
+        parecidos = self._similares(pregunta, charla, inicio)
+        if parecidos:
+            return parecidos
         de_producto = self._pregunta_de_producto(pregunta, charla, inicio)
         if de_producto:
             return de_producto
