@@ -44,12 +44,13 @@
   },
   {
     "pregunta": "Blusa azul tenes?",
-    "tipo": "sin_producto",
-    "esperados": [],
+    "tipo": "atributo",
+    "esperados": [
+      "Blusa Hilo"
+    ],
     "revisada": false,
     "origen": "fede",
-    "respuesta": "No tenemos ese producto en la tienda aún",
-    "nota": "A confirmar: solo hay una celeste (Blusa Volado)"
+    "nota": "Catálogo actualizado 23/12: la Blusa Hilo es azul"
   },
   {
     "pregunta": "Short claro hay algo?",

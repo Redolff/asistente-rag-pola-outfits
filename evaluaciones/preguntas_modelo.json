@@ -186,9 +186,13 @@
           "contiene": [
             "talle"
           ],
-          "solo": [
+          "solo_de": [
             "Sweater Nadia",
-            "Sweater Har"
+            "Sweater Har",
+            "Blusa Hilo",
+            "Top Emily",
+            "Camisa Fara",
+            "Blusa Almendra"
           ]
         }
       }
@@ -381,7 +385,8 @@
         "criterios": {
           "solo": [
             "Camisa Brillo",
-            "Camisa Petrilla"
+            "Camisa Petrilla",
+            "Camisa Fara"
           ]
         }
       }
