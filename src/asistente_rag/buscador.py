@@ -45,7 +45,7 @@ def buscar(
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.bebe:
         return Respuesta([], NO_HAY_BEBE)
-    if "calzado" in filtros.prendas:  # zapatos y zapatillas: la tienda no los vende
+    if filtros.no_vendido or "calzado" in filtros.prendas:  # zapatos y zapatillas: la tienda no los vende
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.sin_dato and filtros.destacado:  # "destacados para Navidad": el catálogo no marca destacados
         return Respuesta([], "No hay productos destacados por el momento")
@@ -81,6 +81,8 @@ def buscar(
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.barato:  # los k más baratos del grupo; después se ordenan por significado
         candidatos = sorted(candidatos, key=lambda d: d.precio_min)[:k]
+    elif filtros.caro:
+        candidatos = sorted(candidatos, key=lambda d: -d.precio_max)[:k]
     if filtros.destacado and not mensaje:
         mensaje = NO_HAY_DESTACADOS
     permitidos = {d.id for d in candidatos}

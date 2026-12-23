@@ -22,7 +22,7 @@ CAMBIOS = r"\b(cambi(o|os|ar|arlo)|devol\w+|arrepent\w+)\b"
 CONTACTO = (r"\b(whatsapp|wsp|telefono|contacto|contactar|comunicar\w*|hablar con|hablar|duena|dueno|"
             r"persona real|atencion humana|no sea un asistente|alguien real)\b")
 # Lo que la web no dice: se contesta "No tengo ese dato" (y el WhatsApp), no se inventa.
-SIN_DATO = r"\b(horarios?|cuanto (tarda|demora)\w*|cuando (llega|llegan)|tarda\w* en llegar|abren|abre|cierra\w*|cuanto (sale|cuesta|tarda|demora)\w* (el )?(envio|correo)|costo (de|del) envio|(dias|plazo|demora)\b.*\benvio|envio\b.*\b(cuanto|dias|demora|tarda|gratis|cuesta|costo))\b"
+SIN_DATO = r"\b(garantia|factura|facturas|mayorista|por mayor|reservar|reserva|apartar|senar|sena|efectivo|horarios?|cuanto (tarda|demora)\w*|cuando (llega|llegan)|tarda\w* en llegar|abren|abre|cierra\w*|cuanto (sale|cuesta|tarda|demora)\w* (el )?(envio|correo)|costo (de|del) envio|(dias|plazo|demora)\b.*\benvio|envio\b.*\b(cuanto|dias|demora|tarda|gratis|cuesta|costo))\b"
 
 
 @dataclass(frozen=True)

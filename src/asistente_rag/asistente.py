@@ -7,7 +7,7 @@ import re
 import time
 from pathlib import Path
 
-from asistente_rag import abiertas, contacto, productos, tienda, vocabulario
+from asistente_rag import abiertas, contacto, ortografia, productos, tienda, vocabulario
 from asistente_rag.conversacion import Conversacion
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
 from asistente_rag.documentos import Documento, formatear_precio
@@ -48,6 +48,7 @@ class Asistente:
         self._whatsapp = contacto.cargar(datos)
         self._tienda = tienda.cargar(datos)
         self._vocabulario = vocabulario.conocidas(self.documentos)
+        self._validas = ortografia.palabras_validas(self.documentos)
         self.respondedor = None  # RespondedorModelo para las preguntas abiertas; sin él se usan las reglas
         self.contestador = productos.contestar  # se puede cambiar por uno con modelo, para comparar
 
@@ -68,7 +69,7 @@ class Asistente:
     def _pregunta_abierta(self, pregunta: str, charla: Conversacion, inicio: float) -> dict | None:
         """"¿Qué me recomendás para una boda?": el código elige candidatos reales y el modelo redacta."""
         filtros = extraer(pregunta)
-        if filtros.marca or filtros.bebe or "calzado" in filtros.prendas:
+        if filtros.marca or filtros.bebe or filtros.no_vendido or "calzado" in filtros.prendas:
             return None  # lo que no vendemos lo resuelve la búsqueda con su aviso
         base_previa = charla.filtros.prendas if charla.filtros else ()
         abierta = abiertas.detectar(pregunta, filtros, base_previa)
@@ -136,6 +137,7 @@ class Asistente:
     def responder(self, pregunta: str, charla: Conversacion | None = None) -> dict:
         inicio = time.perf_counter()
         charla = charla if charla is not None else Conversacion()
+        pregunta = ortografia.corregir(pregunta, self._validas, self._vocabulario)
         de_la_tienda = tienda.responder(pregunta, self._tienda)
         if de_la_tienda:  # envíos, pagos, local, cambios: salen de la web de la tienda
             return {

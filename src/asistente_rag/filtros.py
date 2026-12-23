@@ -36,7 +36,7 @@ PRENDAS: dict[str, tuple[str, str]] = {
     "malla": (r"mallas?|bikinis?|trajes? de ban[oa]", r"\b(malla|bikini)"),
     "calzado": (r"zapatillas?|zapatos?|sandalias?", r"\b(zapatilla|zapato|sandalia)"),
     "mochila": (r"mochilas?", r"\b(mochila|bag)\b"),  # criterio de la tienda: "Bag" cuenta
-    "accesorio": (r"cintos?|cinturon(es)?|gorr[ao]s?|bufandas?|medias", r"\b(cinto|cinturon|gorr|bufanda|media)"),
+    "accesorio": (r"cintos?|cinturon(es)?|gorr[ao]s?|bufandas?|medias", r"\b(cinto|cinturon|gorr|bufanda)"),
 }
 COLORES: dict[str, str] = {  # raíz en la pregunta -> cómo aparece en el catálogo
     "negr": r"negr|black", "blanc": r"blanc|white", "azul": r"azul|blue", "roj": r"roj",
@@ -64,10 +64,16 @@ SIN_DATO = (  # temas que el catálogo de productos no responde
     r"horarios?|local|direccion|ubicacion|donde (queda|estan)|navidad)\b"
 )
 # Lo que la tienda no vende o no maneja: se avisa en vez de mostrar otra cosa (criterio de Fede, 23/12/2026).
+# Cosas que se piden seguido y la tienda no vende (ropa de mujer: sin ropa interior, hombre ni niños).
+NO_VENDIDO = (r"\b(ropa interior|lenceria|corpinos?|soutien|bombachas?|calzones?|boxers?|pijamas?|camisones?|"
+              r"medias|bufandas?|gorros?|guantes|paraguas|lentes|anteojos|perfumes?|joyas?|aros|collares?|"
+              r"pulseras?|relojes?|billeteras?|sombreros?|"
+              r"ropa de (hombre|caballero|varon|nene|nena|nenes|chicos?)|para (hombres?|caballeros?|varones|nenes|ninos|ninas))\b")
 BEBE = r"\b(bebes?|bebas?|recien nacid[oa]s?)\b"
 MARCAS = (r"\b(calvin klein|nike|adidas|puma|zara|levis?|tommy|gucci|prada|lacoste|h&m|mango|"
           r"rapsodia|cuesta blanca|kosiuko|mimo|marca|marcas)\b")
 ESTAMPADO = r"estamp|print|floral|flores|rayas|lunares|animal|cuadros|tropical"
+CARO = r"\bmas (caro|cara|caros|caras|costos[oa]s?)\b|\bmas cost\w+\b"
 BARATO = r"\b(economic[oa]s?|barat[oa]s?|accesibles?|bajo precio|precio bajo|menos caro)\b"
 OCASION_FIESTA = r"\b(fiesta|casamiento|cumple(anos)? de 15)\b"
 
@@ -91,10 +97,12 @@ class Filtros:
     sin_dato: bool = False
     destacado: bool = False
     bebe: bool = False
+    no_vendido: bool = False
     marca: bool = False
     estampado: bool = False
     barato: bool = False
     verano: bool = False
+    caro: bool = False
 
 
 def extraer(pregunta: str) -> Filtros:
@@ -131,10 +139,12 @@ def extraer(pregunta: str) -> Filtros:
         sin_dato=bool(re.search(SIN_DATO, texto)),
         destacado=bool(re.search(r"\bdestacad[oa]s?\b", texto)),
         bebe=bool(re.search(BEBE, texto)),
+        no_vendido=bool(re.search(NO_VENDIDO, texto)),
         marca=bool(re.search(MARCAS, texto)),
         estampado=bool(re.search(r"\bestampad[oa]s?\b|\bprint\b|\bflorid[oa]s?\b", texto)),
         barato=bool(re.search(BARATO, texto)),
         verano=bool(re.search(r"\b(verano|veraniego|veraniega|calor)\b", texto)),
+        caro=bool(re.search(CARO, texto)),
     )
 
 

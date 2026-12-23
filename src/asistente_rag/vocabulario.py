@@ -26,9 +26,10 @@ NO_PRODUCTO = {
     "barato", "barata", "baratos", "baratas", "economico", "economica", "caro", "cara", "nuevo", "nueva", "nuevos", "nuevas",
     "lindo", "linda", "lindos", "lindas", "bueno", "buena", "buen", "otro", "tipo", "forma", "manera", "stock",
 }
-VERBO = r"(?:tenes|tienen|tienes|hay|vendes|venden|manejan|manejas|trabajan con|trabajas con)"
-ANTES = re.compile(rf"\b([a-z]+)\s+{VERBO}\b")
-DESPUES = re.compile(rf"\b{VERBO}\s+(?:(?:algun[oa]?s?|un[oa]?s?|el|la|los|las|mas|otr[oa]s?)\s+)*([a-z]+)\b")
+VERBO = r"(?:tenes|tienen|tienes|hay|vendes|venden|manejan|manejas|trabajan con|trabajas con|busco|buscando|quiero|quisiera|necesito|ver)"
+ANTES = re.compile(r"\b([a-z]+)\s+(?:tenes|tienen|tienes|vendes|venden|hay)\b")
+DESPUES = re.compile(rf"\b{VERBO}\s+(?:(?:algun[oa]?s?|un[oa]?s?|el|la|los|las|mas|otr[oa]s?)\s+)*(?:(?:ropa|prendas?|cosas)\s+(?:de\s+)?)?([a-z]+)\b")
+AMBIGUAS = {"media", "medio", "cana", "oportunidad"}  # palabras de nombres de productos que no son productos
 
 
 def _raiz(palabra: str) -> str:
@@ -42,6 +43,7 @@ def conocidas(documentos: list[Documento]) -> set[str]:
     palabras: set[str] = set()
     for d in documentos:
         palabras |= {_raiz(t) for t in re.findall(r"[a-z]+", normalizar(f"{d.nombre} {d.categoria} {d.descripcion}"))}
+    palabras -= AMBIGUAS
     for patron, _ in PRENDAS.values():
         palabras |= {_raiz(t) for t in re.findall(r"[a-z]+", normalizar(patron))}
     palabras |= {_raiz(c) for c in COLORES}

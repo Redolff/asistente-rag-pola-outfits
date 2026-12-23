@@ -21,6 +21,8 @@ OCASIONES = [
      ("vestido", "mono", "top", "pantalon", "jean", "pollera", "camisa"), "salir de noche"),
     (r"\b(navidad|nochebuena|fin de ano|ano nuevo|fiesta|fiestas)\b",
      ("vestido", "mono", "top", "camisa", "pollera"), "las fiestas"),
+    (r"\b(cena|cenar|cumple|cumpleanos|brunch|amigas|salida|egresados|graduacion|bautismo|comunion)\b",
+     ("vestido", "mono", "top", "pollera", "camisa", "pantalon", "jean"), "una salida"),
     (r"\b(oficina|trabajo|reunion|entrevista)\b", ("camisa", "pantalon", "vestido", "chaleco"), "la oficina"),
 ]
 ABRIGOS = ("campera", "chaleco", "trench", "sweater")
@@ -61,7 +63,8 @@ def detectar(pregunta: str, filtros: Filtros, base_previa: tuple[str, ...] = ())
     if re.search(DEFINIR, t):
         return Abierta("definir", (), "talle único")
     if re.search(COMBINAR, t):
-        antes, _, despues = re.split(r"(combin\w+)", t, maxsplit=1)[0], None, re.split(r"(combin\w+)", t, maxsplit=1)[-1]
+        corte = re.search(COMBINAR, t)
+        antes, despues = t[: corte.start()], t[corte.end():]
         pedidas = _prendas_en(antes)  # "una campera para combinar con un jean": lo que pide va antes
         base = _prendas_en(despues) or list(base_previa)
         if pedidas:
@@ -86,7 +89,7 @@ def candidatos(abierta: Abierta, documentos: list[Documento], filtros: Filtros) 
         return [d for d in documentos if any("unico" in normalizar(v["talle"]) for v in d.variantes)]
     base = Filtros(prendas=abierta.prendas, colores=(), talle=filtros.talle, precio_max=filtros.precio_max)
     # el color de "pantalón negro" es de la prenda base, no de lo que se busca
-    return [d for d in documentos if cumple(d, base)]
+    return [d for d in documentos if cumple(d, base) and not re.search(r"\bbotas?\b", normalizar(d.nombre))]
 
 
 def variados(ordenados: list[Documento], tope: int = 6, por_prenda: int = 2) -> list[Documento]:

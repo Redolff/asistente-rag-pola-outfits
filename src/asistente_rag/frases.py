@@ -56,6 +56,8 @@ def frase(filtros: Filtros, mostrados: int, total: int) -> str:
         (filtros.prendas, filtros.colores, filtros.material, filtros.talle,
          filtros.precio_max, filtros.oscuro, filtros.claro)
     )
+    if filtros.caro:
+        return "Lo más caro que tenemos" + (f" en {describir(filtros)}:" if concreto else ":")
     if filtros.barato:
         return "Lo más económico que tenemos" + (f" en {describir(filtros)}:" if concreto else ":")
     if not concreto:  # solo búsqueda por significado: no prometer que cumple algo
