@@ -182,5 +182,76 @@
         "productos": []
       }
     ]
+  },
+  {
+    "nombre": "talle único con tabla",
+    "origen": "Fede (observó que talle único trae medidas)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué medidas tiene el Sweater Har?",
+        "contiene": [
+          "61",
+          "58"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "talle único: largo",
+    "origen": "Fede (observó que talle único trae medidas)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de largo el Sweater Nadia?",
+        "contiene": [
+          "53"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "talle único: me entra",
+    "origen": "Fede (observó que talle único trae medidas)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Me entra el Sweater Nadia?",
+        "contiene": [
+          "55",
+          "50",
+          "53"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "bolso sin talle, medidas en la descripción",
+    "origen": "Fede (observó que talle único trae medidas)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué medidas tiene la Tote Kenza?",
+        "contiene": [
+          "45",
+          "13",
+          "27"
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "sin medidas en ningún lado: WhatsApp",
+    "origen": "Fede (observó que talle único trae medidas)",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué medidas tiene la Fortunity Bag?",
+        "contiene": [
+          "No tengo",
+          "WhatsApp"
+        ]
+      }
+    ]
   }
 ]

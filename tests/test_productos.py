@@ -45,3 +45,15 @@ def test_el_nombre_exige_la_prenda_correcta():
     assert nombrados("¿cuánto mide la Campera Aurora?", docs) == []
     assert nombre_inexistente("¿cuánto mide la Campera Aurora?", docs)
     assert not nombre_inexistente("¿cuánto mide la Campera Esmeralda?", docs)
+
+
+def test_talle_unico_con_tabla_de_una_columna():
+    d = doc("Sweater X", medidas="En cm | TALLE ÚNICO\nBusto | 58\nLargo | 53")
+    assert contestar("¿cuánto mide de largo en talle M?", [d])[0].texto.endswith("(talle único): 53.")
+    assert "Busto: 58" in contestar("¿me entra?", [d])[0].texto
+
+
+def test_que_medidas_tiene_muestra_todas():
+    d = doc("Tote X", descripcion="Medidas:\nLargo: 45cm\nAncho: 13cm\nAlto: 27cm")
+    r = contestar("¿qué medidas tiene la Tote X?", [d])[0]
+    assert r.tiene_dato and all(x in r.texto for x in ("45", "13", "27"))

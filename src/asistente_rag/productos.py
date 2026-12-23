@@ -140,7 +140,17 @@ def oraciones(descripcion: str) -> list[str]:
 
 
 def _es_talle(t: str) -> bool:
-    return bool(re.fullmatch(r"(xxxl|xxl|xl|xs|s|m|l|\d{1,2})", t.lower()))
+    t = normalizar(t)
+    return bool(re.fullmatch(r"(xxxl|xxl|xl|xs|s|m|l|\d{1,2}|(talle )?unico)", t))
+
+
+def _es_unico(por_talle: dict[str, str]) -> bool:
+    """Tabla de una sola columna "TALLE ÚNICO": no hay que elegir talle."""
+    return len(por_talle) == 1 and "unico" in normalizar(next(iter(por_talle)))
+
+
+def _valores(por_talle: dict[str, str]) -> str:
+    return next(iter(por_talle.values())) if _es_unico(por_talle) else ", ".join(f"{k} {v}" for k, v in por_talle.items())
 
 
 def tablas(d: Documento) -> list[Medida]:
@@ -218,21 +228,26 @@ def _medida(d: Documento, pregunta: str) -> Contestacion:
     pedidas = [patron for palabra, patron in DIMENSIONES.items() if re.search(rf"\b{palabra}\b", t)]
     especificas = [p for p in pedidas if p != "contorno"]
     elegidas = [m for m in medidas if any(re.search(p, normalizar(m.nombre)) for p in (especificas or pedidas))]
-    if not pedidas or not elegidas:
+    if not pedidas:  # "¿qué medidas tiene?": todas las que trae la ficha
+        elegidas = medidas
+    if not elegidas:
         return Contestacion(d, f"No tengo ese dato de {d.nombre}.", False)
     talle = _talle_pedido(pregunta)
     renglones = []
     for m in elegidas:
         if not m.por_talle:
             renglones.append(f"{m.nombre}: {m.valor}")
-        elif talle:
+        elif talle or _es_unico(m.por_talle):
             valor = next((v for k, v in m.por_talle.items() if k.upper() == talle), None)
+            if valor is None and _es_unico(m.por_talle):  # talle único: vale para cualquier pedido
+                renglones.append(f"{m.nombre} (talle único): {_valores(m.por_talle)}")
+                continue
             if valor is None:
                 return Contestacion(d, f"No tengo medidas del talle {talle} de {d.nombre}. "
                                        f"La tabla tiene: {', '.join(m.por_talle)}.", False)
             renglones.append(f"{m.nombre}, talle {talle}: {valor}")
         else:
-            renglones.append(f"{m.nombre}: " + ", ".join(f"{k} {v}" for k, v in m.por_talle.items()))
+            renglones.append(f"{m.nombre}: " + _valores(m.por_talle))
     return Contestacion(d, f"{d.nombre} - " + "; ".join(renglones) + ".", True)
 
 
@@ -241,7 +256,7 @@ def _ajuste(d: Documento) -> Contestacion:
     consejo = next((o for o in oraciones(d.descripcion) if re.search(r"consejo|calce|ajuste|compar", normalizar(o))), "")
     partes = []
     for m in medidas:
-        partes.append(f"{m.nombre}: " + (", ".join(f"{k} {v}" for k, v in m.por_talle.items()) if m.por_talle else m.valor))
+        partes.append(f"{m.nombre}: " + (_valores(m.por_talle) if m.por_talle else m.valor))
     if not partes and not consejo:
         return Contestacion(d, f"No tengo medidas de {d.nombre} para decirte cómo te queda.", False)
     texto = f"{d.nombre} - " + "; ".join(partes) + "." if partes else f"{d.nombre}:"
