@@ -28,10 +28,22 @@ def palabras(t: str) -> set[str]:
 def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
     fallas = []
     docs = [por_nombre[p["nombre"]] for p in r["productos"]]
+    if c.get("solo_de"):
+        fuera = [d.nombre for d in docs if d.nombre not in c["solo_de"]]
+        if fuera:
+            fallas.append(f"fuera de lo esperado: {fuera}")
+        if not docs and not c.get("permite_vacio"):
+            fallas.append("no mostró ningún producto")
+    if c.get("incluye") and not set(c["incluye"]) <= {d.nombre for d in docs}:
+        fallas.append(f"falta mostrar {sorted(set(c['incluye']) - {d.nombre for d in docs})}")
+    if c.get("precio_max"):
+        caros = [d.nombre for d in docs if not any(0 < v["precio"] < c["precio_max"] for v in d.variantes)]
+        if caros or not docs:
+            fallas.append(f"no son menores a {c['precio_max']}: {caros}")
     if c.get("sin_productos") and docs:
         fallas.append("mostró productos")
     if c.get("aceptables"):
-        if not docs:
+        if not docs and not c.get("permite_vacio"):
             fallas.append("no mostró ningún producto")
         malos = [d.nombre for d in docs if not any(_es_prenda(d, p) for p in c["aceptables"])]
         if malos:
@@ -65,7 +77,8 @@ def main() -> None:
         respondedor = RespondedorModelo(todos=asistente.documentos)
         asistente.respondedor = respondedor
     por_nombre = {d.nombre: d for d in asistente.documentos}
-    charlas = json.loads((RAIZ / "evaluaciones" / "preguntas_modelo.json").read_text(encoding="utf-8"))
+    archivos = [a for a in sys.argv[1:] if not a.startswith("--")]
+    charlas = json.loads((RAIZ / "evaluaciones" / (archivos[0] if archivos else "preguntas_modelo.json")).read_text(encoding="utf-8"))
     por_grupo: dict[str, list[bool]] = {}
     abiertas_ok = abiertas_total = con_modelo_usado = con_calidad_mala = 0
     for charla in charlas:

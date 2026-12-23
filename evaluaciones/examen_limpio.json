@@ -1,0 +1,349 @@
+[
+  {
+    "nombre": "E1",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué campera roja tenés?",
+        "criterios": {
+          "solo_de": [
+            "Campera Esmeralda"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E2",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quisiera hablar con la dueña.",
+        "criterios": {
+          "whatsapp": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E3",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Estoy buscando algo para el verano.",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "short",
+            "pollera",
+            "vestido",
+            "mono",
+            "top",
+            "camisa",
+            "pantalon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E4",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué short me recomendás?",
+        "criterios": {
+          "aceptables": [
+            "short"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E5",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué prenda tenés menor a 100.000 pesos?",
+        "criterios": {
+          "precio_max": 100000
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E6",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algo de jean?",
+        "criterios": {
+          "solo_de": [
+            "Jacket Brody Blue",
+            "Jacket Brody Black",
+            "Jacket Sunset",
+            "Short Mom Quimey",
+            "Jean Straight Crop Blue",
+            "Pollera Denim Noah",
+            "Campera Pirámides"
+          ],
+          "incluye": [
+            "Jean Straight Crop Blue"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E7",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Estoy buscando un pantalón para trabajar en una oficina.",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E8",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés algún pantalón sastrero?",
+        "criterios": {
+          "solo_de": [
+            "Pantalón Victoria",
+            "Pantalón Sastrero Qmqp340",
+            "Pantalón De Lino Yuca"
+          ],
+          "incluye": [
+            "Pantalón Sastrero Qmqp340"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E9",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero un top para este verano.",
+        "criterios": {
+          "aceptables": [
+            "top"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E10",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés alguna remera blanca?",
+        "criterios": {
+          "solo_de": [
+            "Remera Malabo",
+            "Remera Mc Abedul"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y alguna remera formal como para ir a la oficina?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "camisa",
+            "top"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E11",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Zapatos tenés?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      },
+      {
+        "pregunta": "¿Y zapatillas?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E12",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría ver suéteres.",
+        "criterios": {
+          "solo_de": [
+            "Sweater Nadia",
+            "Sweater Har",
+            "Sweater Lurex"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E13",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Perfumes vendés?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E14",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Remeras talle S estoy buscando.",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Remera Chapadmalal",
+            "Remera Malabo",
+            "Musculosa Bambula Bordada"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y polleras?",
+        "criterios": {
+          "aceptables": [
+            "pollera"
+          ],
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E15",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Algo para combinar con un jean negro?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "camisa",
+            "top",
+            "sweater",
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y algo para combinar con un jean azul?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "camisa",
+            "top",
+            "sweater",
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "E16",
+    "grupo": "examen limpio",
+    "origen": "fede",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Me gustaría ver blusas.",
+        "criterios": {
+          "solo_de": [
+            "Blusa Volado Qmqp314",
+            "Blusa Isquia"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Tenés blusas en talle XL?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  }
+]
