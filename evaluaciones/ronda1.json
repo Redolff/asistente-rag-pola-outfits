@@ -1,0 +1,780 @@
+[
+  {
+    "nombre": "1",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tienen medias?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "2",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Busco una bufanda",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "3",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Venden cinturones?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "4",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés pijamas?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "5",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Quiero un sombrero",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "6",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tienen aros o collares?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "7",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés ropa interior?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "8",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Vendés ropa de hombre?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "9",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "tenes zapatillas deportivas?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "10",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "tenes pantalon negro tallle L?",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ],
+          "color": "negr",
+          "talle": "L"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "11",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "cmpera roja",
+        "criterios": {
+          "solo_de": [
+            "Campera Esmeralda"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "12",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "hola! buenas, tenes vestidoss?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "13",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "q tenes en carteras",
+        "criterios": {
+          "aceptables": [
+            "cartera",
+            "tote",
+            "mochila"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "14",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "quiero un short negro",
+        "criterios": {
+          "aceptables": [
+            "short"
+          ],
+          "color": "negr"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "15",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "busco pantalones de lino",
+        "criterios": {
+          "aceptables": [
+            "pantalon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "16",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Algo de color verde",
+        "criterios": {
+          "color": "verd"
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "17",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Algo menor a 50 mil pesos",
+        "criterios": {
+          "precio_max": 50000
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "18",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "vestidos hasta 150000",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ],
+          "precio_max": 150000
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "19",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuál es la prenda más cara?",
+        "criterios": {
+          "mas_caros": 6
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "20",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué es lo más barato que tenés?",
+        "criterios": {
+          "mas_baratos": 6
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "21",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Hacen envíos a Mendoza?",
+        "criterios": {
+          "contiene": [
+            "todo el país"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "22",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Puedo pagar en cuotas?",
+        "criterios": {
+          "contiene": [
+            "3 cuotas"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "23",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto es el descuento por transferencia?",
+        "criterios": {
+          "contiene": [
+            "15%"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "24",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Aceptan efectivo?",
+        "criterios": {
+          "contiene": [
+            "No tengo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "25",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto tarda en llegar un envío?",
+        "criterios": {
+          "contiene": [
+            "no lo tengo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "26",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Puedo cambiar un vestido que compré?",
+        "criterios": {
+          "contiene": [
+            "15 días"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "27",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tienen garantía?",
+        "criterios": {
+          "contiene": [
+            "No tengo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "28",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Tengo una entrevista de trabajo, ¿qué me recomendás?",
+        "criterios": {
+          "aceptables": [
+            "camisa",
+            "pantalon",
+            "vestido",
+            "chaleco"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "29",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Con qué puedo usar una pollera?",
+        "criterios": {
+          "aceptables": [
+            "remera",
+            "musculosa",
+            "camisa",
+            "top",
+            "sweater",
+            "campera",
+            "chaleco",
+            "trench",
+            "cartera",
+            "tote"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "30",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Qué me pongo para una cena con amigas?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono",
+            "top",
+            "pollera",
+            "camisa",
+            "pantalon",
+            "jean"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "31",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Busco un vestido",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y en negro?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ],
+          "color": "negr"
+        }
+      },
+      {
+        "pregunta": "¿Y en talle XL?",
+        "criterios": {
+          "aceptables": [
+            "vestido",
+            "mono"
+          ],
+          "color": "negr",
+          "talle": "XL",
+          "permite_vacio": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "32",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés camperas?",
+        "criterios": {
+          "aceptables": [
+            "campera",
+            "chaleco",
+            "trench"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Qué tela es la Campera Rada Tilly?",
+        "criterios": {
+          "contiene": [
+            "gabardina"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "33",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Tenés botas?",
+        "criterios": {
+          "aceptables": [
+            "botas"
+          ]
+        }
+      },
+      {
+        "pregunta": "¿Y zapatos?",
+        "criterios": {
+          "contiene": [
+            "No tenemos"
+          ],
+          "sin_productos": true
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "34",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno cintura el Campera Rada Tilly en talle L?",
+        "criterios": {
+          "contiene": [
+            "88"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "35",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno busto el Vestido Quequén en talle M?",
+        "criterios": {
+          "contiene": [
+            "98"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "36",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Vestido Quequén, contorno cadera en S?",
+        "criterios": {
+          "contiene": [
+            "92"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "37",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno cadera el Vestido Quequén en talle XL?",
+        "criterios": {
+          "contiene": [
+            "104"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "38",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Cuánto mide de contorno cadera el Vestido Quequén en talle M?",
+        "criterios": {
+          "contiene": [
+            "96"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "39",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Vestido Quequén, contorno busto en S?",
+        "criterios": {
+          "contiene": [
+            "94"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "40",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "que material tiene Pollera Gabardina",
+        "criterios": {
+          "contiene": [
+            "98",
+            "algodon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "41",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "que material tiene Pantalon Boho Sophie",
+        "criterios": {
+          "contiene": [
+            "95",
+            "poliester"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "42",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Jacket Sunset de que esta hecho?",
+        "criterios": {
+          "contiene": [
+            "98",
+            "algodon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "43",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Jacket Brody Black de que esta hecho?",
+        "criterios": {
+          "contiene": [
+            "98",
+            "algodon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "44",
+    "grupo": "ronda",
+    "origen": "Claude",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "Pantalón Fresa de que esta hecho?",
+        "criterios": {
+          "contiene": [
+            "69",
+            "lyocell"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -40,6 +40,18 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
         caros = [d.nombre for d in docs if not any(0 < v["precio"] < c["precio_max"] for v in d.variantes)]
         if caros or not docs:
             fallas.append(f"no son menores a {c['precio_max']}: {caros}")
+    if c.get("color"):
+        # el color y el talle tienen que estar en la misma variante
+        def _v(d):
+            return any(re.search(c["color"], normalizar(v["color"] or d.nombre))
+                       and (not c.get("talle") or normalizar(v["talle"]) == normalizar(c["talle"])) for v in d.variantes)
+        sin = [d.nombre for d in docs if not _v(d)]
+        if sin or not docs:
+            fallas.append(f"sin color {c['color']}: {sin}")
+    if c.get("mas_caros"):
+        caros = {d.nombre for d in sorted(por_nombre.values(), key=lambda d: -d.precio_max)[: c["mas_caros"]]}
+        if not docs or any(d.nombre not in caros for d in docs):
+            fallas.append("no son de los más caros")
     if c.get("sin_productos") and docs:
         fallas.append("mostró productos")
     if c.get("aceptables"):
@@ -54,7 +66,7 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
         fallas.append(f"falta {c['contiene']}")
     if c.get("whatsapp") and not r["whatsapp"]:
         fallas.append("sin WhatsApp")
-    if c.get("talle"):
+    if c.get("talle") and not c.get("color"):
         sin = [d.nombre for d in docs if not any(normalizar(v["talle"]) == normalizar(c["talle"]) for v in d.variantes)]
         if sin or not docs:
             fallas.append(f"sin talle {c['talle']}: {sin}")
