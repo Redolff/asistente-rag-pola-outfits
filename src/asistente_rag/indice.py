@@ -64,3 +64,63 @@ class IndiceNumpy:
         datos = json.loads((carpeta / "fragmentos.json").read_text(encoding="utf-8"))
         fragmentos = [Fragmento(**f) for f in datos["fragmentos"]]
         return cls(fragmentos, np.load(carpeta / "vectores.npy"), datos["modelo"])
+
+
+class IndiceQdrant:
+    """Mismos métodos que IndiceNumpy, pero guardado en Qdrant (modo local: una carpeta, sin servidor).
+
+    Qdrant hace la búsqueda con filtro por producto y agrupa por producto dentro de la base. Si algún día
+    se usa un servidor Qdrant (o pgvector), solo cambia cómo se crea el cliente.
+    """
+
+    COLECCION = "fragmentos"
+
+    def __init__(self, cliente, fragmentos: list[Fragmento], modelo: str) -> None:
+        self._cliente = cliente
+        self.fragmentos = fragmentos
+        self.modelo = modelo
+
+    @classmethod
+    def crear(cls, fragmentos: list[Fragmento], vectores: np.ndarray, modelo: str, carpeta: Path) -> IndiceQdrant:
+        from qdrant_client import QdrantClient, models
+
+        carpeta.mkdir(parents=True, exist_ok=True)
+        cliente = QdrantClient(path=str(carpeta / "qdrant"))
+        if cliente.collection_exists(cls.COLECCION):
+            cliente.delete_collection(cls.COLECCION)
+        cliente.create_collection(
+            cls.COLECCION, vectors_config=models.VectorParams(size=vectores.shape[1], distance=models.Distance.COSINE)
+        )
+        cliente.upsert(cls.COLECCION, points=[
+            models.PointStruct(id=i, vector=vectores[i].tolist(), payload=f.a_dict()) for i, f in enumerate(fragmentos)
+        ])
+        (carpeta / "meta.json").write_text(json.dumps({"modelo": modelo}), encoding="utf-8")
+        return cls(cliente, fragmentos, modelo)
+
+    @classmethod
+    def cargar(cls, carpeta: Path) -> IndiceQdrant:
+        from qdrant_client import QdrantClient
+
+        modelo = json.loads((carpeta / "meta.json").read_text(encoding="utf-8"))["modelo"]
+        cliente = QdrantClient(path=str(carpeta / "qdrant"))
+        puntos, _ = cliente.scroll(cls.COLECCION, limit=100_000, with_payload=True)
+        fragmentos = [Fragmento(**p.payload) for p in sorted(puntos, key=lambda p: p.id)]
+        return cls(cliente, fragmentos, modelo)
+
+    def buscar_productos(
+        self, consulta: np.ndarray, k: int = 5, permitidos: set[int] | None = None
+    ) -> list[Resultado]:
+        from qdrant_client import models
+
+        filtro = None
+        if permitidos is not None:
+            filtro = models.Filter(must=[models.FieldCondition(key="id_producto", match=models.MatchAny(any=sorted(permitidos)))])
+        grupos = self._cliente.query_points_groups(
+            self.COLECCION, query=consulta.tolist(), group_by="id_producto", limit=k, group_size=1, query_filter=filtro
+        ).groups
+        return [Resultado(Fragmento(**g.hits[0].payload), float(g.hits[0].score)) for g in grupos]
+
+
+def cargar_indice(carpeta: Path):
+    """Abre el índice que haya en la carpeta: NumPy (vectores.npy) o Qdrant (qdrant/)."""
+    return IndiceQdrant.cargar(carpeta) if (carpeta / "qdrant").exists() else IndiceNumpy.cargar(carpeta)

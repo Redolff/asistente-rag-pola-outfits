@@ -4,6 +4,7 @@ Antes: scripts 02 a 05. Correr con:  uv run python scripts/07_evaluar.py [archiv
 Con --modelo interpreta la pregunta el modelo local (necesita `ollama serve`).
 """
 
+import os
 import json
 import sys
 import time
@@ -13,17 +14,19 @@ from asistente_rag.buscador import buscar
 from asistente_rag.comprension import extraer_con_modelo
 from asistente_rag.documentos import Documento
 from asistente_rag.embeddings import EmbedderLocal
-from asistente_rag.filtros import extraer
+from asistente_rag.filtros import Filtros, extraer
 from asistente_rag.evaluacion import calificar, precision, resumir
-from asistente_rag.indice import IndiceNumpy
+from asistente_rag.indice import cargar_indice
 
 RAIZ = Path(__file__).resolve().parent.parent
 K = 4
 
 
 def main() -> None:
-    argumentos = [a for a in sys.argv[1:] if a != "--modelo"]
+    argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
     entender = extraer_con_modelo if "--modelo" in sys.argv else extraer
+    if "--solo-semantica" in sys.argv:  # sin filtros ni reglas: mide solo el modelo de embeddings
+        entender = lambda pregunta: Filtros()
     archivo_casos = Path(argumentos[0]) if argumentos else RAIZ / "evaluaciones" / "preguntas.json"
     casos = json.loads(archivo_casos.read_text(encoding="utf-8"))
     with (RAIZ / "data" / "documentos.jsonl").open(encoding="utf-8") as archivo:
@@ -35,7 +38,7 @@ def main() -> None:
     if faltan:
         sys.exit(f"Productos esperados que ya no están en el catálogo: {faltan}")
 
-    indice = IndiceNumpy.cargar(RAIZ / "data" / "indice")
+    indice = cargar_indice(RAIZ / "data" / os.environ.get("ASISTENTE_INDICE", "indice"))
     vectores = EmbedderLocal(indice.modelo).embeber([c["pregunta"] for c in casos])
     notas, tiempos = [], []
     for caso, vector in zip(casos, vectores):
