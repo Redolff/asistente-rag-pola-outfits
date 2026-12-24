@@ -151,8 +151,13 @@ class Asistente:
             texto, elegidos, motivo = hecho.texto, hecho.productos, hecho.motivo_rechazo
         usa_modelo = bool(texto)
         if not usa_modelo:  # sin modelo, o el modelo no pasó las verificaciones: respuesta de reglas
+            etiqueta = abierta.etiqueta
+            if abierta.tipo == "combinar":  # se cita lo que dijo, con tildes ("un pantalón negro"), no la etiqueta interna
+                dicho = re.search(r"combin\w*\s+con\s+(.+?)[\s?.!]*$", pregunta, re.I)
+                if dicho:
+                    etiqueta = "combinar con " + dicho.group(1)
             texto = ("Estos productos tienen talle único:" if abierta.tipo == "definir"
-                     else f"Para {abierta.etiqueta} te sugiero estos:")
+                     else f"Para {etiqueta} te sugiero estos:")
             elegidos = lista[:4]
         if elegidos:
             charla.productos = elegidos
