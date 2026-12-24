@@ -1,5 +1,7 @@
 # asistente-rag
 
+[Read in English](README.en.md)
+
 Asistente en Python que responde consultas en lenguaje natural sobre el **catálogo público** de una tienda de ropa de mujer en Tienda Nube (Pola Outfits), con tres reglas:
 
 1. **Muestra de dónde sale cada respuesta**: cada producto viene con su foto, precio y enlace a la tienda.
