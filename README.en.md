@@ -148,6 +148,8 @@ Module and script names are in Spanish, like the product and the store.
 
 ## Data and privacy
 
+**License:** the code is MIT. The Pola Outfits logo and its product photos (shown in the demo) belong to the store, are used with the owner's permission and are **not** covered by that license.
+
 Only what any shopper sees on the public store is used. The store's phone number, address and email are read from its website at run time and saved in `data/` (outside git). There are no keys in the repository.
 
 ## Next steps

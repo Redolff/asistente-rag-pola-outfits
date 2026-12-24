@@ -27,6 +27,10 @@ class Manejador(BaseHTTPRequestHandler):
         self.send_response(codigo)
         self.send_header("Content-Type", f"{tipo}; charset=utf-8")
         self.send_header("Content-Length", str(len(cuerpo)))
+        self.send_header("X-Content-Type-Options", "nosniff")  # el navegador no adivina otro tipo de archivo
+        self.send_header("X-Frame-Options", "SAMEORIGIN")  # ninguna otra página puede incrustar esta
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(cuerpo)
 

@@ -146,6 +146,8 @@ docs/                demo.gif
 
 ## Datos y privacidad
 
+**Licencia:** el código es MIT. El logo de Pola Outfits y las fotos de sus productos (que aparecen en la demo) son de la tienda, se usan con permiso de su dueña y **no** están cubiertos por esa licencia.
+
 Solo se usa lo que ve cualquier compradora en la tienda pública. Teléfono, dirección y mail de la tienda se leen de su web en tiempo de ejecución y se guardan en `data/` (fuera de git). No hay claves en el repo.
 
 ## Pendientes

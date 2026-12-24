@@ -104,11 +104,13 @@ function crear(etiqueta, texto, clase) {
   if (clase) e.className = clase;
   return e;
 }
+// Solo se abren enlaces https: un dato raro del catálogo (por ejemplo "javascript:...") no se ejecuta.
+const seguro = (url) => (/^https:\/\//i.test(url) ? url : "#");
 function bajar() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
 function tarjeta(p) {
   const t = crear("article", "", "producto");
   const foto = crear("div", "", "foto");
-  const img = crear("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+  const img = crear("img"); img.src = seguro(p.imagen); img.alt = p.nombre; img.loading = "lazy";
   foto.append(img);
   const datos = crear("div", "", "datos");
   datos.append(crear("strong", p.nombre));
@@ -121,7 +123,7 @@ function tarjeta(p) {
   });
   datos.append(...otros);
   const enlace = crear("a", ""); enlace.append(crear("span", "Ver en la tienda"), document.createTextNode(" \u2192"));
-  enlace.href = p.url; enlace.target = "_blank"; enlace.rel = "noopener";
+  enlace.href = seguro(p.url); enlace.target = "_blank"; enlace.rel = "noopener";
   datos.append(enlace);
   t.append(foto, datos);
   return t;
@@ -148,7 +150,7 @@ async function preguntar(pregunta) {
     const datos = await r.json();
     burbuja.className = "burbuja"; burbuja.textContent = datos.frase || "Mirá lo que encontré:";
     if (datos.whatsapp) {
-      const wa = crear("a", "Escribir por WhatsApp", "wa"); wa.href = datos.whatsapp; wa.target = "_blank"; wa.rel = "noopener";
+      const wa = crear("a", "Escribir por WhatsApp", "wa"); wa.href = seguro(datos.whatsapp); wa.target = "_blank"; wa.rel = "noopener";
       burbuja.append(document.createElement("br"), wa);
     }
     if (datos.productos.length) {
