@@ -109,3 +109,20 @@ def test_navidad_con_prenda_no_es_un_tema_sin_dato():
 def test_un_verbo_no_es_un_producto_desconocido():
     from asistente_rag.vocabulario import producto_desconocido
     assert producto_desconocido("¿Camisas formales para ir a trabajar tenés?", {"camisa", "camisas", "formales"}) == ""
+
+
+def test_talle_inexistente_en_ese_color_dice_que_talles_hay():
+    """"Camperas rojas en talle M": hay camperas rojas pero no en M; hay que decir en qué talles sí."""
+    from asistente_rag.asistente import Asistente
+
+    r = Asistente().responder("Camperas rojas en talle M")
+    assert "No tenemos camperas en rojo en talle M" in r["frase"]
+    assert "L y XL" in r["frase"]
+    assert [p["nombre"] for p in r["productos"]] == ["Campera Esmeralda"]
+
+
+def test_tarjeta_muestra_los_talles_del_color_pedido():
+    from asistente_rag.asistente import Asistente
+
+    r = Asistente().responder("Camperas rojas en talle M")
+    assert "Talles disponibles: L, XL." in r["productos"][0]["detalles"]

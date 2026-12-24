@@ -13,10 +13,12 @@
       {
         "pregunta": "en talle M?",
         "contiene": [
-          "L, XL"
+          "L y XL"
         ],
-        "productos": [],
-        "nota": "no hay roja en M: decir qué talles tiene"
+        "productos": [
+          "Campera Esmeralda"
+        ],
+        "nota": "no hay roja en M: decir qué talles tiene y mostrarla (criterio actualizado el 24/12 al mejorar el mensaje; antes pedía el texto L, XL y ninguna tarjeta)"
       },
       {
         "pregunta": "y blanca?",

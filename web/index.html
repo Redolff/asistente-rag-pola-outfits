@@ -30,18 +30,22 @@
   .burbuja { max-width: 82%; padding: 11px 16px; border-radius: 18px; line-height: 1.5; font-size: .95rem; font-weight: 300; white-space: pre-line; }
   .yo .burbuja { background: var(--negro); color: var(--blanco); border-bottom-right-radius: 4px; font-weight: 400; }
   .asistente .burbuja { width: fit-content; background: var(--gris); border-bottom-left-radius: 4px; }
-  .pie { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: .74rem; color: var(--texto-suave); }
-  .etiqueta { border: 1px solid var(--acento); color: var(--acento); border-radius: 999px; padding: 1px 9px; }
   .wa { display: inline-block; margin-top: 10px; padding: 8px 16px; background: var(--acento); color: var(--blanco) !important; border-radius: 999px; font-size: .85rem; text-decoration: none; }
   .wa:hover { background: var(--negro); }
-  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 6px 0 0; }
-  .producto { border: 1px solid var(--linea); background: var(--blanco); transition: box-shadow .15s; }
-  .producto:hover { box-shadow: 0 6px 18px rgba(0,0,0,.09); }
-  .producto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: var(--gris); }
-  .datos { padding: 10px 12px 12px; font-size: .8rem; }
-  .datos strong { display: block; font-weight: 500; font-size: .86rem; margin-bottom: 3px; }
-  .datos p { margin: 2px 0; color: var(--texto-suave); font-weight: 300; }
-  .datos a { display: inline-block; margin-top: 8px; color: var(--negro); font-size: .78rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rojo); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin: 8px 0 0; }
+  .producto { display: flex; flex-direction: column; border: 1px solid var(--linea); background: var(--blanco); transition: box-shadow .2s, transform .2s; }
+  .producto:hover { box-shadow: 0 8px 22px rgba(0,0,0,.10); transform: translateY(-2px); }
+  .foto { overflow: hidden; background: var(--gris); }
+  .foto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; transition: transform .35s; }
+  .producto:hover .foto img { transform: scale(1.03); }
+  .datos { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; }
+  .datos strong { font-weight: 500; font-size: .92rem; line-height: 1.3; }
+  .precio { font-size: 1.05rem; font-weight: 600; margin: 4px 0 8px; }
+  .dato { margin: 2px 0 0; font-size: .76rem; line-height: 1.45; color: var(--texto-suave); font-weight: 300; }
+  .dato b { font-weight: 400; color: #8a8a8a; text-transform: uppercase; letter-spacing: .08em; font-size: .64rem; margin-right: 6px; }
+  .datos a { margin-top: auto; padding-top: 12px; align-self: flex-start; color: var(--negro); font-size: .8rem; font-weight: 500; text-decoration: none; }
+  .datos a span { border-bottom: 1px solid var(--rojo); padding-bottom: 1px; }
+  .datos a:hover span { border-bottom-width: 2px; }
   .escribiendo span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; background: var(--texto-suave); border-radius: 50%; animation: salto 1s infinite; }
   .escribiendo span:nth-child(2) { animation-delay: .15s; } .escribiendo span:nth-child(3) { animation-delay: .3s; }
   @keyframes salto { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
@@ -53,31 +57,46 @@
   #boton:hover { background: var(--acento); }
   #boton:disabled { opacity: .45; cursor: wait; }
   .aviso { text-align: center; font-size: .68rem; color: var(--texto-suave); margin: 8px 0 0; font-weight: 300; }
-  @media (max-width: 520px) { .marca { font-size: 1.3rem; } .burbuja { max-width: 92%; } }
+  .nueva { position: absolute; right: 16px; top: 18px; font: inherit; font-size: .74rem; font-weight: 300; padding: 6px 12px; border: 1px solid var(--linea); border-radius: 999px; background: var(--blanco); color: var(--texto-suave); cursor: pointer; transition: .15s; }
+  .nueva:hover { border-color: var(--negro); color: var(--negro); }
+  header { position: relative; }
+  .mensaje { animation: entra .3s ease-out; }
+  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  .sugerencias button:active, #boton:active, .nueva:active { transform: scale(.97); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media (max-width: 520px) {
+    .marca { font-size: 1.3rem; } .burbuja { max-width: 92%; }
+    .nueva { top: 12px; right: 10px; }
+    .grilla { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .datos { padding: 10px 10px 12px; } .datos strong { font-size: .84rem; } .precio { font-size: .95rem; margin-bottom: 6px; }
+    .dato { font-size: .72rem; }
+  }
 </style>
 </head>
 <body>
 <header>
+  <button class="nueva" id="nueva" type="button" hidden>Nueva charla</button>
   <img class="logo" src="/logo.png" alt="Pola Outfits" width="64" height="64">
   <p class="marca-sub">asistente de compras</p>
 </header>
 <main>
   <div id="inicio">
-    <p class="intro">Preguntame por prendas, talles, colores, precios, medidas o qué ponerte para una ocasión.<br>Respondo con lo que hay en el catálogo y, si no lo sé, te lo digo.</p>
+    <p class="intro">Contame qué estás buscando o para qué ocasión es.<br>Te respondo con lo que hay en la tienda, y si no lo sé, te lo digo.</p>
     <div class="sugerencias" id="sugerencias"></div>
   </div>
   <div id="charla" aria-live="polite"></div>
 </main>
 <form id="formulario">
   <div class="caja">
-    <input id="pregunta" maxlength="300" placeholder="Escribí tu pregunta…" aria-label="Pregunta" autocomplete="off" autofocus required>
+    <input id="pregunta" maxlength="300" placeholder="Contame qué buscás…" aria-label="Pregunta" autocomplete="off" autofocus required>
     <button id="boton">Enviar</button>
   </div>
-  <p class="aviso">Asistente automático sobre el catálogo público de la tienda. Proyecto de portfolio.</p>
+  <p class="aviso">Asistente automático con el catálogo público de Pola Outfits. Proyecto de portfolio.</p>
 </form>
 <script>
 const $ = (id) => document.getElementById(id);
-const charla = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()));  // una charla por pestaña
+let charla = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()));  // una charla por pestaña
 // Todo se inserta como texto (textContent), nunca como HTML.
 function crear(etiqueta, texto, clase) {
   const e = document.createElement(etiqueta);
@@ -88,22 +107,33 @@ function crear(etiqueta, texto, clase) {
 function bajar() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
 function tarjeta(p) {
   const t = crear("article", "", "producto");
+  const foto = crear("div", "", "foto");
   const img = crear("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+  foto.append(img);
   const datos = crear("div", "", "datos");
-  datos.append(crear("strong", p.nombre), ...p.detalles.map((d) => crear("p", d)));
-  const enlace = crear("a", "Ver en la tienda"); enlace.href = p.url; enlace.target = "_blank"; enlace.rel = "noopener";
+  datos.append(crear("strong", p.nombre));
+  const otros = [];
+  p.detalles.forEach((d) => {
+    const m = d.match(/^(Colores|Talles|Precio)[^:]*:\s*(.*?)\.?$/);
+    if (m && m[1] === "Precio") datos.append(crear("div", m[2], "precio"));
+    else if (m) { const l = crear("p", "", "dato"); l.append(crear("b", m[1]), document.createTextNode(m[2])); otros.push(l); }
+    else if (d.trim()) otros.push(crear("p", d, "dato"));
+  });
+  datos.append(...otros);
+  const enlace = crear("a", ""); enlace.append(crear("span", "Ver en la tienda"), document.createTextNode(" \u2192"));
+  enlace.href = p.url; enlace.target = "_blank"; enlace.rel = "noopener";
   datos.append(enlace);
-  t.append(img, datos);
+  t.append(foto, datos);
   return t;
 }
-const SUGERENCIAS = ["¿Qué tenés para una boda de día?", "Camperas rojas en talle M", "¿Qué combina con un pantalón negro?", "¿Hacen envíos?", "Algo para Navidad", "¿Perfumes vendés?"];
+const SUGERENCIAS = ["¿Qué tenés para una boda de día?", "Pantalones en talle M", "¿Qué combina con un pantalón negro?", "¿Hacen envíos?", "Algo para Navidad", "¿Perfumes vendés?"];
 SUGERENCIAS.forEach((s) => {
   const b = crear("button", s); b.type = "button";
   b.addEventListener("click", () => { $("pregunta").value = s; $("formulario").requestSubmit(); });
   $("sugerencias").append(b);
 });
 async function preguntar(pregunta) {
-  $("inicio").hidden = true;
+  $("inicio").hidden = true; $("nueva").hidden = false;
   const yo = crear("div", "", "mensaje yo"); yo.append(crear("div", pregunta, "burbuja"));
   const ella = crear("div", "", "mensaje asistente");
   const cuerpo = crear("div");
@@ -126,15 +156,17 @@ async function preguntar(pregunta) {
       grilla.append(...datos.productos.map(tarjeta));
       cuerpo.append(grilla);
     }
-    const pie = crear("div", "", "pie");
-    if (datos.con_modelo) pie.append(crear("span", "redactado con modelo local", "etiqueta"));
-    cuerpo.append(pie);
   } catch (error) {
-    burbuja.className = "burbuja"; burbuja.textContent = "No pude responder. Fijate que el asistente siga prendido.";
+    burbuja.className = "burbuja"; burbuja.textContent = "Perdón, no pude responder ahora. Probá de nuevo en un momento.";
   } finally {
     $("boton").disabled = false; $("pregunta").focus(); bajar();
   }
 }
+$("nueva").addEventListener("click", () => {
+  charla = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()));  // la memoria de la charla empieza de cero
+  $("charla").replaceChildren(); $("inicio").hidden = false; $("nueva").hidden = true; $("pregunta").focus();
+  window.scrollTo({ top: 0 });
+});
 $("formulario").addEventListener("submit", (evento) => {
   evento.preventDefault();
   const pregunta = $("pregunta").value.trim();

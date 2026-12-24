@@ -10,7 +10,7 @@ from pathlib import Path
 
 from asistente_rag import abiertas, contacto, ortografia, productos, tienda, vocabulario
 from asistente_rag.conversacion import Conversacion
-from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
+from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, _orden_talle, buscar
 from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.embeddings import EmbedderLocal
 from asistente_rag.filtros import COLORES, Filtros, cumple, extraer, normalizar
@@ -31,9 +31,16 @@ def foto(d: Documento, colores: tuple[str, ...]) -> str:
 
 def ficha_para_mostrar(d: Documento, colores: tuple[str, ...] = ()) -> dict:
     """Los datos salen del catálogo tal cual."""
+    detalles = d.disponibilidad.splitlines()  # colores, talles y precio
+    if colores:  # si pidió un color, los talles que se muestran son los de ese color
+        talles = sorted({v["talle"] for v in d.variantes if v.get("talle")
+                         and all(re.search(COLORES[c], normalizar(v.get("color") or d.nombre)) for c in colores)},
+                        key=_orden_talle)
+        if talles:
+            detalles = [f"Talles disponibles: {', '.join(talles)}." if x.startswith("Talles disponibles") else x for x in detalles]
     return {
         "nombre": d.nombre,
-        "detalles": d.disponibilidad.splitlines(),  # colores, talles y precio
+        "detalles": detalles,
         "url": d.url,
         "imagen": foto(d, colores),
     }

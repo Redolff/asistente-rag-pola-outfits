@@ -29,6 +29,16 @@ class Respuesta:
     total: int = 0  # cuántos productos pasaron los filtros (se muestran hasta k)
 
 
+_ORDEN_TALLES = ["xxs", "xs", "s", "m", "l", "xl", "xxl", "xxxl", "unico"]
+
+
+def _orden_talle(t: str) -> tuple:
+    n = normalizar(t)
+    if n in _ORDEN_TALLES:
+        return (0, _ORDEN_TALLES.index(n), "")
+    return (1, int(n) if n.isdigit() else 0, n)
+
+
 def buscar(
     pregunta: str,
     vector: np.ndarray,
@@ -96,6 +106,20 @@ def buscar(
         if candidatos:
             mensaje = (f"No tenemos {describir(filtros)}. "
                        f"Estos son los {describir(sin_material)} que sí hay")
+    if not candidatos and filtros.talle and (filtros.colores or filtros.prendas):
+        # "camperas rojas en talle M": las hay en rojo pero no en M. Se dice en qué talles sí.
+        sin_talle = replace(filtros, talle="")
+        candidatos = [d for d in documentos if cumple(d, sin_talle)]
+        if candidatos:
+            hay = {v["talle"] for d in candidatos for v in d.variantes}
+            talles = sorted((t for t in hay if any(cumple(d, replace(sin_talle, talle=normalizar(t))) for d in candidatos)),
+                            key=_orden_talle)
+            if talles:
+                t = " y ".join([", ".join(talles[:-1]), talles[-1]] if len(talles) > 1 else talles)
+                que = "en los talles" if len(talles) > 1 else "en talle"
+                mensaje = f"No tenemos {describir(sin_talle)} en talle {filtros.talle.upper()}, pero sí {que} {t}"
+            else:
+                candidatos = []
     if not candidatos:
         return Respuesta([], NO_HAY_PRODUCTO)
     if filtros.barato:  # los k más baratos del grupo; después se ordenan por significado
