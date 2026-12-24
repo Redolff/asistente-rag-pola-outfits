@@ -6,6 +6,8 @@ Asistente en Python que responde consultas en lenguaje natural sobre el **catál
 2. **Dice que no sabe** cuando el catálogo no alcanza (y deriva al WhatsApp de la tienda).
 3. **El modelo de lenguaje no puede inventar datos**: el código elige los productos, el modelo solo redacta, y el código verifica lo que escribió antes de mostrarlo.
 
+![Demo del asistente: recomendaciones, memoria de la charla, "no tengo ese dato" y productos que no se venden](docs/demo.gif)
+
 > "¿Qué tenés para una boda de día?" · "¿Hay camperas rojas en talle M?" · "¿Qué tela es?" · "¿Perfumes vendés?" → *No tenemos ese producto en la tienda aún.*
 
 **Resultado:** 92 % de acierto (54/59) en una tanda de preguntas nueva, con criterios fijados antes de correr y el sistema completo con modelo (ver [Resultados honestos](#resultados-honestos)).

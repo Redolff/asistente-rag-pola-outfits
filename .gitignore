@@ -24,3 +24,6 @@ proyecto-propio-rag.md
 
 # skills de terceros revisadas (ver CLAUDE.md), no van al repo
 .claude/
+
+# material de demo (capturas y video): solo local; el GIF del README vive en docs/
+demo/
