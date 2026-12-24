@@ -21,3 +21,6 @@ data/
 # Notas de trabajo de Fede: no son parte del repo público
 CLAUDE.md
 proyecto-propio-rag.md
+
+# skills de terceros revisadas (ver CLAUDE.md), no van al repo
+.claude/
