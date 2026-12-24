@@ -63,6 +63,18 @@ PROHIBIDO = re.compile(r"envio|cuota|descuento|oferta|gratis|stock|devoluci|tran
 INGLES = re.compile(r"\b(both|the|and|with|ideal for|recommend|you|your)\b", re.I)  # un modelo chico a veces se pasa al inglés
 
 
+TUTEO = {"puedes": "podés", "tienes": "tenés", "quieres": "querés", "prefieres": "preferís", "buscas": "buscás",
+         "necesitas": "necesitás"}
+
+
+def voseo(texto: str) -> str:
+    """El modelo a veces tutea ("puedes"); la tienda habla en voseo. Cambio de palabras sueltas, sin tocar nada más."""
+    def cambiar(m: re.Match) -> str:
+        nueva = TUTEO[m.group(0).lower()]
+        return nueva.capitalize() if m.group(0)[0].isupper() else nueva
+    return re.sub(r"\b(" + "|".join(TUTEO) + r")\b", cambiar, texto, flags=re.IGNORECASE)
+
+
 def _numeros(texto: str) -> set[str]:
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", texto)}
 
@@ -142,4 +154,4 @@ class RespondedorModelo:
                 return Resultado("", [], f"dice «{m.group(0)}» y no está en la ficha de lo que recomienda")
         if not _numeros(texto) <= permitidos:
             return Resultado("", [], "números que no están en las fichas")
-        return Resultado(texto, elegidos)
+        return Resultado(voseo(texto), elegidos)

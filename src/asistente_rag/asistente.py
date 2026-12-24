@@ -201,7 +201,8 @@ class Asistente:
         return {
             "frase": texto,
             "whatsapp": self._whatsapp if con_contacto else "",
-            "productos": [ficha_para_mostrar(r.producto, filtros.colores) for r in respuestas],
+            # la foto y los talles siguen al color de la charla ("campera roja" -> "¿qué tela es?")
+            "productos": [ficha_para_mostrar(r.producto, filtros.colores or charla.filtros.colores) for r in respuestas],
             "segundos": round(time.perf_counter() - inicio, 1),
         }
 

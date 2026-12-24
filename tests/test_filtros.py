@@ -126,3 +126,14 @@ def test_tarjeta_muestra_los_talles_del_color_pedido():
 
     r = Asistente().responder("Camperas rojas en talle M")
     assert "Talles disponibles: L, XL." in r["productos"][0]["detalles"]
+
+
+def test_la_tarjeta_de_una_repregunta_sigue_el_color_de_la_charla():
+    from asistente_rag.asistente import Asistente
+    from asistente_rag.conversacion import Conversacion
+
+    a, c = Asistente(), Conversacion()
+    a.responder("¿Tenés alguna campera roja?", c)
+    r = a.responder("¿Qué tela es?", c)
+    assert "rojo" in r["productos"][0]["imagen"]
+    assert "Talles disponibles: L, XL." in r["productos"][0]["detalles"]

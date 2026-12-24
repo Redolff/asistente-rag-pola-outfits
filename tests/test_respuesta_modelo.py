@@ -39,3 +39,11 @@ def test_rechaza_una_caracteristica_que_no_esta_en_la_ficha():
     r = verificar({"texto": "El Vestido Uno es elástico y de lino.", "productos": ["Vestido Uno"]}, [A])
     assert "elast" in r.motivo_rechazo
     assert not verificar({"texto": "El Vestido Uno es de lino.", "productos": ["Vestido Uno"]}, [A]).motivo_rechazo
+
+
+def test_voseo_cambia_el_tuteo_del_modelo():
+    from asistente_rag.respuesta_modelo import voseo
+
+    assert voseo("También puedes considerar la Pollera Berry") == "También podés considerá la Pollera Berry".replace("considerá", "considerar")
+    assert voseo("Puedes verlo") == "Podés verlo"
+    assert voseo("Te recomiendo el Mono") == "Te recomiendo el Mono"
