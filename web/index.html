@@ -128,7 +128,6 @@ async function preguntar(pregunta) {
     }
     const pie = crear("div", "", "pie");
     if (datos.con_modelo) pie.append(crear("span", "redactado con modelo local", "etiqueta"));
-    pie.append(crear("span", `${datos.segundos} s`));
     cuerpo.append(pie);
   } catch (error) {
     burbuja.className = "burbuja"; burbuja.textContent = "No pude responder. Fijate que el asistente siga prendido.";

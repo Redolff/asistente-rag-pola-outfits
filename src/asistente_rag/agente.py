@@ -15,6 +15,7 @@ Si algo falla (o Ollama no responde) se usa la respuesta del asistente por regla
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -103,7 +104,8 @@ class Corrida:
 
 
 class Agente:
-    def __init__(self, asistente: Asistente, modelo: str = MODELO_OLLAMA, hilos: int = 3) -> None:
+    def __init__(self, asistente: Asistente, modelo: str | None = None, hilos: int = 3) -> None:
+        modelo = modelo or os.environ.get("ASISTENTE_MODELO_AGENTE", MODELO_OLLAMA)
         self.a = asistente
         self.modelo, self.hilos = modelo, hilos
         self._por_nombre = {d.nombre: d for d in asistente.documentos}
