@@ -1,0 +1,327 @@
+[
+  {
+    "nombre": "f3",
+    "grupo": "examen_fede_3",
+    "origen": "Preguntas de Fede, 28/12, tal como las escribió; criterios de Claude fijados antes de correr, sobre el catálogo del 28/12",
+    "revisada": false,
+    "turnos": [
+      {
+        "pregunta": "¿Que tipo de ropa tenes?",
+        "criterios": {
+          "contiene": [
+            "pantalones",
+            "remeras",
+            "vestidos"
+          ]
+        }
+      },
+      {
+        "pregunta": "me mostrar la ropa mas barata?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Remera Mc Winona Lisa",
+            "Musculosa Brisa",
+            "Remera Chapadmalal",
+            "Top Emily",
+            "Remera Malabo",
+            "Musculosa Bambula Bordada",
+            "Remera Reta"
+          ],
+          "orden_precio": true
+        }
+      },
+      {
+        "pregunta": "y la ropa mas cara?",
+        "criterios": {
+          "solo_de": [
+            "Trench Largo",
+            "Campera Pirámides",
+            "Mono Bambula Strass",
+            "Campera Vera Print",
+            "Sweater Har",
+            "Camisa Petrilla",
+            "Jacket Brody Blue",
+            "Jacket Brody Black"
+          ],
+          "incluye": [
+            "Trench Largo"
+          ]
+        }
+      },
+      {
+        "pregunta": "tenes algo en zapatillas, zaptos o calzado?",
+        "criterios": {
+          "solo_de": [
+            "Bota Caña Media -Oportunidad- ¡Últimas En Stock!",
+            "Botas Texanas Tex Fina -Oportunidad- ¡Últimas En Stock!"
+          ],
+          "permite_vacio": true,
+          "contiene": [
+            "no"
+          ]
+        }
+      },
+      {
+        "pregunta": "estoy buscando vestido para una boda?",
+        "criterios": {
+          "solo_de": [
+            "Vestido Quequén",
+            "Vestido Santa Clara",
+            "Mono Mardel",
+            "Mono Bambula Strass"
+          ],
+          "incluye": [
+            "Vestido Quequén",
+            "Vestido Santa Clara"
+          ]
+        }
+      },
+      {
+        "pregunta": "Y monos tenes?",
+        "criterios": {
+          "solo_de": [
+            "Mono Mardel",
+            "Mono Bambula Strass"
+          ],
+          "incluye": [
+            "Mono Mardel",
+            "Mono Bambula Strass"
+          ]
+        }
+      },
+      {
+        "pregunta": "tenes accesorios para fiesta?",
+        "criterios": {
+          "solo_de": [
+            "Cartera Foxy Bag",
+            "Fortunity Bag",
+            "Baguette Triana",
+            "Tote Bag Cora",
+            "Tote Bag Petra",
+            "Tote Kenza",
+            "Aurora Bag",
+            "Baguette Gala",
+            "Eloise Bag"
+          ]
+        }
+      },
+      {
+        "pregunta": "me gsutaria ver musculosas.",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Remera Chapadmalal",
+            "Musculosa Bambula Bordada"
+          ],
+          "incluye": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Remera Chapadmalal",
+            "Musculosa Bambula Bordada"
+          ]
+        }
+      },
+      {
+        "pregunta": "remeras como para el verano?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Tdcv",
+            "Musculosa Brisa",
+            "Remera Mc Winona Lisa",
+            "Remera Chapadmalal",
+            "Remera Reta",
+            "Escote V Hilo",
+            "Chomba Lili",
+            "Remera Malabo",
+            "Remera June",
+            "Musculosa Bambula Bordada"
+          ]
+        }
+      },
+      {
+        "pregunta": "y remeras manga larga?",
+        "criterios": {
+          "sin_productos": true,
+          "contiene": [
+            "no"
+          ]
+        }
+      },
+      {
+        "pregunta": "remeras ajustadas?",
+        "criterios": {
+          "solo_de": [
+            "Musculosa Brisa"
+          ],
+          "incluye": [
+            "Musculosa Brisa"
+          ]
+        }
+      },
+      {
+        "pregunta": "campera verde?",
+        "criterios": {
+          "solo_de": [
+            "Campera Ecocuero Eloisa",
+            "Jacket Brody Blue",
+            "Jacket Brody Black",
+            "Jacket Sunset",
+            "Campera Vera Print",
+            "Trench Largo",
+            "Chaleco Sastrero Qmqp321",
+            "Campera Esmeralda",
+            "Campera Rada Tilly",
+            "Campera Pirámides",
+            "Chaleco Lino Yuca",
+            "Blazer Lino"
+          ],
+          "permite_vacio": true,
+          "contiene": [
+            "no"
+          ]
+        }
+      },
+      {
+        "pregunta": "y camperas en talle M?",
+        "criterios": {
+          "solo_de": [
+            "Campera Ecocuero Eloisa",
+            "Trench Largo",
+            "Campera Esmeralda",
+            "Campera Rada Tilly",
+            "Campera Pirámides",
+            "Blazer Lino"
+          ],
+          "talle": "M"
+        }
+      },
+      {
+        "pregunta": "estoy buscando pantalones en talle 40.",
+        "criterios": {
+          "solo_de": [
+            "Pantalón De Lino Yuca",
+            "Pantalón Fresa"
+          ],
+          "incluye": [
+            "Pantalón De Lino Yuca",
+            "Pantalón Fresa"
+          ]
+        }
+      },
+      {
+        "pregunta": "y shorts o polleras tenes?",
+        "criterios": {
+          "solo_de": [
+            "Short Mom Quimey",
+            "Short Moira",
+            "Short Mom Aisha",
+            "Short Sastrero",
+            "Pollera Denim Noah",
+            "Pollera Gabardina",
+            "Pollera Berry"
+          ],
+          "uno_de": [
+            [
+              "Short Mom Quimey",
+              "Short Moira",
+              "Short Mom Aisha",
+              "Short Sastrero"
+            ],
+            [
+              "Pollera Denim Noah",
+              "Pollera Gabardina",
+              "Pollera Berry"
+            ]
+          ]
+        }
+      },
+      {
+        "pregunta": "blusas o tops?",
+        "criterios": {
+          "solo_de": [
+            "Camisa Petrilla",
+            "Blusa Volado Qmqp314",
+            "Camisa Brillo",
+            "Camisa Lupeni Botones",
+            "Blusa Isquia",
+            "Top Taylor",
+            "Camisa Lauco",
+            "Blusa Almendra",
+            "Top Emily",
+            "Camisa Fara"
+          ],
+          "uno_de": [
+            [
+              "Blusa Volado Qmqp314",
+              "Blusa Isquia",
+              "Blusa Almendra"
+            ],
+            [
+              "Top Taylor",
+              "Top Emily"
+            ]
+          ]
+        }
+      },
+      {
+        "pregunta": "me gustaria ver buzos o camperas.",
+        "criterios": {
+          "solo_de": [
+            "Sweater Nadia",
+            "Sweater Har",
+            "Sweater Lurex",
+            "Campera Ecocuero Eloisa",
+            "Jacket Brody Blue",
+            "Jacket Brody Black",
+            "Jacket Sunset",
+            "Campera Vera Print",
+            "Trench Largo",
+            "Chaleco Sastrero Qmqp321",
+            "Campera Esmeralda",
+            "Campera Rada Tilly",
+            "Campera Pirámides",
+            "Chaleco Lino Yuca",
+            "Blazer Lino"
+          ],
+          "uno_de": [
+            [
+              "Sweater Nadia",
+              "Sweater Har",
+              "Sweater Lurex"
+            ],
+            [
+              "Campera Ecocuero Eloisa",
+              "Jacket Brody Blue",
+              "Jacket Brody Black",
+              "Jacket Sunset",
+              "Campera Vera Print",
+              "Trench Largo",
+              "Chaleco Sastrero Qmqp321",
+              "Campera Esmeralda",
+              "Campera Rada Tilly",
+              "Campera Pirámides",
+              "Chaleco Lino Yuca",
+              "Blazer Lino"
+            ]
+          ]
+        }
+      },
+      {
+        "pregunta": "buzos con capucha tenes?",
+        "criterios": {
+          "solo_de": [
+            "Sweater Nadia",
+            "Sweater Har",
+            "Sweater Lurex"
+          ],
+          "permite_vacio": true,
+          "contiene": [
+            "no"
+          ]
+        }
+      }
+    ]
+  }
+]

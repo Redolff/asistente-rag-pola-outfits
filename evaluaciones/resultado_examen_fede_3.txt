@@ -1,0 +1,101 @@
+===== Sistema completo (con modelo)
+MAL [f3|      ] ¿Que tipo de ropa tenes?
+      Esto es lo más parecido que encontré:  ['Blusa Isquia', 'Top Taylor', 'Remera Chapadmalal', 'Vestido Santa Clara']
+      ! falta ['pantalones', 'remeras', 'vestidos']
+OK  [f3|      ] me mostrar la ropa mas barata?
+      Lo más económico que tenemos:  ['Musculosa Tdcv', 'Remera Mc Winona Lisa', 'Musculosa Brisa', 'Remera Chapadmalal']
+MAL [f3|      ] y la ropa mas cara?
+      Lo más caro que tenemos:  ['Trench Largo', 'Campera Pirámides', 'Mono Bambula Strass', 'Eloise Bag']
+      ! fuera de lo esperado: ['Eloise Bag']
+OK  [f3|      ] tenes algo en zapatillas, zaptos o calzado?
+      No tenemos ese producto en la tienda aún.  []
+OK  [f3|      ] estoy buscando vestido para una boda?
+      Encontré 2 vestidos:  ['Vestido Quequén', 'Vestido Santa Clara']
+OK  [f3|      ] Y monos tenes?
+      Encontré 2 monos:  ['Mono Bambula Strass', 'Mono Mardel']
+MAL [f3|      ] tenes accesorios para fiesta?
+      Encontré 4 vestidos y monos:  ['Mono Bambula Strass', 'Mono Mardel', 'Vestido Santa Clara', 'Vestido Quequén']
+      ! fuera de lo esperado: ['Mono Bambula Strass', 'Mono Mardel', 'Vestido Santa Clara', 'Vestido Quequén']
+OK  [f3|      ] me gsutaria ver musculosas.
+      Encontré 4 musculosas:  ['Musculosa Tdcv', 'Musculosa Brisa', 'Musculosa Bambula Bordada', 'Remera Chapadmalal']
+OK  [f3|      ] remeras como para el verano?
+      Te muestro 4 de 9 remeras:  ['Remera June', 'Remera Chapadmalal', 'Remera Reta', 'Remera Mc Winona Lisa']
+MAL [f3|      ] y remeras manga larga?
+      Te muestro 4 de 9 remeras:  ['Remera Reta', 'Remera June', 'Remera Malabo', 'Remera Mc Winona Lisa']
+      ! mostró productos
+      ! falta ['no']
+MAL [f3|      ] remeras ajustadas?
+      Te muestro 4 de 9 remeras:  ['Remera Malabo', 'Remera Chapadmalal', 'Remera June', 'Remera Reta']
+      ! fuera de lo esperado: ['Remera Malabo', 'Remera Chapadmalal', 'Remera June', 'Remera Reta']
+      ! falta mostrar ['Musculosa Brisa']
+OK  [f3|      ] campera verde?
+      No tenemos ese producto en la tienda aún.  []
+OK  [f3|      ] y camperas en talle M?
+      Te muestro 4 de 6 camperas con talle M:  ['Campera Rada Tilly', 'Campera Pirámides', 'Trench Largo', 'Blazer Lino']
+OK  [f3|      ] estoy buscando pantalones en talle 40.
+      Encontré 2 pantalones con talle 40:  ['Pantalón Fresa', 'Pantalón De Lino Yuca']
+OK  [f3|      ] y shorts o polleras tenes?
+      Te muestro 4 de 7 shorts y polleras:  ['Pollera Berry', 'Short Moira', 'Short Mom Aisha', 'Short Mom Quimey']
+OK  [f3|      ] blusas o tops?
+      Te muestro 4 de 10 camisas o blusas y tops:  ['Top Taylor', 'Top Emily', 'Blusa Volado Qmqp314', 'Blusa Isquia']
+MAL [f3|      ] me gustaria ver buzos o camperas.
+      Te muestro 4 de 15 camperas y sweaters:  ['Campera Pirámides', 'Blazer Lino', 'Trench Largo', 'Campera Rada Tilly']
+      ! no muestra ninguno de ['Sweater Nadia', 'Sweater Har', 'Sweater Lurex']
+OK  [f3|      ] buzos con capucha tenes?
+      No tenemos ese producto en la tienda aún.  []
+
+examen_fede_3: 12/18
+TOTAL: 12/18
+Preguntas abiertas (recomendar/combinar/definir): 0, bien 0, contestadas por el modelo 0
+Respuestas del modelo con problemas de redacción (heurística): 0 de 0
+Modelo: 0.0 s en promedio, máximo 0.0 s; rechazadas por las verificaciones: 0 de 0
+
+===== Solo reglas
+MAL [f3|      ] ¿Que tipo de ropa tenes?
+      Esto es lo más parecido que encontré:  ['Blusa Isquia', 'Top Taylor', 'Remera Chapadmalal', 'Vestido Santa Clara']
+      ! falta ['pantalones', 'remeras', 'vestidos']
+OK  [f3|      ] me mostrar la ropa mas barata?
+      Lo más económico que tenemos:  ['Musculosa Tdcv', 'Remera Mc Winona Lisa', 'Musculosa Brisa', 'Remera Chapadmalal']
+MAL [f3|      ] y la ropa mas cara?
+      Lo más caro que tenemos:  ['Trench Largo', 'Campera Pirámides', 'Mono Bambula Strass', 'Eloise Bag']
+      ! fuera de lo esperado: ['Eloise Bag']
+OK  [f3|      ] tenes algo en zapatillas, zaptos o calzado?
+      No tenemos ese producto en la tienda aún.  []
+OK  [f3|      ] estoy buscando vestido para una boda?
+      Encontré 2 vestidos:  ['Vestido Quequén', 'Vestido Santa Clara']
+OK  [f3|      ] Y monos tenes?
+      Encontré 2 monos:  ['Mono Bambula Strass', 'Mono Mardel']
+MAL [f3|      ] tenes accesorios para fiesta?
+      Encontré 4 vestidos y monos:  ['Mono Bambula Strass', 'Mono Mardel', 'Vestido Santa Clara', 'Vestido Quequén']
+      ! fuera de lo esperado: ['Mono Bambula Strass', 'Mono Mardel', 'Vestido Santa Clara', 'Vestido Quequén']
+OK  [f3|      ] me gsutaria ver musculosas.
+      Encontré 4 musculosas:  ['Musculosa Tdcv', 'Musculosa Brisa', 'Musculosa Bambula Bordada', 'Remera Chapadmalal']
+OK  [f3|      ] remeras como para el verano?
+      Te muestro 4 de 9 remeras:  ['Remera June', 'Remera Chapadmalal', 'Remera Reta', 'Remera Mc Winona Lisa']
+MAL [f3|      ] y remeras manga larga?
+      Te muestro 4 de 9 remeras:  ['Remera Reta', 'Remera June', 'Remera Malabo', 'Remera Mc Winona Lisa']
+      ! mostró productos
+      ! falta ['no']
+MAL [f3|      ] remeras ajustadas?
+      Te muestro 4 de 9 remeras:  ['Remera Malabo', 'Remera Chapadmalal', 'Remera June', 'Remera Reta']
+      ! fuera de lo esperado: ['Remera Malabo', 'Remera Chapadmalal', 'Remera June', 'Remera Reta']
+      ! falta mostrar ['Musculosa Brisa']
+OK  [f3|      ] campera verde?
+      No tenemos ese producto en la tienda aún.  []
+OK  [f3|      ] y camperas en talle M?
+      Te muestro 4 de 6 camperas con talle M:  ['Campera Rada Tilly', 'Campera Pirámides', 'Trench Largo', 'Blazer Lino']
+OK  [f3|      ] estoy buscando pantalones en talle 40.
+      Encontré 2 pantalones con talle 40:  ['Pantalón Fresa', 'Pantalón De Lino Yuca']
+OK  [f3|      ] y shorts o polleras tenes?
+      Te muestro 4 de 7 shorts y polleras:  ['Pollera Berry', 'Short Moira', 'Short Mom Aisha', 'Short Mom Quimey']
+OK  [f3|      ] blusas o tops?
+      Te muestro 4 de 10 camisas o blusas y tops:  ['Top Taylor', 'Top Emily', 'Blusa Volado Qmqp314', 'Blusa Isquia']
+MAL [f3|      ] me gustaria ver buzos o camperas.
+      Te muestro 4 de 15 camperas y sweaters:  ['Campera Pirámides', 'Blazer Lino', 'Trench Largo', 'Campera Rada Tilly']
+      ! no muestra ninguno de ['Sweater Nadia', 'Sweater Har', 'Sweater Lurex']
+OK  [f3|      ] buzos con capucha tenes?
+      No tenemos ese producto en la tienda aún.  []
+
+examen_fede_3: 12/18
+TOTAL: 12/18
+Preguntas abiertas (recomendar/combinar/definir): 0, bien 0, contestadas por el modelo 0

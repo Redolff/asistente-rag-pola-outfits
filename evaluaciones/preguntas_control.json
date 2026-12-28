@@ -45,12 +45,10 @@
   {
     "pregunta": "Blusa azul tenes?",
     "tipo": "atributo",
-    "esperados": [
-      "Blusa Hilo"
-    ],
+    "esperados": [],
     "revisada": false,
     "origen": "fede",
-    "nota": "Catálogo actualizado 23/12: la Blusa Hilo es azul"
+    "nota": "Catálogo 28/12: la Blusa Hilo (la única azul) se agotó, así que no hay blusas azules"
   },
   {
     "pregunta": "Short claro hay algo?",
