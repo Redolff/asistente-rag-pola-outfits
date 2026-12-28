@@ -55,6 +55,9 @@ MATERIALES: dict[str, str] = {
     "oxford": r"oxford",
     "palazzo": r"palazzo",
     "sastre": r"sastre",
+    # "ni muy ajustado" o "adaptación al cuerpo" no son una prenda al cuerpo.
+    "al cuerpo": r"(?<!no )(?<!no sea )(?<!sin )(?<!ni muy )\b(ajustad[oa]s?|entallad[oa]s?|cenid[oa]s?)\b|(?<!adaptacion )\bal cuerpo\b",
+    "manga larga": r"\bmangas? largas?\b",
     # "de jean" / "en denim": no alcanza con "combinala con un jean".
     "jean": r"\b(de|en) (jean|denim)\b",
 }
@@ -103,6 +106,7 @@ class Filtros:
     barato: bool = False
     verano: bool = False
     caro: bool = False
+    ropa: bool = False  # pidió "ropa" o "prendas": sin carteras ni botas
 
 
 def extraer(pregunta: str) -> Filtros:
@@ -118,6 +122,8 @@ def extraer(pregunta: str) -> Filtros:
     # "remera musculosa" pide una musculosa; "remeras y musculosas" pide las dos.
     if re.search(r"\bremeras? musculosas?\b", texto):
         prendas = tuple(p for p in prendas if p != "remera")
+    if not prendas and re.search(r"\baccesorios?\b", texto):  # los accesorios de la tienda son las carteras
+        prendas = ("cartera",)
     if not prendas and re.search(OCASION_FIESTA, texto):
         prendas = ("vestido", "mono")  # criterio de la tienda para fiestas
 
@@ -145,6 +151,7 @@ def extraer(pregunta: str) -> Filtros:
         barato=bool(re.search(BARATO, texto)),
         verano=bool(re.search(r"\b(verano|veraniego|veraniega|calor)\b", texto)),
         caro=bool(re.search(CARO, texto)),
+        ropa=bool(re.search(r"\b(ropa|prendas?)\b", texto)),
     )
 
 
@@ -166,6 +173,8 @@ def cumple(documento: Documento, f: Filtros) -> bool:
         return False
     if f.verano and not f.prendas and any(_es_prenda(documento, p) for p in ("campera", "chaleco", "trench", "sweater", "botas")):
         return False  # "algo para el verano" sin prenda: no se ofrece abrigo
+    if f.ropa and not f.prendas and any(_es_prenda(documento, p) for p in ("cartera", "botas")):
+        return False
     if f.material:
         texto = normalizar(f"{documento.nombre} {documento.descripcion}")
         # Un producto que se llama "Jean ..." es de jean aunque la descripción no lo repita.

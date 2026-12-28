@@ -309,8 +309,18 @@
       {
         "pregunta": "¿Cuál es la prenda más cara?",
         "criterios": {
-          "mas_caros": 6
-        }
+          "solo_de": [
+            "Trench Largo",
+            "Campera Pirámides",
+            "Mono Bambula Strass",
+            "Campera Vera Print",
+            "Sweater Har",
+            "Camisa Petrilla",
+            "Jacket Brody Blue",
+            "Jacket Brody Black"
+          ]
+        },
+        "nota": "Criterio cambiado el 28/12 por decisión de Fede (la Tdcv no es ajustada; sin manga larga se dice que no; 'prenda' no incluye carteras)"
       }
     ]
   },

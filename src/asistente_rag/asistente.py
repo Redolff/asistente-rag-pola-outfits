@@ -13,7 +13,7 @@ from asistente_rag.conversacion import Conversacion
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, _orden_talle, buscar
 from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.embeddings import EmbedderLocal
-from asistente_rag.filtros import COLORES, Filtros, cumple, extraer, normalizar
+from asistente_rag.filtros import COLORES, Filtros, _es_prenda as cumple_prenda, cumple, extraer, normalizar
 from asistente_rag.frases import describir, frase
 from asistente_rag.indice import cargar_indice, carpeta_indice
 
@@ -87,6 +87,22 @@ class Asistente:
                 return "¡De nada! Cualquier cosa que necesites, acá estoy."
             return "¡Hola! Contame qué estás buscando: una prenda, un talle, un color, una ocasión…"
         return ""
+
+    TIPOS = (r"\b(que|cuales) (son )?(los )?(tipos?|clases?) de (ropa|prendas?|productos?|cosas)\b"
+             r"|\bque (ropa|prendas|productos|cosas) (tenes|tienen|venden|vendes|hay)\W*$|^\W*que (venden|vendes)\W*$")
+    _NOMBRES_TIPOS = (  # en este orden se enumeran; solo los que hoy tienen stock
+        ("pantalon", "pantalones"), ("short", "shorts"), ("pollera", "polleras"), ("remera", "remeras y musculosas"),
+        ("camisa", "camisas y blusas"), ("top", "tops"), ("sweater", "sweaters"), ("campera", "camperas"),
+        ("chaleco", "chalecos"), ("vestido", "vestidos"), ("mono", "monos"), ("cartera", "carteras"), ("botas", "botas"),
+    )
+
+    def _tipos_de_ropa(self, pregunta: str) -> str:
+        """"¿Qué tipo de ropa tenés?": enumerar lo que hay, no mostrar productos sueltos."""
+        if not re.search(self.TIPOS, normalizar(pregunta)) or extraer(pregunta).prendas:
+            return ""
+        hay = [nombre for prenda, nombre in self._NOMBRES_TIPOS
+               if any(d.disponible and cumple_prenda(d, prenda) for d in self.documentos)]
+        return f"Tenemos {', '.join(hay[:-1])} y {hay[-1]}. ¿Qué estás buscando?"
 
     SIMILAR = (r"\b(similar(es)?|parecid[oa]s?|algo como|alguno como|alguna como|otro(s)? como|otra como|alternativas?|"
                r"en vez de|igual(es)? a|que se parezca)\b")
@@ -216,6 +232,9 @@ class Asistente:
         quien = self._identidad(pregunta)
         if quien:
             return {"frase": quien, "whatsapp": self._whatsapp, "productos": [], "segundos": 0.0}
+        tipos = self._tipos_de_ropa(pregunta)
+        if tipos:
+            return {"frase": tipos, "whatsapp": "", "productos": [], "segundos": 0.0}
         de_la_tienda = tienda.responder(pregunta, self._tienda)
         if de_la_tienda:  # envíos, pagos, local, cambios: salen de la web de la tienda
             return {
@@ -249,7 +268,8 @@ class Asistente:
             mayor = max(d.precio_max for d in encontrados)
             rango = f"a {formatear_precio(menor)}" if menor == mayor else f"de {formatear_precio(menor)} a {formatear_precio(mayor)}"
             texto = texto.rstrip(":") + f", {rango}:"
-        con_contacto = hallado.mensaje == NO_HAY_DATO and self._whatsapp
+        sin_ficha = filtros.material == "manga larga" and not encontrados
+        con_contacto = (hallado.mensaje == NO_HAY_DATO or sin_ficha) and self._whatsapp
         if con_contacto:  # lo que el catálogo no sabe, lo puede coordinar la dueña
             texto += " Para consultarlo, escribile a la dueña por WhatsApp."
         return {
