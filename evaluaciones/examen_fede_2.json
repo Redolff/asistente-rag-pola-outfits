@@ -315,16 +315,14 @@
         "pregunta": "Quiero una musculosa ajustada. ¿Tenés?",
         "criterios": {
           "solo_de": [
-            "Musculosa Tdcv",
             "Musculosa Brisa",
             "Musculosa Bambula Bordada",
             "Remera Chapadmalal"
           ],
-          "incluye": [
-            "Musculosa Tdcv"
-          ],
+          "incluye": [],
           "nota": "Corregido tras correr: la descripción de Remera Chapadmalal dice \"La Musculosa Chapadmalal\""
-        }
+        },
+        "nota": "Criterio cambiado el 28/12 por decisión de Fede (la Tdcv no es ajustada; sin manga larga se dice que no; 'prenda' no incluye carteras)"
       }
     ]
   },

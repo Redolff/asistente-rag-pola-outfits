@@ -148,11 +148,12 @@
       {
         "pregunta": "¿Hay remeras de manga larga?",
         "criterios": {
-          "aceptables": [
-            "remera",
-            "musculosa"
+          "sin_productos": true,
+          "contiene": [
+            "no"
           ]
-        }
+        },
+        "nota": "Criterio cambiado el 28/12 por decisión de Fede (la Tdcv no es ajustada; sin manga larga se dice que no; 'prenda' no incluye carteras)"
       }
     ]
   },
