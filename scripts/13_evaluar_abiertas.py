@@ -2,7 +2,7 @@
 
 Criterios por pregunta (`criterios`): aceptables (todo producto devuelto debe ser de esos tipos y tiene que
 haber al menos uno), solo (exactamente esos productos), sin_productos, contiene (palabras en la frase),
-whatsapp, talle, mas_baratos, categorias_distintas, precio_en_frase.
+whatsapp, talle, mas_baratos, uno_de, categorias_distintas, precio_en_frase.
 Lo que NO se mide solo: si suena natural y si la explicación es buena. Eso se lee (se imprime todo).
 
 Correr con:  uv run python scripts/13_evaluar_abiertas.py [--modelo]   (--modelo necesita Ollama prendido)
@@ -47,6 +47,9 @@ def revisar(c: dict, r: dict, por_nombre: dict) -> list[str]:
             fallas.append("no mostró ningún producto")
     if c.get("incluye") and not set(c["incluye"]) <= {d.nombre for d in docs}:
         fallas.append(f"falta mostrar {sorted(set(c['incluye']) - {d.nombre for d in docs})}")
+    for grupo in c.get("uno_de", []):  # al menos uno de cada grupo (p. ej. un short y una pollera)
+        if not set(grupo) & {d.nombre for d in docs}:
+            fallas.append(f"no muestra ninguno de {grupo}")
     if c.get("precio_max"):
         caros = [d.nombre for d in docs if not any(0 < v["precio"] < c["precio_max"] for v in d.variantes)]
         if caros or (not docs and not c.get("permite_vacio")):
