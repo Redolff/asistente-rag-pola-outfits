@@ -2,6 +2,8 @@
 
 [Leer en español](README.md)
 
+[![tests](https://github.com/Redolff/asistente-rag-pola-outfits/actions/workflows/tests.yml/badge.svg)](https://github.com/Redolff/asistente-rag-pola-outfits/actions/workflows/tests.yml)
+
 A Python assistant that answers natural-language questions about the **public catalog** of a women's clothing store on Tienda Nube (Pola Outfits). The assistant and the store speak Spanish (Argentina), so the demo and the example questions below are in Spanish, with a gloss in English. Three rules:
 
 1. **It shows where every answer comes from.** Each product comes with its photo, price and a link to the store.
@@ -12,9 +14,9 @@ A Python assistant that answers natural-language questions about the **public ca
 
 > "¿Qué tenés para una boda de día?" (*what do you have for a daytime wedding?*) · "¿Hay camperas rojas en talle M?" (*red jackets in size M?*) · "¿Qué tela es?" (*what fabric is it?*) · "¿Perfumes vendés?" (*do you sell perfume?*) → *No tenemos ese producto en la tienda aún* (the store does not carry it).
 
-**Result:** 92 % correct (54/59) on a fresh set of questions, with the criteria fixed before running and the full system including the model. Read [Honest results](#honest-results) before quoting that number: two exams written without looking at the rules scored 71 % and 68 % on the first run.
+**Result:** 92 % correct (54/59) on a fresh set of questions, with the criteria fixed before running and the full system including the model. Read [Honest results](#honest-results) before quoting that number: three exams with the author's questions scored 71 %, 68 % and 67 % on the first run.
 
-**Stack:** Python 3.14 · Tienda Nube public API · `multilingual-e5-small` + local Qdrant · `qwen3:1.7b` served by Ollama (everything runs locally, no paid APIs) · 83 tests · custom evaluation sets.
+**Stack:** Python 3.14 · Tienda Nube public API · `multilingual-e5-small` + local Qdrant · `qwen3:1.7b` served by Ollama (everything runs locally, no paid APIs) · 86 tests (run in CI) · custom evaluation sets.
 
 A personal project for learning and for my portfolio. It uses the store's public catalog with the owner's permission. It uses no private data from the store or its customers.
 
@@ -67,7 +69,8 @@ The evaluation sets are in [`evaluaciones/`](evaluaciones/) (questions with auto
 - **Clean exam** (21 questions written without seeing the rules, criteria fixed before running): **15/21 = 71 %** on the first run. Real failures: it could not say "no" to an unknown product ("perfume"), it did not understand "under 100,000", it missed the plural "suéteres", and "pantalón sastrero" (tailored trousers) was taken for a question about one product. They were fixed and that set is now spent.
 - **Final set, not tuned** (59 questions, full system with the model, criteria fixed beforehand): **54/59 = 92 %**. The 4 real failures were fixed.
 - **Second clean exam** (22 turns from 19 conversations, questions written by the author without seeing the rules, criteria committed before running): **15/22 = 68 %** on the first run. Real failures: "boots or sneakers?" did not show the boots, "for Christmas" switched off the garment filter, a verb ("ir a trabajar", *to go to work*) was taken for an unknown product, the model recommended a jacket for summer, and "is the WhatsApp a bot or the owner?" was answered as if the question were about the assistant. They were fixed and that set is spent (one criterion of mine was wrong and was corrected separately).
-- **Limitation:** the 59 questions were written by the developer, assisted by Claude, who knew the system. So the 92 % is a ceiling, not a floor: the two exams written without looking at the code scored 71 % and 68 % before fixes. An exam from people who have not seen the project is still missing.
+- **Third exam** (18 questions in a single conversation, written by the author, who had already used the web page; criteria committed before running): **12/18 = 67 %**, the same with and without the model (no question reached it). Failures: "what kind of clothes do you have?" shows products instead of the categories, "long sleeve" and "fitted" T-shirts are not understood, "party accessories" offers dresses, "hoodies or jackets" shows only jackets, and "the most expensive clothes" includes a handbag (debatable). Not fixed yet.
+- **Limitation:** the 59 questions were written by the developer, assisted by Claude, who knew the system. So the 92 % is a ceiling, not a floor: the exams with criteria fixed beforehand and the author's questions scored 71 %, 68 % and 67 % before fixes. An exam from people who have not seen the project is still missing.
 
 How the work was done: questions and criteria committed **before** running, one run, failure analysis, fixes, and a re-run of **all** evaluation sets to catch regressions.
 
@@ -115,6 +118,8 @@ uv run python scripts/03_construir_documentos.py
 uv run python scripts/04_fragmentar.py
 uv run python scripts/05_indexar.py              # downloads e5-small (~470 MB) and builds the local Qdrant index
 uv run python scripts/10_datos_tienda.py         # shipping, payment, returns (from the public pages)
+# to refresh later, all steps at once, with a report of what changed:
+uv run python scripts/15_actualizar.py
 
 # 2) Try it
 bash scripts/iniciar.sh                          # local web page at http://127.0.0.1:8000
@@ -126,7 +131,7 @@ With the local model for open-ended questions (optional): install [Ollama](https
 ### Tests and evaluations
 
 ```bash
-uv run pytest                                    # unit tests
+uv run pytest                                    # tests (CI skips 3 that need the local catalog)
 bash scripts/14_todo.sh                          # tests + all evaluation sets
 uv run python scripts/07_evaluar.py evaluaciones/examen_limpio.json
 ```

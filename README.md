@@ -2,6 +2,8 @@
 
 [Read in English](README.en.md)
 
+[![tests](https://github.com/Redolff/asistente-rag-pola-outfits/actions/workflows/tests.yml/badge.svg)](https://github.com/Redolff/asistente-rag-pola-outfits/actions/workflows/tests.yml)
+
 Asistente en Python que responde consultas en lenguaje natural sobre el **catálogo público** de una tienda de ropa de mujer en Tienda Nube (Pola Outfits), con tres reglas:
 
 1. **Muestra de dónde sale cada respuesta**: cada producto viene con su foto, precio y enlace a la tienda.
@@ -14,7 +16,7 @@ Asistente en Python que responde consultas en lenguaje natural sobre el **catál
 
 **Resultado:** 92 % de acierto (54/59) en una tanda de preguntas nueva, con criterios fijados antes de correr y el sistema completo con modelo (ver [Resultados honestos](#resultados-honestos)).
 
-**Stack:** Python 3.14 · API pública de Tienda Nube · `multilingual-e5-small` + Qdrant local · `qwen3:1.7b` con Ollama (todo local, sin APIs de pago) · 83 tests · evaluaciones propias.
+**Stack:** Python 3.14 · API pública de Tienda Nube · `multilingual-e5-small` + Qdrant local · `qwen3:1.7b` con Ollama (todo local, sin APIs de pago) · 86 tests (en el CI) · evaluaciones propias.
 
 Proyecto propio, de portfolio y aprendizaje. Usa el catálogo público de la tienda con permiso de su dueña. No usa ningún dato privado de la tienda ni de sus clientas.
 
@@ -67,7 +69,8 @@ Las evaluaciones están en [`evaluaciones/`](evaluaciones/) (preguntas con crite
 - **Examen limpio** (21 preguntas escritas sin ver las reglas, criterios fijados antes de correr): **15/21 = 71 %** la primera vez. Los fallos reales: no sabía decir que no a un producto desconocido ("perfumes"), "menor a 100.000", el plural "suéteres", "pantalón sastrero" se tomaba por una pregunta de producto. Se corrigieron y esa tanda quedó gastada.
 - **Tanda final sin ajustar** (59 preguntas, sistema completo con modelo, criterios fijados antes): **54/59 = 92 %**. Se corrigieron los 4 fallos reales.
 - **Segundo examen limpio** (22 turnos de 19 charlas, preguntas del autor escritas sin ver las reglas, criterios commiteados antes de correr): **15/22 = 68 %** a la primera. Fallos reales: "¿botas o zapatillas?" no mostraba las botas, "para la Navidad" apagaba el filtro de prenda, un verbo ("ir a trabajar") se tomaba por un producto desconocido, el modelo recomendó una campera para el verano, y "¿el WhatsApp es un bot o la dueña?" se contestó como si preguntaran por el asistente. Se corrigieron y esa tanda quedó gastada (un criterio mío estaba mal escrito y se corrigió aparte).
-- **Limitación:** esas 59 preguntas las escribió el desarrollador asistido por Claude conociendo el sistema, así que el 92 % es el techo, no el piso: los dos exámenes con preguntas escritas sin ver el código dieron 71 % y 68 % antes de corregir. Falta un examen de personas que no hayan visto el proyecto.
+- **Tercer examen** (18 preguntas seguidas en una sola charla, escritas por el autor, que ya había usado la web; criterios commiteados antes de correr): **12/18 = 67 %**, igual con y sin modelo (ninguna llegó al modelo). Fallos: "¿qué tipo de ropa tenés?" muestra productos en vez de las categorías, "remeras manga larga" y "ajustadas" no se entienden, "accesorios para fiesta" ofrece vestidos, "buzos o camperas" muestra solo camperas y "la ropa más cara" incluye una cartera (discutible). Todavía sin corregir.
+- **Limitación:** esas 59 preguntas las escribió el desarrollador asistido por Claude conociendo el sistema, así que el 92 % es el techo, no el piso: los exámenes con criterios fijados antes y preguntas del autor dieron 71 %, 68 % y 67 % antes de corregir. Falta un examen de personas que no hayan visto el proyecto.
 
 Cómo se trabajó: preguntas y criterios commiteados **antes** de correr, una corrida, análisis de fallos, corrección y re-corrida de **todas** las evaluaciones para detectar regresiones.
 
@@ -115,6 +118,8 @@ uv run python scripts/03_construir_documentos.py
 uv run python scripts/04_fragmentar.py
 uv run python scripts/05_indexar.py              # baja e5-small (~470 MB) y arma el índice en Qdrant local
 uv run python scripts/10_datos_tienda.py         # envíos, pagos, cambios (de las páginas públicas)
+# para actualizar después, todo junto y con aviso de qué cambió:
+uv run python scripts/15_actualizar.py
 
 # 2) Probar
 bash scripts/iniciar.sh                          # web local en http://127.0.0.1:8000
@@ -126,7 +131,7 @@ Con el modelo local para las preguntas abiertas (opcional): instalar [Ollama](ht
 ### Tests y evaluaciones
 
 ```bash
-uv run pytest                                    # tests unitarios
+uv run pytest                                    # tests (en el CI se saltean 3 que usan el catálogo local)
 bash scripts/14_todo.sh                          # tests + todas las evaluaciones
 uv run python scripts/07_evaluar.py evaluaciones/examen_limpio.json
 ```
@@ -156,7 +161,6 @@ Solo se usa lo que ve cualquier compradora en la tienda pública. Teléfono, dir
 - Probar el agente con un modelo más grande (necesita GPU o una API).
 - Comparar con embeddings de una API de pago, un servidor Qdrant o pgvector.
 - Verificar adjetivos de estilo y el color de cada producto recomendado.
-- Automatizar la actualización del catálogo.
 
 ## Autor
 

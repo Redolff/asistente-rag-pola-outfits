@@ -1,10 +1,20 @@
 import numpy as np
 
+from pathlib import Path
+
+import pytest
+
 from asistente_rag.buscador import NO_HAY_DATO, NO_HAY_PRODUCTO, buscar
 from asistente_rag.documentos import Documento
 from asistente_rag.filtros import cumple, extraer
 from asistente_rag.fragmentos import Fragmento
 from asistente_rag.indice import IndiceNumpy
+
+# Usan el catálogo descargado (data/, que no está en git): en un clon limpio, como el del CI, se saltean.
+con_catalogo = pytest.mark.skipif(
+    not (Path(__file__).resolve().parent.parent / "data" / "documentos.jsonl").exists(),
+    reason="falta el catálogo local (scripts/15_actualizar.py)",
+)
 
 
 def _documento(nombre="Campera Prueba", categoria="Camperas", **variante) -> Documento:
@@ -111,6 +121,7 @@ def test_un_verbo_no_es_un_producto_desconocido():
     assert producto_desconocido("¿Camisas formales para ir a trabajar tenés?", {"camisa", "camisas", "formales"}) == ""
 
 
+@con_catalogo
 def test_talle_inexistente_en_ese_color_dice_que_talles_hay():
     """"Camperas rojas en talle M": hay camperas rojas pero no en M; hay que decir en qué talles sí."""
     from asistente_rag.asistente import Asistente
@@ -121,6 +132,7 @@ def test_talle_inexistente_en_ese_color_dice_que_talles_hay():
     assert [p["nombre"] for p in r["productos"]] == ["Campera Esmeralda"]
 
 
+@con_catalogo
 def test_tarjeta_muestra_los_talles_del_color_pedido():
     from asistente_rag.asistente import Asistente
 
@@ -128,6 +140,7 @@ def test_tarjeta_muestra_los_talles_del_color_pedido():
     assert "Talles disponibles: L, XL." in r["productos"][0]["detalles"]
 
 
+@con_catalogo
 def test_la_tarjeta_de_una_repregunta_sigue_el_color_de_la_charla():
     from asistente_rag.asistente import Asistente
     from asistente_rag.conversacion import Conversacion
