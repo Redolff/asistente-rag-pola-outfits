@@ -9,7 +9,7 @@ import numpy as np
 
 from asistente_rag.documentos import Documento, formatear_precio
 from asistente_rag.frases import CORTES, describir
-from asistente_rag.filtros import ESTAMPADO, Filtros, cumple, extraer, normalizar
+from asistente_rag.filtros import ESTAMPADO, Filtros, _es_prenda, cumple, extraer, normalizar
 from asistente_rag.indice import IndiceNumpy, Resultado
 from asistente_rag.vocabulario import producto_desconocido
 
@@ -37,6 +37,19 @@ def _orden_talle(t: str) -> tuple:
     if n in _ORDEN_TALLES:
         return (0, _ORDEN_TALLES.index(n), "")
     return (1, int(n) if n.isdigit() else 0, n)
+
+
+def _repartir(ordenados: list[Resultado], documentos: dict, prendas: tuple[str, ...], k: int) -> list[Resultado]:
+    """Los k mejores alternando prendas, para que una sola no se lleve todos los lugares."""
+    colas = [[r for r in ordenados if _es_prenda(documentos[r.fragmento.id_producto], p)] for p in prendas]
+    elegidos: list[Resultado] = []
+    while len(elegidos) < k and any(colas):
+        for cola in colas:
+            while cola and cola[0] in elegidos:  # un producto puede ser de dos prendas
+                cola.pop(0)
+            if cola and len(elegidos) < k:
+                elegidos.append(cola.pop(0))
+    return elegidos
 
 
 def buscar(
@@ -106,6 +119,9 @@ def buscar(
         if candidatos:
             mensaje = (f"No tenemos {describir(filtros)}. "
                        f"Estos son los {describir(sin_material)} que sí hay")
+    if not candidatos and filtros.material == "manga larga":
+        # Que la ficha no lo diga no prueba que no haya: se dice así y se puede consultar.
+        return Respuesta([], f"No encontré {describir(filtros)} en el catálogo")
     if not candidatos and filtros.talle and (filtros.colores or filtros.prendas):
         # "camperas rojas en talle M": las hay en rojo pero no en M. Se dice en qué talles sí.
         sin_talle = replace(filtros, talle="")
@@ -130,8 +146,12 @@ def buscar(
         mensaje = NO_HAY_DESTACADOS
     mensaje = mensaje or aviso_calzado
     permitidos = {d.id for d in candidatos}
-    resultados = indice.buscar_productos(vector, k, permitidos)
     precios = {d.id: d for d in candidatos}
+    if len(filtros.prendas) > 1 and not (filtros.barato or filtros.caro):  # "buzos o camperas": de las dos
+        ordenados = indice.buscar_productos(vector, len(permitidos), permitidos)
+        resultados = _repartir(ordenados, precios, filtros.prendas, k)
+    else:
+        resultados = indice.buscar_productos(vector, k, permitidos)
     if filtros.barato:  # "lo más barato": de menor a mayor precio, no por significado
         resultados = sorted(resultados, key=lambda r: precios[r.fragmento.id_producto].precio_min)
     elif filtros.caro:
